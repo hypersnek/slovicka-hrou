@@ -164,7 +164,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
   </details>
   <div id="lists" class="lists"></div>
   <button id="new" class="coral po">+ Nový seznam slovíček</button>
-  <div class="row po"><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
+  <div class="row po"><button class="ghost" id="night">Vyzkoušet noc</button><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
   <div class="parent-bar"><button class="ghost" id="pmode">Pro rodiče</button>
     <div id="pgate" class="card" hidden><b>Pro rodiče:</b> kolik je <span id="pq"></span>? <div class="row" style="margin-top:8px"><input id="pa" type="text" inputmode="numeric" autocomplete="off" style="width:120px"><button id="pok">OK</button><button class="ghost" id="pcancel">Zrušit</button></div><div class="status" id="pmsg"></div></div></div>
   <p class="note" id="home-note">Seznamy a pokroky se ukládají jen v tomto zařízení a prohlížeči.</p>
@@ -530,6 +530,7 @@ $('#pl-add').onclick=()=>{const n=$('#pl-name').value.trim();if(!n){$('#pl-name'
 $('#pl-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pl-add').click()});
 $('#guest').onclick=()=>login({id:'guest',name:'Zkouška',guest:true,pigs:[],stock:0,ok:{}});
 $('#switch').onclick=()=>{P=null;S.cur=null;save();renderLogin();show('login')};
+$('#night').onclick=()=>{if(P.guest&&!P.pigs.length)for(let i=0;i<5;i++)newPig();food();P.food.day='';food();renderHome();unlockAudio();setTimeout(knuk,1200)};
 $('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.stock=0;P.food=null;P.ok={};P.done={};P.got={};save();renderHome()});
 
 const MASCOT={c1:'#e8963f',c2:'#2b2118',pt:2,acc:'',name:''};
