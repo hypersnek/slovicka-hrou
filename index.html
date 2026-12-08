@@ -112,6 +112,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 .pen{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
 .pen .card{text-align:center;padding:12px}.pen svg{width:100%;height:auto;max-width:120px}
 .pen b{display:block;font-size:18px}
+.pen .miss svg{opacity:.45;filter:grayscale(1)}.pen .miss b{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -183,8 +184,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub">Tady bydlí všechna tvoje morčátka. Za každé slovo bez chyby dostaneš nové morčátko. Morčátka potřebují každý den 3 mrkvičky. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Mrkvičky navíc se schovají do zásoby na další den. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
-  <p id="pen-food" style="text-align:center;font-weight:700;margin:0 0 6px"></p><div class="snackbar" id="pen-snacks"></div>
+  <p class="sub">Tady je album všech 52 morčátek. Za každé slovo bez chyby ti přiběhne jedno, které ještě nemáš. Šedá morčátka teprve čekají, až je najdeš. Morčátka potřebují každý den 3 mrkvičky. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Mrkvičky navíc se schovají do zásoby na další den. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
+  <p id="pen-count" style="text-align:center;font-weight:800;font-size:22px;margin:0 0 4px"></p><p id="pen-food" style="text-align:center;font-weight:700;margin:0 0 6px"></p><div class="snackbar" id="pen-snacks"></div>
   <div class="pen" id="pen"></div>
 </section>
 
@@ -284,8 +285,10 @@ const FUR=['#fdfdfb','#f4e6cc','#efe0c2','#f1d7a6','#f6cfa3','#e9c99a','#e8b36b'
 const NAMES=['Pepík','Bára','Kuba','Žofka','Fífa','Ťapka','Mates','Lízinka','Bobík','Čiperka','Rozárka','Hugo','Pírko','Mrkvička','Oskar','Kakao','Sušenka','Fazolka','Ořech','Tonda','Pusinka','Medvídek','Rarášek','Vločka','Kokos','Puntík','Žužu','Bobeš','Fanynka','Ferda','Cukrátko','Kuličák','Mimi','Bambulka','Pišta','Chlupáček','Karamelka','Toffee','Mufin','Brownie','Popcorn','Lentilka','Rozinka','Šiška'];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function freeName(){const used=new Set(P.pigs.map(x=>x.name));const f=NAMES.filter(n=>!used.has(n));return f.length?rnd(f):rnd(NAMES)+' '+(P.pigs.length+1)}
-function newPig(){const c1=rnd(FUR);let c2=FUR[(FUR.indexOf(c1)+6+Math.floor(Math.random()*9))%FUR.length];
-  const acc=randAcc(),p={c1,c2,pt:Math.floor(Math.random()*5),acc,name:lookName(c1,acc,new Set(P.pigs.map(x=>x.name)))};P.pigs.push(p);return p}
+function newPig(){const A=album(),own=new Set(P.pigs.map(x=>x.aid));const free=A.filter(x=>!own.has(x.aid));
+  const src=free.length?rnd(free):rnd(A);const p={...src};P.pigs.push(p);return p}
+function migrateAlbum(pl){const A=album();let ch=false;const own=new Set(pl.pigs.filter(x=>x.aid!=null).map(x=>x.aid));
+  pl.pigs=pl.pigs.map(x=>{if(x.aid!=null)return x;ch=true;const f=A.filter(a=>!own.has(a.aid));const src=f.length?f[Math.floor(Math.random()*f.length)]:A[Math.floor(Math.random()*A.length)];own.add(src.aid);return{...src}});return ch}
 const NAMEGROUPS=[
  [[0],['Bělinka','Sněhulka','Vločka','Smetánka','Cukrátko','Mléčko']],
  [[1,2,3,5],['Vanilka','Krémík','Písečka','Mandlička','Ovesňák','Sušenka']],
@@ -296,6 +299,13 @@ const NAMEGROUPS=[
  [[15,16],['Uhlík','Půlnoc','Stínek','Lékořice','Borůvka','Kominíček']],
  [[17,18,19],['Šedík','Mráček','Popelka','Stříbrnka','Kamínek','Myška']],
  [[20],['Levandule','Fialka','Šeřík','Lilinka']]];
+let _ALB=null;
+function album(){if(_ALB)return _ALB;const out=[];let k=0;
+ for(const [ix,names] of NAMEGROUPS)names.forEach((nm,j)=>{const fi=ix[j%ix.length],c1=FUR[fi],c2=FUR[(fi+8+j*3)%FUR.length];
+  const acc=k%7===6?'':ACCS[(k*5)%ACCS.length][0];const fem=/(a|ka|e)$/.test(nm);
+  const name=acc==='crown'?(fem?'Princezna ':'Princ ')+nm:acc==='tophat'?(fem?'Paní ':'Pan ')+nm:nm;
+  out.push({aid:k,c1,c2,pt:(k*3)%5,acc,name});k++});
+ return _ALB=out}
 function lookName(c1,acc,used){const i=FUR.indexOf(c1);const g=(NAMEGROUPS.find(([ix])=>ix.includes(i))||NAMEGROUPS[0])[1];
  const free=g.filter(n=>!used.has(n)&&!used.has('Princezna '+n)&&!used.has('Princ '+n)&&!used.has('Pan '+n)&&!used.has('Paní '+n));
  let n=free.length?free[Math.floor(Math.random()*free.length)]:g[Math.floor(Math.random()*g.length)]+' '+(used.size+1);
@@ -385,10 +395,14 @@ const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c4-10 6-14 10-18M12 26c2-8 5-14 6-19M18 26c0-7 2-13 6-17M24 25c0-5 1-9 4-12" stroke="#c9a640" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`];
 function snackRow(n){return Array.from({length:5},(_,i)=>`<span class="${i<n?'':'e'}">${SNACKS[0]}</span>`).join('')}
+function albumCount(){return new Set(P.pigs.map(x=>x.aid)).size}
 function renderZoo(){const n=P.pigs.length;
-  $('#zoo-meta').textContent=foodText();
+  $('#zoo-meta').textContent=(n?`Album: ${albumCount()} z ${album().length}. `:'')+foodText();
   $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>pigView(p)).join('');$('#open-pen').hidden=!n}
-$('#open-pen').onclick=()=>{$('#pen').innerHTML=P.pigs.map(p=>`<div class="card">${pigView(p,'')}<b>${esc(p.name)}</b></div>`).join('').replace(/<svg class=""/g,'<svg');
+$('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid]||0)+1);
+  $('#pen-count').textContent=`Album: ${albumCount()} z ${album().length} morčátek`+(albumCount()===album().length?'. Máš celé album, hurá!':'');
+  $('#pen').innerHTML=album().map(a=>cnt[a.aid]?`<div class="card">${pigView(a,'')}<b>${esc(a.name)}</b>${cnt[a.aid]>1?`<span class="meta">×${cnt[a.aid]}</span>`:''}</div>`
+   :`<div class="card miss">${pigSvg({c1:'#d9d0bd',c2:'#d9d0bd',pt:0,acc:''},'')}<b>?</b></div>`).join('').replace(/<svg class=""/g,'<svg');
   $('#pen-snacks').innerHTML=bowlRow();$('#pen-food').textContent=foodText();show('pen')};
 
 /* ---------- vysvětlení pravopisu ---------- */
@@ -420,7 +434,7 @@ function renderLogin(){
 }
 function armed(btn,txt,fn){if(btn.dataset.arm){fn();return}const old=btn.textContent;btn.dataset.arm=1;btn.textContent=txt;btn.classList.add('coral');
   setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.textContent=old;btn.classList.remove('coral')}},3000)}
-function login(p){P=p;let ch=false;(p.pigs||[]).forEach(x=>{if(!('acc' in x)){x.acc=randAcc();ch=true}});if(ch&&!p.guest)save();if(!p.guest){S.cur=p.id;save()}show('home')}
+function login(p){P=p;p.pigs=p.pigs||[];if(migrateAlbum(p)&&!p.guest)save();if(!p.guest){S.cur=p.id;save()}show('home')}
 $('#pl-add').onclick=()=>{const n=$('#pl-name').value.trim();if(!n){$('#pl-name').focus();return}
   const p={id:uid(),name:n,pigs:[],stock:0,ok:{}};S.players.push(p);$('#pl-name').value='';login(p)};
 $('#pl-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pl-add').click()});
