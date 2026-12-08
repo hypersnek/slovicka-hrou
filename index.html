@@ -112,6 +112,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 .pen{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
 .pen .card{text-align:center;padding:12px}.pen svg{width:100%;height:auto;max-width:120px}
 .pen b{display:block;font-size:18px}
+.albh{grid-column:1/-1;margin:14px 0 0;font-size:24px;color:var(--ink);border-left:10px solid var(--sc);padding-left:12px}.albh span{font-size:17px;color:var(--soft)}
 .pen .miss svg{opacity:.45;filter:grayscale(1)}.pen .miss b{color:var(--soft)}
 </style>
 </head>
@@ -184,7 +185,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub">Tady je album všech 52 morčátek. Za každé slovo bez chyby ti přiběhne jedno, které ještě nemáš. Šedá morčátka teprve čekají, až je najdeš. Morčátka potřebují každý den 3 mrkvičky. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Mrkvičky navíc se schovají do zásoby na další den. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
+  <p class="sub">Každá sada slovíček má svoje album. Když napíšeš slovo poprvé bez chyby a bez nápovědy, přiběhne jeho morčátko. Šedá morčátka teprve čekají. Pod každým je napsané, jaké slovo musíš umět. Morčátka potřebují každý den 3 mrkvičky. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Mrkvičky navíc se schovají do zásoby na další den. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
   <p id="pen-count" style="text-align:center;font-weight:800;font-size:22px;margin:0 0 4px"></p><p id="pen-food" style="text-align:center;font-weight:700;margin:0 0 6px"></p><div class="snackbar" id="pen-snacks"></div>
   <div class="pen" id="pen"></div>
 </section>
@@ -326,36 +327,62 @@ const FURBODY=(()=>{const cx=50,cy=42,rx=44,ry=22.5,pts=[],n=72;
 const ACCS=[['wink','mrká'],['sun','sluneční brýle'],['glasses','brýle'],['parasol','slunečník'],['flower','kytička'],['bow','mašle'],['party','párty čepička'],['crown','korunka'],['tophat','cylindr'],['cap','kšiltovka'],['phones','sluchátka'],['scarf','šála'],['bowtie','motýlek'],['carrot','mrkev v puse'],['balloon','balónek'],['hearts','srdíčkové brýle'],['santa','čepice Mikuláše'],['tongue','vyplazený jazyk'],['pencil','tužka za uchem'],['wreath','věneček'],['love','zamilovaná očička'],['star','hvězdička']];
 const randAcc=()=>Math.random()<0.15?'':ACCS[Math.floor(Math.random()*ACCS.length)][0];
 function pigSvg(p,cls='pig',sad=false){const id='pg'+(++PIGN),acc=p.acc||'',c1=p.c1,c2=p.c2;
+ const accs=acc?acc.split('+'):[],has=x=>accs.includes(x);
+
  const pat=['',`<path d="M0 -20H34C30 24 36 44 30 90H0Z" fill="${c2}"/>`,`<path d="M0 -20H30C26 24 32 44 26 90H0Z" fill="${c2}"/><path d="M30 -20H52C48 24 54 44 50 90H26C32 44 26 24 30 -20Z" fill="#fbf7ef"/>`,
   `<path d="M66 -20C60 20 64 40 76 90H110V-20Z" fill="${c2}"/>`,`<path d="M40 -20H58C54 24 60 46 56 90H38C42 46 36 24 40 -20Z" fill="#fbf7ef"/>`][(p.pt||0)%5];
  const S=(d,f,w=1.3)=>`<path d="${d}" fill="${f}" stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
  const heart=(x,y,r,f)=>S(`M${x} ${y+r*.9}C${x-r*1.6} ${y-r*.1} ${x-r*.9} ${y-r*1.3} ${x} ${y-r*.4}C${x+r*.9} ${y-r*1.3} ${x+r*1.6} ${y-r*.1} ${x} ${y+r*.9}Z`,f,1);
  const flw=(x,y,f)=>`<g transform="translate(${x} ${y})"><circle r="2.6" cy="-3" fill="${f}"/><circle r="2.6" cx="3" fill="${f}"/><circle r="2.6" cy="3" fill="${f}"/><circle r="2.6" cx="-3" fill="${f}"/><circle r="1.9" fill="#ffd23f"/></g>`;
  const eyeOpen=`<g class="eye"><ellipse cx="80" cy="37" rx="4.6" ry="5.6" fill="#fff" stroke="${OL}" stroke-width="1.4"/><circle cx="82.2" cy="37.6" r="2.7" fill="${OL}"/><circle cx="83.2" cy="36.4" r=".9" fill="#fff"/></g>`+S('M75.6 34.4C78 32.8 82 32.6 84.8 34.2L84.8 33C82 30.8 77.6 31 75.4 33Z',c1,1.2);
- let eye=acc==='wink'?`<path d="M75.8 38C78.4 40.4 82 40.4 84.6 37.6" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`:acc==='love'?heart(80,37,4.2,'#ff4f7b'):eyeOpen;
+ let eye=has('wink')?`<path d="M75.8 38C78.4 40.4 82 40.4 84.6 37.6" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`:has('love')?heart(80,37,4.2,'#ff4f7b'):eyeOpen;
  let brow=sad?`<path d="M75 31.4L84.6 28.4" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`:`<path d="M75 29.6C77.6 27.4 81.6 27 84.6 28.6" stroke="${OL}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  let back='',head='',face='',neck='';
- switch(acc){
-  case 'sun':face=S('M73 34.5H87.5C87.5 40 85 42.5 80.5 42.5C76 42.5 73 40 73 34.5Z','#1d1d24',1.2)+'<path d="M75.5 36L78 36" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M73 35L67 32" stroke="#1d1d24" stroke-width="1.6"/>';break;
-  case 'glasses':face=`<circle cx="80" cy="37" r="7" fill="#bfe6ff" fill-opacity=".25" stroke="#c0392b" stroke-width="1.8"/><path d="M73 36L67 33" stroke="#c0392b" stroke-width="1.8"/>`;break;
-  case 'hearts':face=heart(80,37.5,6.2,'#ff6b9a')+'<path d="M73.5 36L67 33" stroke="#ff6b9a" stroke-width="1.8"/>';break;
-  case 'parasol':back=`<path d="M30 63V-6" stroke="${OL}" stroke-width="1.8"/>`+S('M3 2Q30 -26 57 2Q50.5 -2 44 2Q37 -2 30 2Q23 -2 16 2Q9.5 -2 3 2Z','#ff6b4a',1.4)+S('M16 2Q23 -2 30 2Q27 -12 30 -12.5Q20 -10 16 2ZM44 2Q37 -2 30 2Q33 -12 30 -12.5Q40 -10 44 2Z','#fff4c2',1)+`<circle cx="30" cy="-13" r="1.6" fill="${OL}"/>`;break;
-  case 'balloon':back=`<path d="M58 40C54 28 62 18 52 6" stroke="${OL}" stroke-width="1" fill="none"/>`+S('M52 6C42 6 38 -4 40 -9C42 -15 50 -16 54 -12C58 -8 58 2 52 6Z','#ff4f5e',1.3)+'<path d="M44 -9C45 -12 48 -13 50 -12" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>';break;
-  case 'flower':head=flw(64,20,'#ff7fa8');break;
-  case 'wreath':head=flw(62,22,'#ff7fa8')+flw(70,16,'#b48cff')+flw(79,16,'#ffffff')+flw(87,21,'#ff9f43');break;
-  case 'bow':head=S('M71 15L64 11V20ZM71 15L78 11V20Z','#ff5d8f',1.2)+`<circle cx="71" cy="15.5" r="2" fill="#ff5d8f" stroke="${OL}" stroke-width="1.2"/>`;break;
-  case 'party':head=S('M72 21L86 21L80 1Z','#7b6cff',1.3)+'<path d="M74.5 16L83.5 16M77 10L82 10" stroke="#ffd23f" stroke-width="2"/><circle cx="80" cy="1" r="2.6" fill="#ff6b4a" stroke="'+OL+'" stroke-width="1.2"/>';break;
-  case 'crown':head=S('M71 20L69 9L74.5 14L78 6L81.5 14L87 9L85 20Z','#ffc928',1.3)+'<circle cx="78" cy="16.5" r="1.6" fill="#ff4f5e"/>';break;
-  case 'tophat':head=S('M68 20.5H90V23H68Z','#22212a',1.2)+S('M72 20.5V5H86V20.5Z','#22212a',1.2)+'<path d="M72 17H86" stroke="#ff4f5e" stroke-width="2.4"/>';break;
-  case 'cap':head=S('M68 22C68 12 86 10 90 20Z','#3a7bff',1.3)+S('M86 19.5C92 18 98 19 99 21.5L89 22.6Z','#3a7bff',1.2)+`<circle cx="78.5" cy="12.6" r="1.4" fill="${OL}"/>`;break;
-  case 'santa':head=S('M69 22C70 10 80 6 88 10C92 12 94 18 96 24C92 20 90 18 88 18L87 22Z','#e53935',1.3)+S('M67 20.5C74 18.5 82 18.5 89 21V25C82 22.6 74 22.6 67 25Z','#fff',1.2)+`<circle cx="96" cy="25" r="2.8" fill="#fff" stroke="${OL}" stroke-width="1.2"/>`;break;
-  case 'phones':head=`<path d="M64 28C62 12 86 6 90 24" stroke="#5b5bd6" stroke-width="3" fill="none" stroke-linecap="round"/>`+S('M61 24H69V33H61Z','#5b5bd6',1.2);break;
-  case 'pencil':head=S('M58 26L74 10L77.5 13.5L61.5 29.5Z','#ffcf3a',1.1)+S('M74 10L77 7L80.5 10.5L77.5 13.5Z','#ff8fa3',1.1)+S('M58 26L56 31.5L61.5 29.5Z','#f3d2a2',1);break;
-  case 'star':head=S('M78 8L80.2 12.6L85.2 13.2L81.5 16.6L82.5 21.6L78 19.1L73.5 21.6L74.5 16.6L70.8 13.2L75.8 12.6Z','#ffd23f',1.2);break;
-  case 'scarf':neck=S('M68 50C74 55 82 56 88 53L89.5 58C82 61 74 60 67 55Z','#e53935',1.3)+S('M72 56L70 66L75 66L76 57Z','#e53935',1.2)+'<path d="M71 61H75.5" stroke="#fff" stroke-width="1.4"/>';break;
-  case 'bowtie':neck=S('M79 58L72 54.5V61.5ZM79 58L86 54.5V61.5Z','#2f6fde',1.2)+`<circle cx="79" cy="58" r="1.8" fill="#2f6fde" stroke="${OL}" stroke-width="1.1"/>`;break;
-  case 'carrot':face=S('M90 52L99 60.5L96.5 62Z','#f28a2e',1.1)+'<path d="M90 52L87.5 49M90 52L87 52.6" stroke="#3aa04a" stroke-width="1.6" stroke-linecap="round"/>';break;
-  case 'tongue':face=S('M91.5 50.6C91.5 54 95 54.4 95.4 51.2Z','#ff7d8c',1);break;
+ for(const a of accs)switch(a.split(':')[0]){
+  case 'sun':face+=S('M73 34.5H87.5C87.5 40 85 42.5 80.5 42.5C76 42.5 73 40 73 34.5Z','#1d1d24',1.2)+'<path d="M75.5 36L78 36" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M73 35L67 32" stroke="#1d1d24" stroke-width="1.6"/>';break;
+  case 'glasses':face+=`<circle cx="80" cy="37" r="7" fill="#bfe6ff" fill-opacity=".25" stroke="#c0392b" stroke-width="1.8"/><path d="M73 36L67 33" stroke="#c0392b" stroke-width="1.8"/>`;break;
+  case 'hearts':face+=heart(80,37.5,6.2,'#ff6b9a')+'<path d="M73.5 36L67 33" stroke="#ff6b9a" stroke-width="1.8"/>';break;
+  case 'parasol':back+=`<path d="M30 63V-6" stroke="${OL}" stroke-width="1.8"/>`+S('M3 2Q30 -26 57 2Q50.5 -2 44 2Q37 -2 30 2Q23 -2 16 2Q9.5 -2 3 2Z','#ff6b4a',1.4)+S('M16 2Q23 -2 30 2Q27 -12 30 -12.5Q20 -10 16 2ZM44 2Q37 -2 30 2Q33 -12 30 -12.5Q40 -10 44 2Z','#fff4c2',1)+`<circle cx="30" cy="-13" r="1.6" fill="${OL}"/>`;break;
+  case 'balloon':back+=`<path d="M58 40C54 28 62 18 52 6" stroke="${OL}" stroke-width="1" fill="none"/>`+S('M52 6C42 6 38 -4 40 -9C42 -15 50 -16 54 -12C58 -8 58 2 52 6Z','#ff4f5e',1.3)+'<path d="M44 -9C45 -12 48 -13 50 -12" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>';break;
+  case 'flower':head+=flw(64,20,'#ff7fa8');break;
+  case 'wreath':head+=flw(62,22,'#ff7fa8')+flw(70,16,'#b48cff')+flw(79,16,'#ffffff')+flw(87,21,'#ff9f43');break;
+  case 'bow':head+=S('M71 15L64 11V20ZM71 15L78 11V20Z','#ff5d8f',1.2)+`<circle cx="71" cy="15.5" r="2" fill="#ff5d8f" stroke="${OL}" stroke-width="1.2"/>`;break;
+  case 'party':head+=S('M72 21L86 21L80 1Z','#7b6cff',1.3)+'<path d="M74.5 16L83.5 16M77 10L82 10" stroke="#ffd23f" stroke-width="2"/><circle cx="80" cy="1" r="2.6" fill="#ff6b4a" stroke="'+OL+'" stroke-width="1.2"/>';break;
+  case 'crown':head+=S('M71 20L69 9L74.5 14L78 6L81.5 14L87 9L85 20Z','#ffc928',1.3)+'<circle cx="78" cy="16.5" r="1.6" fill="#ff4f5e"/>';break;
+  case 'tophat':head+=S('M68 20.5H90V23H68Z','#22212a',1.2)+S('M72 20.5V5H86V20.5Z','#22212a',1.2)+'<path d="M72 17H86" stroke="#ff4f5e" stroke-width="2.4"/>';break;
+  case 'cap':head+=S('M68 22C68 12 86 10 90 20Z','#3a7bff',1.3)+S('M86 19.5C92 18 98 19 99 21.5L89 22.6Z','#3a7bff',1.2)+`<circle cx="78.5" cy="12.6" r="1.4" fill="${OL}"/>`;break;
+  case 'santa':head+=S('M69 22C70 10 80 6 88 10C92 12 94 18 96 24C92 20 90 18 88 18L87 22Z','#e53935',1.3)+S('M67 20.5C74 18.5 82 18.5 89 21V25C82 22.6 74 22.6 67 25Z','#fff',1.2)+`<circle cx="96" cy="25" r="2.8" fill="#fff" stroke="${OL}" stroke-width="1.2"/>`;break;
+  case 'phones':head+=`<path d="M64 28C62 12 86 6 90 24" stroke="#5b5bd6" stroke-width="3" fill="none" stroke-linecap="round"/>`+S('M61 24H69V33H61Z','#5b5bd6',1.2);break;
+  case 'pencil':head+=S('M58 26L74 10L77.5 13.5L61.5 29.5Z','#ffcf3a',1.1)+S('M74 10L77 7L80.5 10.5L77.5 13.5Z','#ff8fa3',1.1)+S('M58 26L56 31.5L61.5 29.5Z','#f3d2a2',1);break;
+  case 'star':head+=S('M78 8L80.2 12.6L85.2 13.2L81.5 16.6L82.5 21.6L78 19.1L73.5 21.6L74.5 16.6L70.8 13.2L75.8 12.6Z','#ffd23f',1.2);break;
+  case 'scarf':neck+=S('M68 50C74 55 82 56 88 53L89.5 58C82 61 74 60 67 55Z','#e53935',1.3)+S('M72 56L70 66L75 66L76 57Z','#e53935',1.2)+'<path d="M71 61H75.5" stroke="#fff" stroke-width="1.4"/>';break;
+  case 'bowtie':neck+=S('M79 58L72 54.5V61.5ZM79 58L86 54.5V61.5Z','#2f6fde',1.2)+`<circle cx="79" cy="58" r="1.8" fill="#2f6fde" stroke="${OL}" stroke-width="1.1"/>`;break;
+  case 'carrot':face+=S('M90 52L99 60.5L96.5 62Z','#f28a2e',1.1)+'<path d="M90 52L87.5 49M90 52L87 52.6" stroke="#3aa04a" stroke-width="1.6" stroke-linecap="round"/>';break;
+  case 'tongue':face+=S('M91.5 50.6C91.5 54 95 54.4 95.4 51.2Z','#ff7d8c',1);break;
+  case 'mustache':face+=S('M85.6 50C88 46.6 92 47.4 93.4 48.8C95 47.2 99 46.8 100 50C98 53.4 95 52.4 93.4 51C91.4 53 87.6 53.4 85.6 50Z','#5a3a24',1);break;
+  case 'beard':face+=S('M84 52C86 60 92 63 96 58C95 55 93 53 90 53Z','#8a8a8a',1.1);break;
+  case 'tie':neck+=S('M78 56L82 56L81 59L83 68L80 71L77 68L79 59Z','#d93b3b',1.1);break;
+  case 'pearls':neck+=[70,73,76,79,82,85,88].map((x,i)=>`<circle cx="${x}" cy="${55.5+Math.sin(i/6*Math.PI)*2.6}" r="1.7" fill="#fff" stroke="${OL}" stroke-width=".8"/>`).join('');break;
+  case 'bun':head+=`<circle cx="73" cy="13" r="6" fill="#d8d8d8" stroke="${OL}" stroke-width="1.3"/><path d="M69 12q4-3 8 0M70 15q3-2 6 0" stroke="${OL}" stroke-opacity=".4" stroke-width=".8" fill="none"/>`;break;
+  case 'flatcap':head+=S('M68 22C68 14 80 11 88 16C91 18 95 19 96 21.5C90 22.5 80 23 68 22Z','#7a6a55',1.3)+'<path d="M72 19H88" stroke="#5f523f" stroke-width="1"/>';break;
+  case 'pacifier':face+=`<ellipse cx="94" cy="51" rx="2" ry="3.4" fill="#7fd1ff" stroke="${OL}" stroke-width="1"/><circle cx="97.4" cy="51" r="2.4" fill="none" stroke="#ff7fa8" stroke-width="1.6"/>`;break;
+  case 'ball':back+=`<g transform="translate(96 60)"><circle r="6" fill="#fff" stroke="${OL}" stroke-width="1.2"/><path d="M0 -2.4L2.3 -.7L1.4 2H-1.4L-2.3 -.7Z" fill="${OL}"/><path d="M0 -2.4V-6M2.3 -.7L5.6 -1.8M1.4 2L3.4 4.8M-1.4 2L-3.4 4.8M-2.3 -.7L-5.6 -1.8" stroke="${OL}" stroke-width=".8"/></g>`;break;
+  case 'heart':back+=heart(50,-6,6,'#ff4f7b');break;
+  case 'hearts2':back+=heart(40,-4,4.6,'#ff4f7b')+heart(56,-8,4.6,'#ff9fbf');break;
+  case 'skate':back+=S('M16 68.5H86C88 68.5 89 70.5 87 71.5H15C13 70.5 14 68.5 16 68.5Z','#8a5cff',1.1)+`<circle cx="26" cy="73.5" r="2.4" fill="${OL}"/><circle cx="76" cy="73.5" r="2.4" fill="${OL}"/>`;break;
+  case 'beret':head+=S('M66 19C66 12 80 9 88 13C91 15 90 19 88 20C80 21.5 72 21.5 66 19Z','#c0392b',1.3)+`<path d="M79 10.5V7.5" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`;break;
+  case 'brush':face+=`<path d="M92 52L100 62" stroke="#a0683a" stroke-width="2.4" stroke-linecap="round"/><path d="M99 61L102 65.5" stroke="${p.c1}" stroke-width="3.6" stroke-linecap="round"/>`;break;
+  case 'splash':back+=[[18,30,'#e53935'],[30,22,'#2f6fde'],[46,18,'#ffd23f'],[60,20,'#3aa04a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${c}" stroke="${OL}" stroke-width=".8"/>`).join('');break;
+  case 'rainbow':back+=['#e53935','#ff9f43','#ffd23f','#3aa04a','#2f6fde','#8a5cff'].map((c,i)=>`<path d="M${14+i*2.6} 8A${36-i*2.6} 26 0 0 1 ${86-i*2.6} 8" stroke="${c}" stroke-width="2.6" fill="none"/>`).join('');break;
+  case 'catears':head+=S('M70 21L69 9L77 17Z',p.c1,1.3)+S('M80 17L85 6L89 19Z',p.c1,1.3)+'<path d="M71 18L70.6 12L74.6 16Z" fill="#f3b0a5"/><path d="M82.6 15L85 9.6L87 17Z" fill="#f3b0a5"/>';break;
+  case 'bunny':head+=S('M70 21C64 8 66 -6 71 -6C76 -6 76 8 75 20Z','#fdfdfb',1.3)+S('M77 19C76 4 80 -8 84 -7C89 -5 85 8 81 20Z','#fdfdfb',1.3)+'<path d="M70.6 15C68 6 69 -2 71 -2C73 -2 73 8 72.6 15Z" fill="#f3b0a5"/><path d="M79 15C79 5 81 -3 83 -3C85 -2 83 8 80.6 15Z" fill="#f3b0a5"/>';break;
+  case 'dogears':head+=S('M63 21C57 26 57 40 63 43C68 42 70 32 70 22Z','#6b4a35',1.3);break;
+  case 'mouseears':head+=`<circle cx="70" cy="15" r="7.5" fill="#b9aea0" stroke="${OL}" stroke-width="1.3"/><circle cx="70" cy="15" r="4.6" fill="#f3b0a5"/><circle cx="84" cy="14" r="6.5" fill="#b9aea0" stroke="${OL}" stroke-width="1.3"/><circle cx="84" cy="14" r="3.8" fill="#f3b0a5"/>`;break;
+  case 'trunk':face+=`<path d="M92 47C101 50 102 60 96 66" stroke="${OL}" stroke-width="6.4" fill="none" stroke-linecap="round"/><path d="M92 47C101 50 102 60 96 66" stroke="${p.c1}" stroke-width="4" fill="none" stroke-linecap="round"/>`;break;
+  case 'snorkel':face+=S('M73 31H88V42H73Z','#7fd1ff',1.4).replace('fill="#7fd1ff"','fill="#7fd1ff" fill-opacity=".45"')+`<path d="M73 36L66 33" stroke="${OL}" stroke-width="1.6"/>`;back+=`<path d="M70 34V4" stroke="#ff9f43" stroke-width="3.2" stroke-linecap="round"/>`;break;
+  case 'headband':head+=S('M66 24C72 19 84 18 91 22L90.4 26C84 22.6 72 23.6 66.6 28Z','#e53935',1.2)+S('M66.6 25L58 21L59 28Z','#e53935',1);break;
+  case 'num':{const t=a.split(':')[1]||'';neck+=`<circle cx="44" cy="42" r="${t.length>2?11:9}" fill="#fff" stroke="${OL}" stroke-width="1.4"/><text x="44" y="${t.length>2?46:46.5}" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="${t.length>2?10:t.length>1?12:13}" fill="#e53935">${t}</text>`;break}
+
  }
  const tear=sad?'<path d="M84.6 41.6c-1.2 2-1.6 3.2-.4 4 1.2.6 2.2-.6 1.6-1.8z" fill="#6cc3ff" stroke="'+OL+'" stroke-width=".6"/>':'';
  const mouth=sad?`<path d="M88.6 52.6Q91.4 50.2 94.2 52.4" stroke="${OL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`:`<path d="M93.4 47.4V49.6M93.4 49.6C92.4 51.2 89.6 51.6 88 50.2M93.4 49.6C94.2 50.6 95.4 50.4 95.8 49.6" stroke="${OL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
@@ -374,6 +401,30 @@ ${neck}${head}${brow}${eye}${tear}
 ${S('M91.6 44.6C92.6 43.4 95 43.4 95.4 45C95 46.6 93.6 47.4 92.8 47.2C92 47 91.4 45.8 91.6 44.6Z','#e98a8a',1)}
 ${mouth}${face}
 <path d="M96 46.5L100 45.2M96 48L100 48.8M95.5 49.5L99.6 52" stroke="${OL}" stroke-width=".7" stroke-linecap="round" opacity=".7"/></svg>`}
+
+/* ---------- alba sad ---------- */
+const SETCOL={family:'#ff6fa3',numbers:'#3a7bff',school:'#2e9e5b',colours:'#ff8a1f',demo:'#9a6a3e'};
+const setCol=id=>SETCOL[id]||'#0f6e74';
+const SETALB={
+ family:[['mother','Maminka Růženka','#e8b36b','#fdfdfb',2,'pearls+flower'],['mom','Mamka Vanilka','#f1d7a6','#d46f3a',1,'bow+heart'],['father','Tatínek Oříšek','#8a5a3b','#fdfdfb',4,'tie+mustache'],['dad','Taťka Karamel','#c98a4b','#fdfdfb',3,'cap+mustache'],
+  ['grandma','Babička Vločka','#fdfdfb','#b9aea0',1,'bun+glasses'],['grandpa','Dědeček Kamínek','#b9aea0','#fdfdfb',2,'flatcap+mustache+glasses'],['brother','Brácha Rezek','#d46f3a','#fdfdfb',4,'cap+ball'],['sister','Ségra Zrzinka','#d9a066','#fdfdfb',2,'bow+wink'],
+  ['son','Synek Kakao','#6b4a35','#e8b36b',1,'skate'],['daughter','Dcerka Meruňka','#f6cfa3','#d46f3a',3,'wreath'],['aunt','Teta Lilinka','#c9b8d8','#fdfdfb',1,'pearls+sun'],['uncle','Strejda Uhlík','#3b2a20','#e8b36b',2,'beard+cap'],
+  ['baby','Mimi Smetánka','#f4e6cc','#fdfdfb',0,'pacifier'],['parents','Zamilovaný Perníček','#a8713f','#fdfdfb',2,'hearts2+love'],['grandparents','Praděda Mráček','#8e8a86','#fdfdfb',4,'flatcap+beard+glasses'],['cousin','Bratránek Kaštánek','#7d6b5d','#f4e6cc',3,'party+tongue']],
+ colours:[['red','Červenka','#e53935','#fdfdfb',0,'beret+brush'],['blue','Modrásek','#4a7bd8','#fdfdfb',0,'cap+splash'],['yellow','Žluťásek','#ffd23f','#fdfdfb',4,'star'],['green','Princ Žabák','#4caf50','#fdfdfb',0,'crown'],['orange','Pomeranč','#ff9f43','#fdfdfb',0,'party'],
+  ['purple','Fialka','#8a5cff','#fdfdfb',4,'wreath'],['pink','Růženka','#ff8fb8','#fdfdfb',0,'bow+love'],['brown','Čokoláda','#8a5a3b','#fdfdfb',0,'carrot'],['black','Ninja Uhlík','#2b2523','#fdfdfb',0,'headband+wink'],['white','Sněhulka','#fdfdfb','#c9e4ff',0,'santa'],
+  ['*bonus','Duhovka','#fdfdfb','#ff8fb8',4,'rainbow+wink']],
+ school:[['board','Paní učitelka Tabulka','#5a5552','#fdfdfb',4,'bun+glasses+pearls'],['pencil','Tužtička','#e8b36b','#fdfdfb',1,'pencil+wink'],['pencil case','Penálek','#c98a4b','#fdfdfb',2,'bow'],['felt-tip pen','Fixička','#fdfdfb','#ff8fb8',4,'splash+tongue'],
+  ['rubber','Gumička','#ff8fb8','#fdfdfb',0,'love'],['paper','Papírek','#fdfdfb','#c9e4ff',1,'heart'],['exercise book','Sešitka','#d9a066','#fdfdfb',3,'glasses'],['workbook','Pracant Ferda','#8a5a3b','#e8b36b',2,'cap+tie'],['pen','Pírko','#4a7bd8','#fdfdfb',0,'beret']],
+ demo:[['cat','Kočičák Mourek','#8e8a86','#fdfdfb',1,'catears+wink'],['dog','Pejsek Alík','#c98a4b','#fdfdfb',2,'dogears+tongue'],['rabbit','Zajíček Ušák','#fdfdfb','#b9aea0',0,'bunny'],['horse','Koník Hopík','#8a5a3b','#fdfdfb',4,'cap+carrot'],
+  ['mouse','Myška Pípa','#b9aea0','#fdfdfb',0,'mouseears'],['elephant','Slůně Chobotík','#8e8a86','#b9aea0',0,'trunk'],['fish','Rybička Bublinka','#7fd1ff','#fdfdfb',4,'snorkel'],['bird','Ptáček Pírko','#ffd23f','#7fd1ff',1,'wreath+wink']]};
+(()=>{const nm=['Nulka','Jednička','Dvojka','Trojka','Čtyřka','Pětka','Šestka','Sedmička','Osmička','Devítka','Desítka','Jedenáctka','Dvanáctka','Třináctka','Čtrnáctka','Patnáctka','Šestnáctka','Sedmnáctka','Osmnáctka','Devatenáctka','Dvacítka','Třicítka','Čtyřicítka','Padesátka','Šedesátka','Sedmdesátka','Osmdesátka','Devadesátka','Stovka'];
+ const w=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','a hundred'];
+ const v=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,30,40,50,60,70,80,90,100];
+ const extra={0:'wink',7:'star',13:'sun',20:'party',50:'tophat',100:'crown',3:'tongue',10:'cap',90:'glasses'};
+ SETALB.numbers=w.map((x,i)=>[x,nm[i],FUR[(i*4)%FUR.length],FUR[(i*4+9)%FUR.length],i%5===2?0:i%5,'num:'+v[i]+(extra[v[i]]?'+'+extra[v[i]]:'')])})();
+function setPig(listId,word){const a=SETALB[listId];if(!a)return null;const r=a.find(x=>x[0]===word.toLowerCase());if(!r)return null;
+ return{aid:listId+':'+r[0],c1:r[2],c2:r[3],pt:r[4],acc:r[5],name:r[1]}}
+const hasAid=aid=>P.pigs.some(x=>x.aid===aid);
 const DAILY=3,STOCKMAX=10;
 const today=()=>new Date().toLocaleDateString('sv');
 function food(){if(!P)return null;
@@ -395,14 +446,21 @@ const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c4-10 6-14 10-18M12 26c2-8 5-14 6-19M18 26c0-7 2-13 6-17M24 25c0-5 1-9 4-12" stroke="#c9a640" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`];
 function snackRow(n){return Array.from({length:5},(_,i)=>`<span class="${i<n?'':'e'}">${SNACKS[0]}</span>`).join('')}
-function albumCount(){return new Set(P.pigs.map(x=>x.aid)).size}
+function albumCount(){return new Set(P.pigs.filter(x=>typeof x.aid==='number').map(x=>x.aid)).size}
 function renderZoo(){const n=P.pigs.length;
-  $('#zoo-meta').textContent=(n?`Album: ${albumCount()} z ${album().length}. `:'')+foodText();
+  $('#zoo-meta').textContent=foodText();
   $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>pigView(p)).join('');$('#open-pen').hidden=!n}
-$('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid]||0)+1);
-  $('#pen-count').textContent=`Album: ${albumCount()} z ${album().length} morčátek`+(albumCount()===album().length?'. Máš celé album, hurá!':'');
-  $('#pen').innerHTML=album().map(a=>cnt[a.aid]?`<div class="card">${pigView(a,'')}<b>${esc(a.name)}</b>${cnt[a.aid]>1?`<span class="meta">×${cnt[a.aid]}</span>`:''}</div>`
-   :`<div class="card miss">${pigSvg({c1:'#d9d0bd',c2:'#d9d0bd',pt:0,acc:''},'')}<b>?</b></div>`).join('').replace(/<svg class=""/g,'<svg');
+const MISS=()=>`<div class="card miss">${pigSvg({c1:'#d9d0bd',c2:'#d9d0bd',pt:0,acc:''},'')}`;
+function setAlbumCount(id){const a=SETALB[id]||[];return [a.filter(x=>hasAid(id+':'+x[0])).length,a.length]}
+$('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid]||0)+1);let html='';
+  for(const l of S.lists){const A=SETALB[l.id];if(!A)continue;const [h,t]=setAlbumCount(l.id);
+    html+=`<h3 class="albh" style="--sc:${setCol(l.id)}">${esc(l.name)} <span>${h} z ${t}</span></h3>`+A.map(r=>{const aid=l.id+':'+r[0];
+      if(cnt[aid]){const pg={c1:r[2],c2:r[3],pt:r[4],acc:r[5]};return `<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView(pg,'')}<b>${esc(r[1])}</b></div>`}
+      const wd=l.words.find(x=>x.en.toLowerCase()===r[0]);return MISS()+`<b>?</b><span class="meta">${r[0]==='*bonus'?'bonus za celé album':esc(wd?wd.cz:'')}</span></div>`}).join('')}
+  const gen=album().filter(a=>cnt[a.aid]);
+  if(gen.length||S.lists.some(l=>!SETALB[l.id]))html+=`<h3 class="albh" style="--sc:#0f6e74">Společné album <span>${albumCount()} z ${album().length}</span></h3>`+album().map(a=>cnt[a.aid]?`<div class="card">${pigView(a,'')}<b>${esc(a.name)}</b>${cnt[a.aid]>1?`<span class="meta">×${cnt[a.aid]}</span>`:''}</div>`:MISS()+'<b>?</b></div>').join('');
+  $('#pen-count').textContent='Alba morčátek';
+  $('#pen').innerHTML=html.replace(/<svg class=""/g,'<svg');
   $('#pen-snacks').innerHTML=bowlRow();$('#pen-food').textContent=foodText();show('pen')};
 
 /* ---------- vysvětlení pravopisu ---------- */
@@ -453,8 +511,8 @@ function renderHome(){
   renderZoo();const el=$('#lists');
   if(!S.lists.length){el.innerHTML='<div class="card empty">Zatím tu není žádný seznam. Přidej první.</div>';return}
   el.innerHTML=S.lists.map(l=>{const n=l.words.length,m=l.words.filter(w=>getOk(l,w)>=2).length;
-    return `<div class="card"><h3>${esc(l.name)}</h3><div class="meta">${n} slov · umím ${m}</div>
-    <div class="bar"><i style="width:${n?Math.round(m/n*100):0}%"></i></div>
+    const al=SETALB[l.id]?setAlbumCount(l.id):null;return `<div class="card" style="border-top:10px solid ${setCol(l.id)}"><h3>${esc(l.name)}</h3><div class="meta">${n} slov · umím ${m}${al?` · morčátka ${al[0]} z ${al[1]}`:''}</div>
+    <div class="bar"><i style="width:${n?Math.round(m/n*100):0}%;background:${setCol(l.id)}"></i></div>
     <div class="row"><button data-play="${esc(l.id)}" ${n?'':'disabled'}>Hrát</button><button class="ghost" data-edit="${esc(l.id)}">Upravit</button></div></div>`}).join('');
   el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openSetup(b.dataset.play));
   el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
@@ -595,7 +653,11 @@ function wordDone(){
   const big=CARROT.replace('<svg','<svg style="width:52px;height:52px"');
   const was=isHungry(),hadPigs=P.pigs.length>0;
   const feedMsg=r=>r==='fed'&&hadPigs?' Hurá, morčátka jsou na dnešek nakrmená!':r==='stock'?' Mrkvička šla do zásoby.':'';
-  if(m===0){const r=addCarrot();const p=newPig();rew=`${pigSvg(p)}<span>Nové morčátko: ${esc(p.name)}! A k tomu mrkvička.${feedMsg(r)}</span>`;praise=rnd(['Perfektní!','Bez chybičky!','Jsi jednička!','Super!'])}
+  if(m===0){const r=addCarrot();const sp=setPig(curList.id,w.en),key=curList.id+'|'+w.en.toLowerCase();P.got=P.got||{};
+    let p=null;if(sp&&!hasAid(sp.aid)){p=sp;P.pigs.push({...sp})}else if(!sp&&!P.got[key]){p=newPig()}P.got[key]=1;
+    let bonus='';const B=SETALB[curList.id]&&SETALB[curList.id].find(x=>x[0]==='*bonus');
+    if(B&&!hasAid(curList.id+':*bonus')&&SETALB[curList.id].filter(x=>x[0][0]!=='*').every(x=>hasAid(curList.id+':'+x[0]))){const bp={aid:curList.id+':*bonus',c1:B[2],c2:B[3],pt:B[4],acc:B[5],name:B[1]};P.pigs.push(bp);bonus=`${pigSvg(bp)}<span>Celé album hotové! Bonus: ${esc(bp.name)}!</span>`}
+    rew=p?`${pigSvg(p)}<span>Nové morčátko: ${esc(p.name)}! A k tomu mrkvička.${feedMsg(r)}</span>${bonus}`:`${CARROT.replace('<svg','<svg style="width:52px;height:52px"')}<span>Tohle morčátko už máš, tak aspoň mrkvička!${feedMsg(r)}</span>${bonus}`;praise=rnd(['Perfektní!','Bez chybičky!','Jsi jednička!','Super!'])}
   else if(m===1){const r=addCarrot();rew=`${big}<span>Mrkvička pro morčátka!${feedMsg(r)}</span>`;praise='Dobrá práce!'}
   else if(m===2){praise='Skoro! Zkusíš to ještě jednou?'}
   else{const r=loseCarrot();if(r)rew=`<span style="opacity:.4">${big}</span><span>Morčátka přišla o jednu mrkvičku.</span>`;
