@@ -109,6 +109,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 .zoo .pigs:empty{display:none}
 .pig{width:68px;height:60px}
 .gift{min-height:34px!important;padding:2px 10px!important;margin:6px auto 0;font-size:14px}body.parent .gift{display:flex!important}
+.donebadge{display:inline-block;margin:4px 0 2px;padding:1px 10px;border-radius:10px;background:#1f9d55;color:#fff;font-weight:800;font-size:14px}
 .zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
 .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -512,7 +513,7 @@ $('#pl-add').onclick=()=>{const n=$('#pl-name').value.trim();if(!n){$('#pl-name'
 $('#pl-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pl-add').click()});
 $('#guest').onclick=()=>login({id:'guest',name:'Zkouška',guest:true,pigs:[],stock:0,ok:{}});
 $('#switch').onclick=()=>{P=null;S.cur=null;save();renderLogin();show('login')};
-$('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.stock=0;P.food=null;P.ok={};save();renderHome()});
+$('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.stock=0;P.food=null;P.ok={};P.done={};P.got={};save();renderHome()});
 
 const MASCOT={c1:'#e8963f',c2:'#2b2118',pt:2,acc:'',name:''};
 document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
@@ -534,10 +535,11 @@ function renderHome(){
   renderZoo();const el=$('#lists');
   if(!S.lists.length){el.innerHTML='<div class="card empty">Zatím tu není žádný seznam. Přidej první.</div>';return}
   el.innerHTML=S.lists.map(l=>{const n=l.words.length,m=l.words.filter(w=>getOk(l,w)>=2).length;
-    const al=SETALB[l.id]?setAlbumCount(l.id):null,G0=P.got||{},gotN=l.words.filter(w=>G0[l.id+'|'+w.en.toLowerCase()]).length,pct=al?Math.round(al[0]/al[1]*100):n?Math.round(gotN/n*100):0;return `<div class="card" style="border-top:10px solid ${setCol(l.id)}"><h3>${esc(l.name)}</h3><div class="meta">${n} slov · ${al?`morčátka ${al[0]} z ${al[1]}`:`bez chyby ${gotN} z ${n}`}</div>
+    const al=SETALB[l.id]?setAlbumCount(l.id):null,G0=P.got||{},gotN=l.words.filter(w=>G0[l.id+'|'+w.en.toLowerCase()]).length,pct=al?Math.round(al[0]/al[1]*100):n?Math.round(gotN/n*100):0;return `<div class="card" style="border-top:10px solid ${setCol(l.id)}"><h3>${esc(l.name)}</h3>${P.done&&P.done[l.id]?'<div class="donebadge">✓ Splněno</div>':''}<div class="meta">${n} slov · ${al?`morčátka ${al[0]} z ${al[1]}`:`bez chyby ${gotN} z ${n}`}</div>
     <div class="bar"><i style="width:${pct}%;background:${setCol(l.id)}"></i></div>
-    <div class="row"><button data-play="${esc(l.id)}" ${n?'':'disabled'}>Hrát</button><button class="ghost po" data-edit="${esc(l.id)}">Upravit</button></div></div>`}).join('');
+    <div class="row"><button data-play="${esc(l.id)}" ${n?'':'disabled'}>Hrát</button><button class="ghost po" data-edit="${esc(l.id)}">Upravit</button>${P.done&&P.done[l.id]?`<button class="ghost po" data-undone="${esc(l.id)}">Zrušit splnění</button>`:''}</div></div>`}).join('');
   el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openSetup(b.dataset.play));
+  el.querySelectorAll('[data-undone]').forEach(b=>b.onclick=()=>armed(b,'Opravdu zrušit?',()=>{delete P.done[b.dataset.undone];if(!P.guest)save();renderHome()}));
   el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
 }
 $('#new').onclick=()=>openEdit(null);
@@ -688,7 +690,7 @@ function wordDone(){
     praise='Tohle bylo těžké. Zkusíš to ještě jednou?'}
   G.pigsWon=(G.pigsWon||0)+(rew.split('class="pig"').length-1);
   save();$('#reward').innerHTML=rew;$('#reward').hidden=!rew;$('#snacks').innerHTML=P.pigs.length?bowlRow():'';
-  const prev=G.res[G.wi];G.res[G.wi]=prev!=null?Math.min(prev,m):m;
+  G.first=G.first||{};if(G.first[G.wi]==null)G.first[G.wi]=m;const prev=G.res[G.wi];G.res[G.wi]=prev!=null?Math.min(prev,m):m;
   G.pushed=false;if(st<3&&!G.retried.has(G.wi)){G.retried.add(G.wi);G.queue.push(G.wi);G.pushed=true}
   render();$('#slots').classList.remove('pop');void $('#slots').offsetWidth;$('#slots').classList.add('pop');
   $('#w-stars').textContent=errTxt(m);$('#w-stars').style.color=m===0?'var(--ok)':m===1?'var(--teal)':'var(--coral)';
@@ -705,12 +707,15 @@ let flashT=null;
 $('#help').onclick=()=>{if(!G||G.done||G.showing||G.pos<0)return;
   G.hints++;G.miss++;G.flash=G.pos;render();
   clearTimeout(flashT);flashT=setTimeout(()=>{if(G){G.flash=null;if(!G.done)render()}},1500)};
-function finish(){
+function finish(){if(G.finished)return;G.finished=1;
   const ids=Object.keys(G.res).map(Number),perfect=ids.filter(i=>G.res[i]===0).length;
+  const F=G.first||{},cleared=ids.length===curList.words.length&&ids.every(i=>F[i]===0);if(cleared){P.done=P.done||{};const firstTime=!P.done[curList.id];P.done[curList.id]=1;if(!P.guest)save();G.cleared=firstTime?2:1}
   $('#d-stars').textContent=`Bez chyby ${perfect} z ${ids.length}`;
   const pw=G.pigsWon||0;$('#d-praise').dataset.p=pw;
   const r=ids.length?perfect/ids.length:0;$('#d-praise').textContent=r===1?'Všechno bez chyby. Mistryně pravopisu!':r>=.75?'Skvělá práce! Už toho umíš hodně.':'Dobrý začátek. Ještě jedno kolo a bude to!';
   if(pw)$('#d-praise').textContent+=` V tomhle kole jsi získala ${pw} ${pw===1?'morčátko':pw<5?'morčátka':'morčátek'}.`;
+  if(G.cleared)$('#d-praise').textContent+=G.cleared===2?' Hurá, celá sada je splněná!':' Sadu máš pořád splněnou.';
+  else if(ids.length===curList.words.length)$('#d-praise').textContent+=' Sada bude splněná, až v jednom kole napíšeš všechna slova napoprvé bez chyby a bez nápovědy.';
   $('#d-rows').innerHTML=ids.map(i=>{const w=curList.words[i];return `<tr><td><b>${esc(w.en)}</b> <span class="meta">${esc(w.cz)}</span></td><td>${errTxt(G.res[i])}</td></tr>`}).join('');
   G.missed=ids.filter(i=>G.res[i]>0);$('#again-miss').hidden=!G.missed.length;
   const missed=G.missed,all=curList.words.map((_,i)=>i);
