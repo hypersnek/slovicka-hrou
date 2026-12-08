@@ -117,6 +117,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 @media (prefers-reduced-motion:reduce){.hungry{animation:none}}
 .knuk{position:absolute;right:-30px;top:38px;background:#fff;border:2px solid #0f6e74;border-radius:10px;padding:1px 6px;font:800 13px/1.2 'Baloo 2',system-ui,sans-serif;color:#0f6e74;white-space:nowrap;z-index:3;animation:kpop .25s ease-out}
 @keyframes kpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.prem{position:relative;display:inline-block;line-height:0;vertical-align:top;filter:drop-shadow(0 0 5px rgba(255,200,40,.95))}.prem i{position:absolute;color:#f5b400;font-style:normal;font-size:14px;line-height:1}.prem i:nth-of-type(1){left:0;top:12%}.prem i:nth-of-type(2){right:0;top:0;font-size:11px}.prem i:nth-of-type(3){right:18%;bottom:6%;font-size:10px}
+.dprem{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 12px;font-weight:700;font-size:19px}.dprem[hidden]{display:none}.dprem svg{width:120px;height:106px}
 .zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
 .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -245,7 +247,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
   <div class="bubble"><div><ol><li>Podívej se, kolik slov jsi napsala <b>bez chyby</b>.</li><li>Slova s chybou si procvič znovu: klepni na <b>Procvičit chybná slova</b>.</li><li>Nebo klepni na <b>Domů</b> a podívej se na svoje morčátka.</li></ol></div></div>
   <div class="stage">
     <div class="big" id="d-stars"></div>
-    <div class="praise" id="d-praise"></div>
+    <div class="praise" id="d-praise"></div><div id="d-prem" class="dprem" hidden></div>
     <table class="res"><tbody id="d-rows"></tbody></table>
     <div class="row" style="justify-content:center">
       <button id="again-miss" class="coral">Procvičit chybná slova</button>
@@ -423,6 +425,8 @@ ${mouth}${face}
 <path d="M96 46.5L100 45.2M96 48L100 48.8M95.5 49.5L99.6 52" stroke="${OL}" stroke-width=".7" stroke-linecap="round" opacity=".7"/></svg>`}
 
 /* ---------- alba sad ---------- */
+const PREMIUM={family:['Zlatíčko','#f2c14e','#fff1b8',2,'crown+pearls+heart'],numbers:['Zlatý Počtář','#e9b437','#fff1b8',1,'crown+glasses+num:100'],school:['Zlatá Ředitelka','#f2c14e','#fff7d6',4,'crown+glasses+bowtie'],colours:['Zlatá Duha','#f2c14e','#fff1b8',3,'crown+rainbow'],demo:['Zlatý Mrkáček','#e9a93a','#fff1b8',2,'crown+scarf+wink']};
+const premPig=id=>{const r=PREMIUM[id];return r?{aid:id+':*premium',name:r[0],c1:r[1],c2:r[2],pt:r[3],acc:r[4],prem:1}:null};
 const SETCOL={family:'#ff6fa3',numbers:'#3a7bff',school:'#2e9e5b',colours:'#ff8a1f',demo:'#9a6a3e'};
 const setCol=id=>SETCOL[id]||'#0f6e74';
 const SETALB={
@@ -469,7 +473,7 @@ function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné
   return h===0?`Máš ${mm}. Dnes jsou všechna nakrmená a mají radost. ${zs}`
    :`Máš ${mm}. Hladová a smutná: ${h}. Za každé slovo bez chyby nebo s 1 chybou nakrmíš jedno. ${zs}`}
 function bowlRow(){const h=hungryN(),n=P.pigs.length;return `<span>${SNACKS[0]}</span><span class="meta" style="align-self:center;margin-left:6px">nakrmeno ${n-h} z ${n}${h?` · hladová ${h}`:''} · zásoba ${P.stock}</span>`}
-const pigView=(p,cls)=>{const sad=sadPig(p),svg=pigSvg(p,cls,sad);return sad?`<span class="hungry">${svg}<span class="hbub">${SNACKS[0]}?</span></span>`:svg};
+const pigView=(p,cls)=>{const sad=sadPig(p);let svg=pigSvg(p,cls,sad);if(p.prem)svg=`<span class="prem">${svg}<i>✦</i><i>✦</i><i>✦</i></span>`;return sad?`<span class="hungry">${svg}<span class="hbub">${SNACKS[0]}?</span></span>`:svg};
 const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26 24 8l2 4L11 28z" fill="#f28a2e"/><path d="M23 8l3-5M24 9l5-2M24 8l1-6" stroke="#3aa04a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
@@ -486,7 +490,8 @@ $('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid
   for(const l of S.lists){const A=SETALB[l.id];if(!A)continue;const [h,t]=setAlbumCount(l.id);
     html+=`<h3 class="albh" style="--sc:${setCol(l.id)}">${esc(l.name)} <span>${h} z ${t}</span></h3>`+A.map(r=>{const aid=l.id+':'+r[0];
       if(cnt[aid]){const pg={c1:r[2],c2:r[3],pt:r[4],acc:r[5]};return `<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView({...pg,aid},'')}<b>${esc(r[1])}</b></div>`}
-      const wd=l.words.find(x=>x.en.toLowerCase()===r[0]);return MISS()+`<b>?</b><span class="meta">${r[0]==='*bonus'?'bonus za celé album':esc(wd?wd.cz:'')}</span>${r[0]==='*bonus'?'':`<button class="ghost po gift" data-gl="${esc(l.id)}" data-gw="${esc(r[0])}">Darovat</button>`}</div>`}).join('')}
+      const wd=l.words.find(x=>x.en.toLowerCase()===r[0]);return MISS()+`<b>?</b><span class="meta">${r[0]==='*bonus'?'bonus za celé album':esc(wd?wd.cz:'')}</span>${r[0]==='*bonus'?'':`<button class="ghost po gift" data-gl="${esc(l.id)}" data-gw="${esc(r[0])}">Darovat</button>`}</div>`}).join('');
+    const pp=premPig(l.id);if(pp)html+=hasAid(pp.aid)?`<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView(pp,'')}<b>${esc(pp.name)}</b><span class="meta">prémiové</span></div>`:MISS()+`<b>?</b><span class="meta">prémiové za splněnou sadu</span></div>`}
   const gen=album().filter(a=>cnt[a.aid]);
   if(gen.length||S.lists.some(l=>!SETALB[l.id]))html+=`<h3 class="albh" style="--sc:#0f6e74">Společné album <span>${albumCount()} z ${album().length}</span></h3>`+album().map(a=>cnt[a.aid]?`<div class="card">${pigView(a,'')}<b>${esc(a.name)}</b>${cnt[a.aid]>1?`<span class="meta">×${cnt[a.aid]}</span>`:''}</div>`:MISS()+'<b>?</b></div>').join('');
   $('#pen-count').textContent='Alba morčátek';
@@ -537,20 +542,27 @@ const MASCOT={c1:'#e8963f',c2:'#2b2118',pt:2,acc:'',name:''};
 document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
 
 /* ---------- knučení hladových morčátek ---------- */
-let actx=null;
-function unlockAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();
-  const b=actx.createBuffer(1,1,22050),src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start(0)}catch(e){}}
+/* zvuk přes <audio> s vygenerovaným WAV: na iOS hraje i v tichém režimu, Web Audio ne */
+const kaud=new Audio();kaud.preload='auto';let kunlocked=false;const WAVS={};
+function makeWav(n){const sr=22050,gap=.22,len=Math.ceil(sr*(gap*n+.1)),data=new Int16Array(len);
+  for(let k=0;k<n;k++){const f0=1000+Math.random()*250,st=Math.floor(k*gap*sr),dur=Math.floor(.16*sr);let ph=0;
+    for(let i=0;i<dur&&st+i<len;i++){const t=i/sr,f=t<.07?f0*(1+.6*t/.07):f0*(1.6-.35*Math.min(1,(t-.07)/.07));ph+=2*Math.PI*f/sr;
+      const env=Math.min(1,t/.015)*Math.exp(-t*22);data[st+i]=Math.round(Math.sin(ph)*env*.5*32767)}}
+  const buf=new ArrayBuffer(44+len*2),v=new DataView(buf),w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++)v.setInt16(44+i*2,data[i],true);return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
+const wavFor=n=>WAVS[n]||(WAVS[n]=makeWav(n));
+function unlockAudio(){if(kunlocked)return;try{kaud.src=wavFor(0);const pr=kaud.play();
+  const done=()=>{kunlocked=true};if(pr&&pr.then)pr.then(done).catch(()=>{});else done()}catch(e){}}
 document.addEventListener('touchend',unlockAudio,{passive:true});document.addEventListener('click',unlockAudio);
-function squeak(t){const o=actx.createOscillator(),g=actx.createGain(),f=1000+Math.random()*250;o.type='sine';
-  o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.6,t+.07);o.frequency.linearRampToValueAtTime(f*1.25,t+.14);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.16);
-  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.18)}
+function playKnuk(n){if(!kunlocked)return;try{kaud.src=wavFor(n);kaud.volume=1;const pr=kaud.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
 function knuk(){const vis=['v-home','v-pen'].some(id=>{const v=document.getElementById(id);return v&&v.classList.contains('on')});
   if(!vis||document.hidden)return;const hs=[...document.querySelectorAll('.view.on .hungry')];if(!hs.length)return;
   const h=hs[Math.floor(Math.random()*hs.length)],n=3+Math.floor(Math.random()*3);
   const b=document.createElement('span');b.className='knuk';b.textContent=Array(2).fill('knuk').join(' ')+'!';h.appendChild(b);
   setTimeout(()=>b.remove(),n*220+1200);
-  if(actx&&actx.state==='running'){const t0=actx.currentTime+.05;for(let i=0;i<n;i++)squeak(t0+i*.22)}}
+  playKnuk(n)}
 (function loop(){setTimeout(()=>{knuk();loop()},15000+Math.random()*20000)})();
 
 /* ---------- rodičovský režim ---------- */
@@ -744,11 +756,12 @@ $('#help').onclick=()=>{if(!G||G.done||G.showing||G.pos<0)return;
   clearTimeout(flashT);flashT=setTimeout(()=>{if(G){G.flash=null;if(!G.done)render()}},1500)};
 function finish(){if(G.finished)return;G.finished=1;
   const ids=Object.keys(G.res).map(Number),perfect=ids.filter(i=>G.res[i]===0).length;
-  const F=G.first||{},cleared=ids.length===curList.words.length&&ids.every(i=>F[i]===0);if(cleared){P.done=P.done||{};const firstTime=!P.done[curList.id];P.done[curList.id]=1;if(!P.guest)save();G.cleared=firstTime?2:1}
+  const F=G.first||{},cleared=ids.length===curList.words.length&&ids.every(i=>F[i]===0);if(cleared){P.done=P.done||{};const firstTime=!P.done[curList.id];P.done[curList.id]=1;G.cleared=firstTime?2:1;const pp=premPig(curList.id);G.prem=null;if(pp&&!hasAid(pp.aid)){P.pigs.push(pp);G.prem=pp}if(!P.guest)save()}
   $('#d-stars').textContent=`Bez chyby ${perfect} z ${ids.length}`;
   const pw=G.pigsWon||0;$('#d-praise').dataset.p=pw;
   const r=ids.length?perfect/ids.length:0;$('#d-praise').textContent=r===1?'Všechno bez chyby. Mistryně pravopisu!':r>=.75?'Skvělá práce! Už toho umíš hodně.':'Dobrý začátek. Ještě jedno kolo a bude to!';
   if(pw)$('#d-praise').textContent+=` V tomhle kole jsi získala ${pw} ${pw===1?'morčátko':pw<5?'morčátka':'morčátek'}.`;
+  $('#d-prem').hidden=!G.prem;if(G.prem)$('#d-prem').innerHTML=`${pigView(G.prem,'')}<span>Prémiové morčátko za splněnou sadu: <b>${esc(G.prem.name)}</b>!</span>`;
   if(G.cleared)$('#d-praise').textContent+=G.cleared===2?' Hurá, celá sada je splněná!':' Sadu máš pořád splněnou.';
   else if(ids.length===curList.words.length)$('#d-praise').textContent+=' Sada bude splněná, až v jednom kole napíšeš všechna slova napoprvé bez chyby a bez nápovědy.';
   $('#d-rows').innerHTML=ids.map(i=>{const w=curList.words[i];return `<tr><td><b>${esc(w.en)}</b> <span class="meta">${esc(w.cz)}</span></td><td>${errTxt(G.res[i])}</td></tr>`}).join('');
