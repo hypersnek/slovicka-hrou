@@ -435,7 +435,7 @@ const SETALB={
 function setPig(listId,word){const a=SETALB[listId];if(!a)return null;const r=a.find(x=>x[0]===word.toLowerCase());if(!r)return null;
  return{aid:listId+':'+r[0],c1:r[2],c2:r[3],pt:r[4],acc:r[5],name:r[1]}}
 const hasAid=aid=>P.pigs.some(x=>x.aid===aid);
-const DAILY=3,STOCKMAX=10;
+const DAILY=3,STOCKMAX=50;
 const today=()=>new Date().toLocaleDateString('sv');
 function food(){if(!P)return null;
   if(P.snacks!=null){P.stock=Math.min(STOCKMAX,(P.stock||0)+P.snacks);delete P.snacks;delete P.hungry}
