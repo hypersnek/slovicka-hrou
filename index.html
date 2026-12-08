@@ -115,6 +115,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 .hbub{position:absolute;top:2px;right:-8px;display:flex;align-items:center;gap:1px;background:#fff;border:2px solid #ff6b4a;border-radius:12px;padding:0 5px 0 3px;font-weight:800;font-size:15px;line-height:1.3;color:#ff6b4a}.hbub svg{width:22px;height:22px}
 @keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.hungry{animation:none}}
+.knuk{position:absolute;right:-30px;top:38px;background:#fff;border:2px solid #0f6e74;border-radius:10px;padding:1px 6px;font:800 13px/1.2 'Baloo 2',system-ui,sans-serif;color:#0f6e74;white-space:nowrap;z-index:3;animation:kpop .25s ease-out}
+@keyframes kpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
 .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -532,6 +534,23 @@ $('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P
 
 const MASCOT={c1:'#e8963f',c2:'#2b2118',pt:2,acc:'',name:''};
 document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
+
+/* ---------- knučení hladových morčátek ---------- */
+let actx=null;
+function unlockAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();
+  const b=actx.createBuffer(1,1,22050),src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start(0)}catch(e){}}
+document.addEventListener('touchend',unlockAudio,{passive:true});document.addEventListener('click',unlockAudio);
+function squeak(t){const o=actx.createOscillator(),g=actx.createGain(),f=1000+Math.random()*250;o.type='sine';
+  o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.6,t+.07);o.frequency.linearRampToValueAtTime(f*1.25,t+.14);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+  o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.18)}
+function knuk(){const vis=['v-home','v-pen'].some(id=>{const v=document.getElementById(id);return v&&v.classList.contains('on')});
+  if(!vis||document.hidden)return;const hs=[...document.querySelectorAll('.view.on .hungry')];if(!hs.length)return;
+  const h=hs[Math.floor(Math.random()*hs.length)],n=3+Math.floor(Math.random()*3);
+  const b=document.createElement('span');b.className='knuk';b.textContent=Array(2).fill('knuk').join(' ')+'!';h.appendChild(b);
+  setTimeout(()=>b.remove(),n*220+1200);
+  if(actx&&actx.state==='running'){const t0=actx.currentTime+.05;for(let i=0;i<n;i++)squeak(t0+i*.22)}}
+(function loop(){setTimeout(()=>{knuk();loop()},15000+Math.random()*20000)})();
 
 /* ---------- rodičovský režim ---------- */
 let pAns=0;
