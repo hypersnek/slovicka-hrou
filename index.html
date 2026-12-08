@@ -106,6 +106,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 .zoo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 18px}
 .zoo .pigs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 300px}
 .pig{width:68px;height:60px}
+.zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
 .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @media(prefers-reduced-motion:reduce){.eye{animation:none}}
@@ -455,7 +456,7 @@ function snackRow(n){return Array.from({length:5},(_,i)=>`<span class="${i<n?'':
 function albumCount(){return new Set(P.pigs.filter(x=>typeof x.aid==='number').map(x=>x.aid)).size}
 function renderZoo(){const n=P.pigs.length;
   $('#zoo-meta').textContent=foodText();
-  $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>pigView(p)).join('');$('#open-pen').hidden=!n}
+  $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>`<figure class="zp">${pigView(p)}<figcaption>${esc(p.name||'')}</figcaption></figure>`).join('');$('#open-pen').hidden=!n}
 const MISS=()=>`<div class="card miss">${pigSvg({c1:'#d9d0bd',c2:'#d9d0bd',pt:0,acc:''},'')}`;
 function setAlbumCount(id){const a=SETALB[id]||[];return [a.filter(x=>hasAid(id+':'+x[0])).length,a.length]}
 $('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid]||0)+1);let html='';
