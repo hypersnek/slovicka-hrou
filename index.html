@@ -534,8 +534,8 @@ function renderHome(){
   renderZoo();const el=$('#lists');
   if(!S.lists.length){el.innerHTML='<div class="card empty">Zatím tu není žádný seznam. Přidej první.</div>';return}
   el.innerHTML=S.lists.map(l=>{const n=l.words.length,m=l.words.filter(w=>getOk(l,w)>=2).length;
-    const al=SETALB[l.id]?setAlbumCount(l.id):null;return `<div class="card" style="border-top:10px solid ${setCol(l.id)}"><h3>${esc(l.name)}</h3><div class="meta">${n} slov · umím ${m}${al?` · morčátka ${al[0]} z ${al[1]}`:''}</div>
-    <div class="bar"><i style="width:${n?Math.round(m/n*100):0}%;background:${setCol(l.id)}"></i></div>
+    const al=SETALB[l.id]?setAlbumCount(l.id):null,G0=P.got||{},gotN=l.words.filter(w=>G0[l.id+'|'+w.en.toLowerCase()]).length,pct=al?Math.round(al[0]/al[1]*100):n?Math.round(gotN/n*100):0;return `<div class="card" style="border-top:10px solid ${setCol(l.id)}"><h3>${esc(l.name)}</h3><div class="meta">${n} slov · ${al?`morčátka ${al[0]} z ${al[1]}`:`bez chyby ${gotN} z ${n}`}</div>
+    <div class="bar"><i style="width:${pct}%;background:${setCol(l.id)}"></i></div>
     <div class="row"><button data-play="${esc(l.id)}" ${n?'':'disabled'}>Hrát</button><button class="ghost po" data-edit="${esc(l.id)}">Upravit</button></div></div>`}).join('');
   el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openSetup(b.dataset.play));
   el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
