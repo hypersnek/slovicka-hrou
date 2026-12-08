@@ -111,6 +111,10 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 .gift{min-height:34px!important;padding:2px 10px!important;margin:6px auto 0;font-size:14px}body.parent .gift{display:flex!important}
 .donebadge{display:inline-block;margin:4px 0 2px;padding:1px 10px;border-radius:10px;background:#1f9d55;color:#fff;font-weight:800;font-size:14px}
 .chipsrow{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}.fchip{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;background:#fff1d6;box-shadow:inset 0 0 0 2px #f0b65a;font-weight:700;font-size:15px}.fchip svg{width:22px;height:22px}.fchip.sad{background:#ffe7e1;box-shadow:inset 0 0 0 2px #ff8a6e}.fchip.ok{background:#e3f6ea;box-shadow:inset 0 0 0 2px #7ccf9b}
+.hungry{position:relative;display:inline-block;line-height:0;vertical-align:top;animation:wob 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.hbub{position:absolute;top:2px;right:-8px;display:flex;align-items:center;gap:1px;background:#fff;border:2px solid #ff6b4a;border-radius:12px;padding:0 5px 0 3px;font-weight:800;font-size:15px;line-height:1.3;color:#ff6b4a}.hbub svg{width:22px;height:22px}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.hungry{animation:none}}
 .zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
 .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -463,7 +467,7 @@ function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné
   return h===0?`Máš ${mm}. Dnes jsou všechna nakrmená a mají radost. ${zs}`
    :`Máš ${mm}. Hladová a smutná: ${h}. Za každé slovo bez chyby nebo s 1 chybou nakrmíš jedno. ${zs}`}
 function bowlRow(){const h=hungryN(),n=P.pigs.length;return `<span>${SNACKS[0]}</span><span class="meta" style="align-self:center;margin-left:6px">nakrmeno ${n-h} z ${n}${h?` · hladová ${h}`:''} · zásoba ${P.stock}</span>`}
-const pigView=(p,cls)=>pigSvg(p,cls,sadPig(p));
+const pigView=(p,cls)=>{const sad=sadPig(p),svg=pigSvg(p,cls,sad);return sad?`<span class="hungry">${svg}<span class="hbub">${SNACKS[0]}?</span></span>`:svg};
 const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26 24 8l2 4L11 28z" fill="#f28a2e"/><path d="M23 8l3-5M24 9l5-2M24 8l1-6" stroke="#3aa04a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
