@@ -150,7 +150,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
       <li>Klepni na <b>Poslechni</b> a uslyšíš ho anglicky. <b>Pomalu</b> ho řekne pomaleji.</li>
       <li>Napiš anglické slovo písmenko po písmenku. Správné písmenko se objeví v políčku, špatné políčkem zatřese.</li>
       <li>Nevíš, jak dál? Klepni na <b>Nápověda</b> a na chvilku uvidíš další písmenko. Počítá se to ale jako chyba.</li>
-      <li>Bez chyby = <b>nové morčátko a mrkvička</b>. 1 chyba = <b>mrkvička</b>.</li><li>Každé morčátko <b>sní přes noc 1 mrkvičku</b> ze zásoby. Když mrkvičky nestačí, některá morčátka mají hlad a jsou smutná. Nakrmíš je dalšími slovy.</li>
+      <li>Bez chyby = <b>nové morčátko a mrkvička</b>. 1 chyba = <b>mrkvička</b>.</li><li>Přes noc morčátka <b>spapají mrkvičky ze zásoby</b> a ráno má pár z nich zase hlad. Hladová jsou smutná, nakrmíš je dalšími slovy.</li>
       <li>2 a víc chyb? Nevadí, klepni na <b>Zkusit znovu</b>. Při 3 a víc chybách ale morčátka přijdou o jednu mrkvičku.</li>
       <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
     </ol>
@@ -196,7 +196,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub">Každá sada slovíček má svoje album. Když napíšeš slovo poprvé bez chyby a bez nápovědy, přiběhne jeho morčátko. Šedá morčátka teprve čekají. Pod každým je napsané, jaké slovo musíš umět. Každé morčátko sní přes noc 1 mrkvičku ze zásoby. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Nejdřív dostanou hladová morčátka, ostatní mrkvičky jdou do zásoby. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
+  <p class="sub">Každá sada slovíček má svoje album. Když napíšeš slovo poprvé bez chyby a bez nápovědy, přiběhne jeho morčátko. Šedá morčátka teprve čekají. Pod každým je napsané, jaké slovo musíš umět. Přes noc morčátka spapají mrkvičky ze zásoby a ráno má pár z nich zase hlad. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Nejdřív dostanou hladová morčátka, ostatní mrkvičky jdou do zásoby. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
   <p id="pen-count" style="text-align:center;font-weight:800;font-size:22px;margin:0 0 4px"></p><p id="pen-food" style="text-align:center;font-weight:700;margin:0 0 6px"></p><div class="snackbar" id="pen-snacks"></div>
   <div class="pen" id="pen"></div>
 </section>
@@ -444,19 +444,24 @@ function food(){if(!P)return null;
   if(P.snacks!=null){P.stock=Math.min(STOCKMAX,(P.stock||0)+P.snacks);delete P.snacks;delete P.hungry}
   P.stock=P.stock||0;
   const N=P.pigs.length;
-  if(P.food&&P.food.need==null){const wasFed=P.food.bowl>=3;P.food.need=N;P.food.bowl=wasFed?N:Math.min(P.food.bowl,N)}
-  if(!P.food||P.food.day!==today()){const b=Math.min(N,P.stock);P.stock-=b;P.food={day:today(),bowl:b,need:N};save()}
+  if(P.food&&!Array.isArray(P.food.sad)){const f=P.food,need=f.need!=null?f.need:N,bowl=f.need!=null?f.bowl:(f.bowl>=3?N:Math.min(f.bowl,N));f.sad=[];for(let i=bowl;i<need;i++)f.sad.push(i)}
+  if(!P.food||P.food.day!==today()){
+    /* přes noc: morčátka snědí zásobu (nejvýš 1 mrkvička na morčátko); ráno má hlad aspoň 1 a nejvýš každé páté */
+    const eat=Math.min(N,P.stock);P.stock-=eat;
+    const h=N?Math.min(N,Math.max(1,Math.min(N-eat,Math.ceil(N/5)))):0;
+    const idx=shuffle(Array.from({length:N},(_,i)=>i)).slice(0,h);
+    P.food={day:today(),sad:idx,eaten:eat};save()}
   return P.food}
-const hungryN=()=>{if(!P||!P.pigs.length)return 0;const f=food();return Math.max(0,f.need-f.bowl)};
+const hungryN=()=>{if(!P||!P.pigs.length)return 0;return food().sad.length};
 const isHungry=()=>hungryN()>0;
-function sadPig(p){if(!P)return false;const f=food();let i=P.pigs.indexOf(p);if(i<0&&p.aid!=null)i=P.pigs.findIndex(x=>x.aid===p.aid);return i>=f.bowl&&i<f.need}
-function addCarrot(){const f=food();if(f.bowl<f.need){f.bowl++;return f.bowl===f.need?'fed':'bowl'}if(P.stock>=STOCKMAX)return 'full';P.stock++;return 'stock'}
-function loseCarrot(){const f=food();if(P.stock>0){P.stock--;return 'stock'}if(f.bowl>0){f.bowl--;return 'bowl'}return null}
+function sadPig(p){if(!P)return false;const f=food();let i=P.pigs.indexOf(p);if(i<0&&p.aid!=null)i=P.pigs.findIndex(x=>x.aid===p.aid);return f.sad.indexOf(i)>=0}
+function addCarrot(){const f=food();if(f.sad.length){f.sad.pop();return f.sad.length?'bowl':'fed'}if(P.stock>=STOCKMAX)return 'full';P.stock++;return 'stock'}
+function loseCarrot(){const f=food();if(P.stock>0){P.stock--;return 'stock'}const ok=P.pigs.map((_,i)=>i).filter(i=>f.sad.indexOf(i)<0);if(ok.length){f.sad.push(rnd(ok));return 'bowl'}return null}
 function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné. Napiš slovo bez chyby a první přiběhne!';
   const mm=`${n} ${n===1?'morčátko':n<5?'morčátka':'morčátek'}`,h=hungryN(),zs=`V zásobě máš ${P.stock} ${P.stock===1?'mrkvičku':P.stock>1&&P.stock<5?'mrkvičky':'mrkviček'}.`;
-  return h===0?`Máš ${mm}. Dnes jsou všechna nakrmená a mají radost. ${zs} Každé morčátko sní přes noc 1 mrkvičku.`
+  return h===0?`Máš ${mm}. Dnes jsou všechna nakrmená a mají radost. ${zs}`
    :`Máš ${mm}. Hladová a smutná: ${h}. Za každé slovo bez chyby nebo s 1 chybou nakrmíš jedno. ${zs}`}
-function bowlRow(){const f=food(),h=hungryN();return `<span>${SNACKS[0]}</span><span class="meta" style="align-self:center;margin-left:6px">nakrmeno ${Math.min(f.bowl,f.need)} z ${f.need}${h?` · hladová ${h}`:''} · zásoba ${P.stock}</span>`}
+function bowlRow(){const h=hungryN(),n=P.pigs.length;return `<span>${SNACKS[0]}</span><span class="meta" style="align-self:center;margin-left:6px">nakrmeno ${n-h} z ${n}${h?` · hladová ${h}`:''} · zásoba ${P.stock}</span>`}
 const pigView=(p,cls)=>pigSvg(p,cls,sadPig(p));
 const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26 24 8l2 4L11 28z" fill="#f28a2e"/><path d="M23 8l3-5M24 9l5-2M24 8l1-6" stroke="#3aa04a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
