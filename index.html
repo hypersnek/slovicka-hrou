@@ -246,7 +246,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 </div>
 
 <script>
-{
+window.addEventListener("error",function(e){var d=document.getElementById("jserr");if(!d){d=document.createElement("div");d.id="jserr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;background:#fff3f0;color:#b3261e;border:2px solid #b3261e;border-radius:12px;padding:10px;font:14px system-ui;z-index:9999";document.body.appendChild(d)}d.textContent="Chyba: "+(e.message||e)+" (řádek "+(e.lineno||"?")+")"});
+(function(){"use strict";
 const K='slovicka.v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -713,7 +714,7 @@ function finish(){
 }
 P=S.players.find(p=>p.id===S.cur)||null;
 if(P)show('home');else{renderLogin()}
-}
+})();
 </script>
 </body>
 </html>
