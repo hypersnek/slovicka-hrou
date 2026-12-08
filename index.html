@@ -255,7 +255,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const DEMO={id:'demo',name:'Zvířata - Animals',words:[['cat','kočka'],['dog','pes'],['rabbit','králík'],['horse','kůň'],['mouse','myš'],['elephant','slon'],['fish','ryba'],['bird','pták']].map(([en,cz])=>({en,cz,ok:0}))};
 const mk=(id,name,pairs)=>({id,name,words:pairs.map(([en,cz])=>({en,cz,ok:0}))});
 const PRESETS=[
- mk('family','Rodina - Family',[['mother','matka (máma)'],['mom','máma'],['father','otec (táta)'],['dad','táta'],['grandma','babička'],['grandpa','dědeček'],['brother','bratr'],['sister','sestra'],['son','syn'],['daughter','dcera'],['aunt','teta'],['uncle','strejda'],['baby','miminko'],['parents','rodiče'],['grandparents','prarodiče'],['cousin','bratranec / sestřenice']]),
+ mk('family','Rodina - Family',[['mother','máma'],['mom','mamka (americky)'],['father','táta'],['dad','taťka (americky)'],['grandma','babička'],['grandpa','dědeček'],['brother','bratr'],['sister','sestra'],['son','syn'],['daughter','dcera'],['aunt','teta'],['uncle','strejda'],['baby','miminko'],['parents','rodiče'],['grandparents','prarodiče'],['cousin','bratranec / sestřenice']]),
  mk('numbers','Čísla - Numbers',[['zero','0'],['one','1'],['two','2'],['three','3'],['four','4'],['five','5'],['six','6'],['seven','7'],['eight','8'],['nine','9'],['ten','10'],['eleven','11'],['twelve','12'],['thirteen','13'],['fourteen','14'],['fifteen','15'],['sixteen','16'],['seventeen','17'],['eighteen','18'],['nineteen','19'],['twenty','20'],['thirty','30'],['forty','40'],['fifty','50'],['sixty','60'],['seventy','70'],['eighty','80'],['ninety','90'],['a hundred','100']]),
  mk('school','Ve škole - At School',[['board','tabule'],['pencil','tužka'],['pencil case','penál'],['felt-tip pen','fixa'],['rubber','guma'],['paper','papír'],['exercise book','sešit'],['workbook','pracovní sešit'],['pen','pero']]),
  mk('colours','Barvy - Colours',[['red','červená'],['blue','modrá'],['yellow','žlutá'],['green','zelená'],['orange','oranžová'],['purple','fialová'],['pink','růžová'],['brown','hnědá'],['black','černá'],['white','bílá']]),
@@ -265,6 +265,7 @@ try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.lists))S=s
 S.seeded=S.seeded||S.lists.filter(l=>l.id==='demo').map(l=>l.id);
 if((S.presetV||0)<2){for(const p of PRESETS){const l=S.lists.find(x=>x.id===p.id);if(l&&l.words.every(w=>!w.ok))l.words=p.words.map(w=>({...w}))}S.presetV=2}
 if((S.presetV||0)<3){const R={"family": ["Rodina", "Rodina - Family"], "numbers": ["Čísla", "Čísla - Numbers"], "school": ["Ve škole", "Ve škole - At School"], "colours": ["Barvy", "Barvy - Colours"], "demo": ["Ukázka: zvířata", "Zvířata - Animals"]};for(const l of S.lists){const r=R[l.id];if(r&&l.name===r[0])l.name=r[1]}S.presetV=3}
+if((S.presetV||0)<4){const M={mother:'máma',mom:'mamka (americky)',father:'táta',dad:'taťka (americky)'};const l=S.lists.find(x=>x.id==='family');if(l)for(const w of l.words)if(M[w.en])w.cz=M[w.en];S.presetV=4}
 for(const p of PRESETS)if(!S.seeded.includes(p.id)){S.seeded.push(p.id);if(!S.lists.some(l=>l.id===p.id))S.lists.push(p)}
 S.players=S.players||[];delete S.pigs;delete S.snacks;
 let P=null;
