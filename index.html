@@ -96,14 +96,17 @@ textarea{min-height:120px;resize:vertical}
 .note{font-size:14px;color:var(--soft);margin-top:20px}
 .empty{padding:30px;text-align:center}
 .bubble{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 16px;margin:0 0 18px;box-shadow:0 4px 0 var(--line);text-align:left}
-.bubble>svg{flex:none;width:72px;height:58px}.bubble ol{margin:4px 0 0;padding-left:22px}.bubble li{margin:2px 0}.bubble p{margin:0}
+.bubble>svg{flex:none;width:80px;height:70px}.bubble ol{margin:4px 0 0;padding-left:22px}.bubble li{margin:2px 0}.bubble p{margin:0}
 details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
 .play-help{font-size:15px;color:var(--soft);margin:12px auto 0;max-width:560px}
 .zoo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 18px}
 .zoo .pigs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 300px}
-.pig{width:64px;height:52px}
+.pig{width:68px;height:60px}
+.eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){.eye{animation:none}}
 .reward{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 10px;font-weight:700}
-.reward svg{width:86px;height:70px}
+.reward svg{width:92px;height:80px}
 .snackbar{display:flex;gap:4px;justify-content:center;margin-bottom:12px}
 .snackbar svg{width:30px;height:30px}.snackbar .e{opacity:.22}
 .pen{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
@@ -280,32 +283,68 @@ const NAMES=['Pepík','Bára','Kuba','Žofka','Fífa','Ťapka','Mates','Lízinka
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function freeName(){const used=new Set(P.pigs.map(x=>x.name));const f=NAMES.filter(n=>!used.has(n));return f.length?rnd(f):rnd(NAMES)+' '+(P.pigs.length+1)}
 function newPig(){const c1=rnd(FUR);let c2=FUR[(FUR.indexOf(c1)+6+Math.floor(Math.random()*9))%FUR.length];
-  const p={c1,c2,pt:Math.floor(Math.random()*5),name:freeName()};P.pigs.push(p);return p}
-let PIGN=0;
-function pigSvg(p,cls='pig'){const id='pg'+(++PIGN);
- const BODY='M6 40C6 24 19 13 38 13C60 13 75 24 75 40C75 52 65 57 42 57C20 57 6 53 6 40Z';
- const patch=['',
-  `<path d="M40 8C52 12 56 30 50 62H90V8Z" fill="${p.c2}"/>`,
-  `<path d="M0 8H28C24 18 26 26 20 34C16 40 8 42 0 42Z" fill="${p.c2}"/><path d="M52 8C60 20 70 26 90 26V8Z" fill="${p.c2}"/>`,
-  `<path d="M0 20C14 26 26 22 34 8H0Z" fill="${p.c2}"/><path d="M44 62C48 46 60 40 90 42V62Z" fill="${p.c2}"/>`,
-  `<path d="M30 8C34 24 30 40 36 62H58C52 44 56 24 50 8Z" fill="${p.c2}"/>`][p.pt%5];
- const crest=p.pt%5===4?`<path d="M36 15c1-5 4-8 7-10-.4 3 .6 5 3 6.4 2-.6 4-.4 6 .8-4 .6-6 2-7 4z" fill="${p.c2}"/>`:'';
- return `<svg class="${cls}" viewBox="0 0 80 64" aria-hidden="true"><defs><clipPath id="${id}"><path d="${BODY}"/></clipPath></defs>
- <ellipse cx="41" cy="59" rx="31" ry="3.6" fill="#000" opacity=".13"/>
- <ellipse cx="15" cy="56.5" rx="4.6" ry="3" fill="#f0a9a0"/><ellipse cx="28" cy="57.5" rx="4.6" ry="3" fill="#f0a9a0"/><ellipse cx="60" cy="57" rx="5.4" ry="3" fill="#f0a9a0"/>
- ${crest}
- <path d="${BODY}" fill="${p.c1}"/>
- <g clip-path="url(#${id})">${patch}
-  <ellipse cx="40" cy="22" rx="30" ry="10" fill="#fff" opacity=".16"/>
-  <ellipse cx="44" cy="58" rx="40" ry="9" fill="#000" opacity=".09"/></g>
- <path d="M24 21C20 12 30 7 34 14C36 18 33 23 28 24C26 24.4 25 23 24 21Z" fill="${p.c1}" stroke="#000" stroke-opacity=".15" stroke-width="1"/>
- <path d="M26 20.5C24.5 15 30 12 32 16C33 18.5 31 21 28.5 21.6Z" fill="#f3b3aa"/>
- <circle cx="18.5" cy="30" r="4.4" fill="#1b1410"/><circle cx="17" cy="28.4" r="1.6" fill="#fff"/><circle cx="20" cy="31.6" r=".7" fill="#fff"/>
- <ellipse cx="17" cy="39.5" rx="4" ry="2.6" fill="#ff8f8f" opacity=".45"/>
- <path d="M6.4 35.6c1-1.4 3.2-1.4 4 .2-.4 1.4-1.4 2-2 2s-1.6-.6-2-2.2z" fill="#e98a8a"/>
- <path d="M8.4 37.8v1.6M8.4 39.4c-.8 1.2-2 1.4-2.8.8M8.4 39.4c.8 1.2 2 1.4 2.8.8" stroke="#3a2a20" stroke-width=".9" fill="none" stroke-linecap="round"/>
- <path d="M11 36.4l7-1.4M11 37.8l7 .6" stroke="#3a2a20" stroke-opacity=".35" stroke-width=".6"/></svg>`}
-const SAD=`<path d="M14 23.6L22.6 26" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round"/><path d="M21.4 35.5c-1.2 2-1.6 3.2-.4 4 1.2.6 2.2-.6 1.6-1.8z" fill="#6cc3ff"/><path d="M5.8 43.2q2.6-2.2 5.2 0" stroke="#1b1410" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  const p={c1,c2,pt:Math.floor(Math.random()*5),acc:randAcc(),name:freeName()};P.pigs.push(p);return p}
+const OL='#2b2118';let PIGN=0;
+const FURBODY=(()=>{const cx=50,cy=42,rx=44,ry=22.5,pts=[],n=72;
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a)*(Math.sin(a)<0?1.08:0.95);if(Math.sin(a)>0)y=Math.min(y,64);pts.push([x,y,a*180/Math.PI])}
+ const tuft=d=>d>112&&d<262;let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+ for(let i=0;i<n;){const [x,y,deg]=pts[i];
+  if(tuft(deg)&&i+3<n&&tuft(pts[i+3][2])){const [x2,y2]=pts[i+3];const mx=(x+x2)/2,my=(y+y2)/2,nx=(mx-cx)/rx,ny=(my-cy)/ry,L=Math.hypot(nx,ny);
+   const tx=mx+nx/L*5.2-(y2-y)*0.45,ty=my+ny/L*5.2+(x2-x)*0.45;
+   d+=`Q${((x+tx)/2+nx/L*1.6).toFixed(1)} ${((y+ty)/2+ny/L*1.6).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${((tx+x2)/2).toFixed(1)} ${((ty+y2)/2).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;i+=3}
+  else{const [x2,y2]=pts[(i+1)%n];d+=`L${x2.toFixed(1)} ${y2.toFixed(1)}`;i++}}
+ return d+'Z'})();
+const ACCS=[['wink','mrká'],['sun','sluneční brýle'],['glasses','brýle'],['parasol','slunečník'],['flower','kytička'],['bow','mašle'],['party','párty čepička'],['crown','korunka'],['tophat','cylindr'],['cap','kšiltovka'],['phones','sluchátka'],['scarf','šála'],['bowtie','motýlek'],['carrot','mrkev v puse'],['balloon','balónek'],['hearts','srdíčkové brýle'],['santa','čepice Mikuláše'],['tongue','vyplazený jazyk'],['pencil','tužka za uchem'],['wreath','věneček'],['love','zamilovaná očička'],['star','hvězdička']];
+const randAcc=()=>Math.random()<0.15?'':ACCS[Math.floor(Math.random()*ACCS.length)][0];
+function pigSvg(p,cls='pig',sad=false){const id='pg'+(++PIGN),acc=p.acc||'',c1=p.c1,c2=p.c2;
+ const pat=['',`<path d="M0 -20H34C30 24 36 44 30 90H0Z" fill="${c2}"/>`,`<path d="M0 -20H30C26 24 32 44 26 90H0Z" fill="${c2}"/><path d="M30 -20H52C48 24 54 44 50 90H26C32 44 26 24 30 -20Z" fill="#fbf7ef"/>`,
+  `<path d="M66 -20C60 20 64 40 76 90H110V-20Z" fill="${c2}"/>`,`<path d="M40 -20H58C54 24 60 46 56 90H38C42 46 36 24 40 -20Z" fill="#fbf7ef"/>`][(p.pt||0)%5];
+ const S=(d,f,w=1.3)=>`<path d="${d}" fill="${f}" stroke="${OL}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const heart=(x,y,r,f)=>S(`M${x} ${y+r*.9}C${x-r*1.6} ${y-r*.1} ${x-r*.9} ${y-r*1.3} ${x} ${y-r*.4}C${x+r*.9} ${y-r*1.3} ${x+r*1.6} ${y-r*.1} ${x} ${y+r*.9}Z`,f,1);
+ const flw=(x,y,f)=>`<g transform="translate(${x} ${y})"><circle r="2.6" cy="-3" fill="${f}"/><circle r="2.6" cx="3" fill="${f}"/><circle r="2.6" cy="3" fill="${f}"/><circle r="2.6" cx="-3" fill="${f}"/><circle r="1.9" fill="#ffd23f"/></g>`;
+ const eyeOpen=`<g class="eye"><ellipse cx="80" cy="37" rx="4.6" ry="5.6" fill="#fff" stroke="${OL}" stroke-width="1.4"/><circle cx="82.2" cy="37.6" r="2.7" fill="${OL}"/><circle cx="83.2" cy="36.4" r=".9" fill="#fff"/></g>`+S('M75.6 34.4C78 32.8 82 32.6 84.8 34.2L84.8 33C82 30.8 77.6 31 75.4 33Z',c1,1.2);
+ let eye=acc==='wink'?`<path d="M75.8 38C78.4 40.4 82 40.4 84.6 37.6" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`:acc==='love'?heart(80,37,4.2,'#ff4f7b'):eyeOpen;
+ let brow=sad?`<path d="M75 31.4L84.6 28.4" stroke="${OL}" stroke-width="1.6" stroke-linecap="round"/>`:`<path d="M75 29.6C77.6 27.4 81.6 27 84.6 28.6" stroke="${OL}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ let back='',head='',face='',neck='';
+ switch(acc){
+  case 'sun':face=S('M73 34.5H87.5C87.5 40 85 42.5 80.5 42.5C76 42.5 73 40 73 34.5Z','#1d1d24',1.2)+'<path d="M75.5 36L78 36" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M73 35L67 32" stroke="#1d1d24" stroke-width="1.6"/>';break;
+  case 'glasses':face=`<circle cx="80" cy="37" r="7" fill="#bfe6ff" fill-opacity=".25" stroke="#c0392b" stroke-width="1.8"/><path d="M73 36L67 33" stroke="#c0392b" stroke-width="1.8"/>`;break;
+  case 'hearts':face=heart(80,37.5,6.2,'#ff6b9a')+'<path d="M73.5 36L67 33" stroke="#ff6b9a" stroke-width="1.8"/>';break;
+  case 'parasol':back=`<path d="M30 63V-6" stroke="${OL}" stroke-width="1.8"/>`+S('M3 2Q30 -26 57 2Q50.5 -2 44 2Q37 -2 30 2Q23 -2 16 2Q9.5 -2 3 2Z','#ff6b4a',1.4)+S('M16 2Q23 -2 30 2Q27 -12 30 -12.5Q20 -10 16 2ZM44 2Q37 -2 30 2Q33 -12 30 -12.5Q40 -10 44 2Z','#fff4c2',1)+`<circle cx="30" cy="-13" r="1.6" fill="${OL}"/>`;break;
+  case 'balloon':back=`<path d="M58 40C54 28 62 18 52 6" stroke="${OL}" stroke-width="1" fill="none"/>`+S('M52 6C42 6 38 -4 40 -9C42 -15 50 -16 54 -12C58 -8 58 2 52 6Z','#ff4f5e',1.3)+'<path d="M44 -9C45 -12 48 -13 50 -12" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>';break;
+  case 'flower':head=flw(64,20,'#ff7fa8');break;
+  case 'wreath':head=flw(62,22,'#ff7fa8')+flw(70,16,'#b48cff')+flw(79,16,'#ffffff')+flw(87,21,'#ff9f43');break;
+  case 'bow':head=S('M71 15L64 11V20ZM71 15L78 11V20Z','#ff5d8f',1.2)+`<circle cx="71" cy="15.5" r="2" fill="#ff5d8f" stroke="${OL}" stroke-width="1.2"/>`;break;
+  case 'party':head=S('M72 21L86 21L80 1Z','#7b6cff',1.3)+'<path d="M74.5 16L83.5 16M77 10L82 10" stroke="#ffd23f" stroke-width="2"/><circle cx="80" cy="1" r="2.6" fill="#ff6b4a" stroke="'+OL+'" stroke-width="1.2"/>';break;
+  case 'crown':head=S('M71 20L69 9L74.5 14L78 6L81.5 14L87 9L85 20Z','#ffc928',1.3)+'<circle cx="78" cy="16.5" r="1.6" fill="#ff4f5e"/>';break;
+  case 'tophat':head=S('M68 20.5H90V23H68Z','#22212a',1.2)+S('M72 20.5V5H86V20.5Z','#22212a',1.2)+'<path d="M72 17H86" stroke="#ff4f5e" stroke-width="2.4"/>';break;
+  case 'cap':head=S('M68 22C68 12 86 10 90 20Z','#3a7bff',1.3)+S('M86 19.5C92 18 98 19 99 21.5L89 22.6Z','#3a7bff',1.2)+`<circle cx="78.5" cy="12.6" r="1.4" fill="${OL}"/>`;break;
+  case 'santa':head=S('M69 22C70 10 80 6 88 10C92 12 94 18 96 24C92 20 90 18 88 18L87 22Z','#e53935',1.3)+S('M67 20.5C74 18.5 82 18.5 89 21V25C82 22.6 74 22.6 67 25Z','#fff',1.2)+`<circle cx="96" cy="25" r="2.8" fill="#fff" stroke="${OL}" stroke-width="1.2"/>`;break;
+  case 'phones':head=`<path d="M64 28C62 12 86 6 90 24" stroke="#5b5bd6" stroke-width="3" fill="none" stroke-linecap="round"/>`+S('M61 24H69V33H61Z','#5b5bd6',1.2);break;
+  case 'pencil':head=S('M58 26L74 10L77.5 13.5L61.5 29.5Z','#ffcf3a',1.1)+S('M74 10L77 7L80.5 10.5L77.5 13.5Z','#ff8fa3',1.1)+S('M58 26L56 31.5L61.5 29.5Z','#f3d2a2',1);break;
+  case 'star':head=S('M78 8L80.2 12.6L85.2 13.2L81.5 16.6L82.5 21.6L78 19.1L73.5 21.6L74.5 16.6L70.8 13.2L75.8 12.6Z','#ffd23f',1.2);break;
+  case 'scarf':neck=S('M68 50C74 55 82 56 88 53L89.5 58C82 61 74 60 67 55Z','#e53935',1.3)+S('M72 56L70 66L75 66L76 57Z','#e53935',1.2)+'<path d="M71 61H75.5" stroke="#fff" stroke-width="1.4"/>';break;
+  case 'bowtie':neck=S('M79 58L72 54.5V61.5ZM79 58L86 54.5V61.5Z','#2f6fde',1.2)+`<circle cx="79" cy="58" r="1.8" fill="#2f6fde" stroke="${OL}" stroke-width="1.1"/>`;break;
+  case 'carrot':face=S('M90 52L99 60.5L96.5 62Z','#f28a2e',1.1)+'<path d="M90 52L87.5 49M90 52L87 52.6" stroke="#3aa04a" stroke-width="1.6" stroke-linecap="round"/>';break;
+  case 'tongue':face=S('M91.5 50.6C91.5 54 95 54.4 95.4 51.2Z','#ff7d8c',1);break;
+ }
+ const tear=sad?'<path d="M84.6 41.6c-1.2 2-1.6 3.2-.4 4 1.2.6 2.2-.6 1.6-1.8z" fill="#6cc3ff" stroke="'+OL+'" stroke-width=".6"/>':'';
+ const mouth=sad?`<path d="M88.6 52.6Q91.4 50.2 94.2 52.4" stroke="${OL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`:`<path d="M93.4 47.4V49.6M93.4 49.6C92.4 51.2 89.6 51.6 88 50.2M93.4 49.6C94.2 50.6 95.4 50.4 95.8 49.6" stroke="${OL}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+ return `<svg class="${cls}" viewBox="0 -16 100 88" aria-hidden="true"><defs><clipPath id="${id}"><path d="${FURBODY}"/></clipPath></defs>${back}
+<ellipse cx="50" cy="67" rx="40" ry="3.6" fill="#000" opacity=".12"/>
+<g fill="#f3b0a5" stroke="${OL}" stroke-width="1.2"><ellipse cx="26" cy="64.5" rx="5" ry="3"/><ellipse cx="44" cy="65" rx="5" ry="3"/><ellipse cx="68" cy="65" rx="5" ry="3"/><ellipse cx="80" cy="64" rx="4.6" ry="2.8"/></g>
+<path d="${FURBODY}" fill="${c1}"/>
+<g clip-path="url(#${id})">${pat}<path d="M84 44C90 42 96 46 96 52C96 60 86 62 80 58C77 54 79 46 84 44Z" fill="#fbf7ef"/><ellipse cx="50" cy="66" rx="50" ry="10" fill="#000" opacity=".08"/>
+<path d="M22 30q5 -3 10 -2M40 25q5 -2 9 0M56 26q4 -2 8 0M18 44q5 -3 10 -2M36 38q5 -2 9 0M52 36q4 -2 8 0M28 54q5 -2 9 -1M46 50q4 -2 8 0" stroke="${OL}" stroke-opacity=".22" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
+<path d="${FURBODY}" fill="none" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M71 27L68.5 31L71.5 32.5L68 37L71.6 38.6L68.6 43.6L72.4 44.6L70 50L74 50.6L73 56.6L77 56" stroke="${OL}" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+${S('M66 26C62 17 72 12 76 18C78 22 74 27 70 28C68 28.4 67 27.6 66 26Z',c1,1.5)}<path d="M68 25C66.5 20 71.5 17 73.6 20.6C74.4 22.6 72.6 25 70 25.6Z" fill="#f3b0a5"/>
+${S('M74 19.5C75 15 78 13.5 80 14C78 15.5 77.6 17.4 78 19.4',c1,1.3)}
+${neck}${head}${brow}${eye}${tear}
+<ellipse cx="81" cy="47" rx="3.6" ry="2.2" fill="#ff8f8f" opacity=".5"/>
+${S('M91.6 44.6C92.6 43.4 95 43.4 95.4 45C95 46.6 93.6 47.4 92.8 47.2C92 47 91.4 45.8 91.6 44.6Z','#e98a8a',1)}
+${mouth}${face}
+<path d="M96 46.5L100 45.2M96 48L100 48.8M95.5 49.5L99.6 52" stroke="${OL}" stroke-width=".7" stroke-linecap="round" opacity=".7"/></svg>`}
 const DAILY=3,STOCKMAX=10;
 const today=()=>new Date().toLocaleDateString('sv');
 function food(){if(!P)return null;
@@ -321,7 +360,7 @@ function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné
   return f.bowl>=DAILY?`Máš ${mm}. Dnes jsou nakrmená a mají radost. V zásobě máš ${P.stock} ${P.stock===1?'mrkvičku':P.stock>1&&P.stock<5?'mrkvičky':'mrkviček'}.`
    :`Máš ${mm} a mají hlad! Dnes v misce: ${f.bowl} z ${DAILY} mrkviček. Napiš slova dobře a nakrm je.`}
 function bowlRow(){const f=food();return Array.from({length:DAILY},(_,i)=>`<span class="${i<f.bowl?'':'e'}">${SNACKS[0]}</span>`).join('')+(P.stock?`<span class="meta" style="align-self:center;margin-left:8px">zásoba ${P.stock}</span>`:'')}
-const pigView=(p,cls)=>isHungry()?pigSvg(p,cls).replace(/<\/svg>$/,SAD+'</svg>'):pigSvg(p,cls);
+const pigView=(p,cls)=>pigSvg(p,cls,isHungry());
 const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26 24 8l2 4L11 28z" fill="#f28a2e"/><path d="M23 8l3-5M24 9l5-2M24 8l1-6" stroke="#3aa04a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
@@ -362,7 +401,7 @@ function renderLogin(){
 }
 function armed(btn,txt,fn){if(btn.dataset.arm){fn();return}const old=btn.textContent;btn.dataset.arm=1;btn.textContent=txt;btn.classList.add('coral');
   setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.textContent=old;btn.classList.remove('coral')}},3000)}
-function login(p){P=p;if(!p.guest){S.cur=p.id;save()}show('home')}
+function login(p){P=p;let ch=false;(p.pigs||[]).forEach(x=>{if(!('acc' in x)){x.acc=randAcc();ch=true}});if(ch&&!p.guest)save();if(!p.guest){S.cur=p.id;save()}show('home')}
 $('#pl-add').onclick=()=>{const n=$('#pl-name').value.trim();if(!n){$('#pl-name').focus();return}
   const p={id:uid(),name:n,pigs:[],stock:0,ok:{}};S.players.push(p);$('#pl-name').value='';login(p)};
 $('#pl-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pl-add').click()});
@@ -370,7 +409,7 @@ $('#guest').onclick=()=>login({id:'guest',name:'Zkouška',guest:true,pigs:[],sto
 $('#switch').onclick=()=>{P=null;S.cur=null;save();renderLogin();show('login')};
 $('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.stock=0;P.food=null;P.ok={};save();renderHome()});
 
-const MASCOT={c1:'#e8b36b',c2:'#fdfdfb',pt:1,name:''};
+const MASCOT={c1:'#e8963f',c2:'#2b2118',pt:2,acc:'',name:''};
 document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
 
 /* ---------- domů ---------- */
