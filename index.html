@@ -94,6 +94,10 @@ textarea{min-height:120px;resize:vertical}
 .big{font-size:clamp(48px,9vw,80px);font-weight:800;line-height:1;color:var(--teal)}
 .note{font-size:14px;color:var(--soft);margin-top:20px}
 .empty{padding:30px;text-align:center}
+.bubble{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 16px;margin:0 0 18px;box-shadow:0 4px 0 var(--line);text-align:left}
+.bubble>svg{flex:none;width:72px;height:58px}.bubble ol{margin:4px 0 0;padding-left:22px}.bubble li{margin:2px 0}.bubble p{margin:0}
+details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
+.play-help{font-size:15px;color:var(--soft);margin:12px auto 0;max-width:560px}
 .zoo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 18px}
 .zoo .pigs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 300px}
 .pig{width:64px;height:52px}
@@ -111,7 +115,7 @@ textarea{min-height:120px;resize:vertical}
 
 <section id="v-login" class="view on">
   <h1>Slovíčka hrou</h1>
-  <p class="sub">Kdo dnes hraje? Každý hráč má svoje morčátka a svůj pokrok.</p>
+  <div class="bubble"><div><p><b>Ahoj! Já jsem morčátko a budu ti pomáhat.</b></p><ol><li>Jestli tu už máš svoje jméno, klepni na <b>Hrát</b>.</li><li>Jestli tu ještě nejsi, napiš dole svoje jméno a klepni na <b>Přidat a hrát</b>.</li></ol></div></div>
   <div id="players" class="lists"></div>
   <div class="card">
     <label for="pl-name"><b>Nový hráč</b></label>
@@ -123,7 +127,18 @@ textarea{min-height:120px;resize:vertical}
 
 <section id="v-home" class="view">
   <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou</h1><div class="row"><b id="who"></b><button class="ghost" id="switch">Změnit hráče</button></div></div>
-  <p class="sub">Vyber seznam a jdeme psát. Za slovo bez chyby přiběhne morčátko.</p>
+  <div class="bubble"><div><ol><li>Vyber si slovíčka, která se máš naučit, třeba <b>Rodina</b>.</li><li>Klepni na tlačítko <b>Hrát</b>.</li><li>Za každé slovo bez chyby ti přiběhne nové morčátko. Najdeš je dole.</li></ol></div></div>
+  <details class="how card"><summary>Jak se hraje? (klepni sem)</summary>
+    <ol>
+      <li>Nahoře uvidíš <b>české slovo</b>, třeba „kočka“.</li>
+      <li>Klepni na <b>Poslechni</b> a uslyšíš ho anglicky. <b>Pomalu</b> ho řekne pomaleji.</li>
+      <li>Napiš anglické slovo písmenko po písmenku. Správné písmenko se objeví v políčku, špatné políčkem zatřese.</li>
+      <li>Nevíš, jak dál? Klepni na <b>Nápověda</b> a na chvilku uvidíš další písmenko. Počítá se to ale jako chyba.</li>
+      <li>Bez chyby = <b>nové morčátko</b>. 1 chyba = <b>mrkvička</b>. 5 mrkviček = další morčátko.</li>
+      <li>2 a víc chyb? Nevadí, klepni na <b>Zkusit znovu</b>. Při 3 a víc chybách ale morčátka přijdou o jednu mrkvičku.</li>
+      <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
+    </ol>
+  </details>
   <div id="lists" class="lists"></div>
   <button id="new" class="coral">+ Nový seznam slovíček</button>
   <div class="card zoo"><div><h2 style="margin:0">Moje morčátka</h2><div class="meta" id="zoo-meta"></div></div><div class="pigs" id="zoo-pigs"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div>
@@ -133,6 +148,7 @@ textarea{min-height:120px;resize:vertical}
 
 <section id="v-edit" class="view">
   <div class="top"><h2 id="ed-title">Nový seznam</h2><button class="ghost" data-go="home">Zpět</button></div>
+  <div class="bubble"><div><p><b>Tohle je pro rodiče nebo s jejich pomocí.</b></p><ol><li>Napiš název, třeba „Rodina“.</li><li>Vyfoť seznam slovíček ze sešitu, nebo je napiš do políčka: <i>cat - kočka</i>, každé na nový řádek.</li><li>Zkontroluj slovíčka v tabulce dole a klepni na <b>Uložit seznam</b>.</li></ol></div></div>
   <div class="card">
     <label for="ed-name"><b>Název</b> (třeba „Unit 3 – zvířata“)</label>
     <input id="ed-name" type="text" autocomplete="off">
@@ -163,14 +179,14 @@ textarea{min-height:120px;resize:vertical}
 
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub">Za každé slovo bez chyby dostaneš nové morčátko. Za slovo s jednou chybou dostaneš mrkvičku a za 5 mrkviček přiběhne další morčátko. Při víc než dvou chybách morčátka o jednu mrkvičku přijdou.</p>
+  <p class="sub">Tady bydlí všechna tvoje morčátka. Za každé slovo bez chyby dostaneš nové morčátko. Za slovo s jednou chybou dostaneš mrkvičku a za 5 mrkviček přiběhne další morčátko. Při víc než dvou chybách morčátka o jednu mrkvičku přijdou.</p>
   <div class="snackbar" id="pen-snacks"></div>
   <div class="pen" id="pen"></div>
 </section>
 
 <section id="v-setup" class="view">
   <div class="top"><h2 id="su-title"></h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub" style="margin-bottom:4px">Jak budeme hrát?</p>
+  <div class="bubble"><div><ol><li>Vyber si hru. <b>Skládačka</b> je nejlehčí, <b>Diktát</b> je nejtěžší.</li><li>Klepni na oranžové tlačítko <b>Začít</b>.</li></ol></div></div>
   <div class="chips" id="modes"></div>
   <label class="tog"><input type="checkbox" id="peek-on"> Nejdřív slovo na chvilku ukázat (podívej se – zakryj – napiš)</label>
   <button id="start" class="coral" style="font-size:22px;padding:12px 34px">Začít</button>
@@ -187,6 +203,7 @@ textarea{min-height:120px;resize:vertical}
     <div id="peek" class="peek" hidden></div>
     <div class="slots" id="slots"></div>
     <div id="input"></div>
+    <p class="play-help" id="play-help">Nevíš si rady? Klepni na <b>Poslechni</b> nebo <b>Pomalu</b>. Když to pořád nejde, <b>Nápověda</b> ti ukáže další písmenko.</p>
     <div class="after" id="after">
       <div class="stars" id="w-stars"></div>
       <div class="reward" id="reward"></div>
@@ -200,6 +217,7 @@ textarea{min-height:120px;resize:vertical}
 </section>
 
 <section id="v-done" class="view">
+  <div class="bubble"><div><ol><li>Podívej se, kolik slov jsi napsala <b>bez chyby</b>.</li><li>Slova s chybou si procvič znovu: klepni na <b>Procvičit chybná slova</b>.</li><li>Nebo klepni na <b>Domů</b> a podívej se na svoje morčátka.</li></ol></div></div>
   <div class="stage">
     <div class="big" id="d-stars"></div>
     <div class="praise" id="d-praise"></div>
@@ -318,6 +336,9 @@ $('#guest').onclick=()=>login({id:'guest',name:'Zkouška',guest:true,pigs:[],sna
 $('#switch').onclick=()=>{P=null;S.cur=null;save();renderLogin();show('login')};
 $('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.snacks=0;P.ok={};save();renderHome()});
 
+const MASCOT={c1:'#e8b36b',c2:'#fdfdfb',pt:3,name:''};
+document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
+
 /* ---------- domů ---------- */
 function renderHome(){
   if(!P){renderLogin();show('login');return}
@@ -420,7 +441,7 @@ function nextWord(){
   if(m==='tiles'){const need=chars.filter((c,i)=>!pre.has(i)).map(c=>c.toLowerCase());const pool='abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!need.includes(c));
     G.tiles=shuffle([...need,...shuffle(pool).slice(0,Math.min(3,1+Math.floor(need.length/4)))]).map(c=>({c,used:false}))}
   $('#g-cz').textContent=w.cz||'(bez překladu)';
-  $('#g-hint').textContent={tiles:'Poslechni si slovo a poskládej ho z kostiček.',fill:'Doplň chybějící písmena.',type:'Napiš celé slovo anglicky.'}[m];
+  $('#g-hint').textContent={tiles:'Jak se to řekne anglicky? Klepej na kostičky ve správném pořadí.',fill:'Jak se to řekne anglicky? Některá písmenka už tam jsou, doplň ta, která chybí.',type:'Jak se to řekne anglicky? Napiš celé slovo na klávesnici.'}[m];$('#play-help').hidden=false;
   $('#after').classList.remove('on');
   const done=G.i,tot=G.queue.length;$('#prog').style.width=Math.round(done/tot*100)+'%';$('#count').textContent=`${Math.min(done+1,tot)} / ${tot}`;
   if(G.peek){G.showing=true;$('#peek').hidden=false;$('#peek').textContent=w.en;$('#slots').hidden=true;
@@ -479,7 +500,7 @@ function wordDone(){
   $('#w-stars').textContent=errTxt(m);$('#w-stars').style.color=m===0?'var(--ok)':m===1?'var(--teal)':'var(--coral)';
   $('#praise').textContent=praise;
   const again=m>=2;$('#retry').hidden=!again;$('#next').className=again?'ghost':'coral';
-  $('#after').classList.add('on');showTip(w);speak(w.en);(again?$('#retry'):$('#next')).focus();
+  $('#after').classList.add('on');$('#play-help').hidden=true;showTip(w);speak(w.en);(again?$('#retry'):$('#next')).focus();
 }
 function retryWord(){if(!G)return;if(G.pushed){G.queue.pop();G.retried.delete(G.wi)}G.peekOnce=false;nextWord()}
 function goNext(){if(!G)return;G.i++;nextWord()}
