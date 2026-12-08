@@ -150,42 +150,10 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 </section>
 
 <section id="v-home" class="view">
-  <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou - <span class="en">Spelling fun</span></h1><div class="row"><b id="who"></b><button class="ghost" id="switch">Změnit hráče</button></div></div>
+  <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou - <span class="en">Spelling fun</span></h1><div class="row"><b id="who"></b><button class="ghost" id="howbtn">? Jak se hraje</button><button class="ghost" id="switch">Změnit hráče</button></div></div>
   <div class="bubble"><div><ol><li>Vyber si slovíčka, která se máš naučit, třeba <b>Rodina - Family</b>.</li><li>Klepni na tlačítko <b>Hrát</b>.</li><li>Za každé slovo bez chyby ti přiběhne nové morčátko. Najdeš je hned pod tímhle.</li></ol></div></div>
   <div class="card zoo"><div class="zoo-h"><h2 style="margin:0">Moje morčátka</h2><div class="chipsrow" id="zoo-chips"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div><div class="meta" id="zoo-meta"></div><div class="pigs" id="zoo-pigs"></div></div>
-  <details class="how card"><summary>Jak se hraje? (klepni sem)</summary>
-    <h3 style="margin:10px 0 4px">Cíl hry</h3>
-    <ul>
-      <li>Nasbírej <b>všechna morčátka</b> do alb. Každá sada slovíček má svoje album.</li>
-      <li>Starej se o ně: morčátka potřebují <b>mrkvičky</b>, jinak mají hlad.</li>
-      <li><b>Splň celou sadu</b> a získáš <b>zlaté morčátko</b>.</li>
-    </ul>
-    <h3 style="margin:14px 0 4px">Jak se hraje</h3>
-    <ol>
-      <li>Vyber sadu slovíček a klepni na <b>Hrát</b>.</li>
-      <li>Nahoře uvidíš <b>české slovo</b>, třeba „máma“. Klepni na <b>Poslechni</b> a uslyšíš ho anglicky. <b>Pomalu</b> ho řekne pomaleji.</li>
-      <li>Napiš anglické slovo písmenko po písmenku. Správné písmenko se objeví v políčku, špatné políčkem zatřese.</li>
-      <li>Nevíš, jak dál? <b>Nápověda</b> ti na chvilku ukáže další písmenko. Počítá se ale jako chyba.</li>
-      <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
-    </ol>
-    <h3 style="margin:14px 0 4px">Odměny</h3>
-    <ul>
-      <li>Slovo <b>bez chyby a bez nápovědy</b> = mrkvička a poprvé i <b>nové morčátko</b> do alba.</li>
-      <li><b>1 chyba</b> = mrkvička. <b>2 chyby</b> = zkus to znovu. <b>3 a víc chyb</b> = morčátka přijdou o jednu mrkvičku.</li>
-      <li>Mrkvička nejdřív nakrmí hladové morčátko. Další mrkvičky jdou do <b>zásoby</b>.</li>
-    </ul>
-    <h3 style="margin:14px 0 4px">Krmení</h3>
-    <ul>
-      <li>Přes noc morčátka <b>spapají mrkvičky ze zásoby</b>. Ráno má pár z nich zase <b>hlad</b>.</li>
-      <li>Hladové morčátko má nad hlavou <b>bublinu s mrkví</b>, je smutné a občas zaknučí <b>knuk knuk</b>. Nakrmíš ho dobře napsaným slovem.</li>
-      <li>Morčátka nikdy neutečou, jen mají hlad.</li>
-    </ul>
-    <h3 style="margin:14px 0 4px">Splněná sada a zlaté morčátko</h3>
-    <ul>
-      <li>Zahraj celou sadu najednou, nemačkej <b>Konec</b> a napiš každé slovo <b>napoprvé bez chyby a bez nápovědy</b>.</li>
-      <li>Sada dostane zelené <b>✓ Splněno</b> a přiběhne <b>zlaté morčátko</b> s korunkou.</li>
-    </ul>
-  </details>
+
   <div id="lists" class="lists"></div>
   <button id="new" class="coral po">+ Nový seznam slovíček</button>
   <div class="row po"><button class="ghost" id="night">Vyzkoušet noc</button><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
@@ -225,6 +193,32 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
   </div>
 </section>
 
+<section id="v-how" class="view">
+  <div class="top"><h2>Jak se hraje</h2><button class="ghost" data-go="home">Zpět</button></div>
+  <div class="card how">
+    <h3 style="margin:10px 0 4px">Cíl hry</h3>
+    <ul>
+      <li>Nauč se <b>všechna slovíčka ze všech sad</b>.</li>
+      <li>Sadu dokončíš, když v jednom kole napíšeš <b>všechna slova najednou správně</b>: napoprvé, bez chyby a bez nápovědy, a nezmáčkneš <b>Konec</b>. Sada pak dostane zelené <b>✓ Splněno</b>.</li>
+    </ul>
+    <h3 style="margin:14px 0 4px">Morčátka, mrkvičky a zlaté morčátko</h3>
+    <ul>
+      <li>Slovo <b>bez chyby a bez nápovědy</b> = mrkvička a poprvé i <b>nové morčátko</b> do alba sady.</li>
+      <li><b>1 chyba</b> = mrkvička. <b>2 chyby</b> = zkus to znovu. <b>3 a víc chyb</b> = morčátka přijdou o jednu mrkvičku.</li>
+      <li>Přes noc morčátka <b>spapají mrkvičky ze zásoby</b> a ráno má pár z nich zase hlad. Hladové morčátko má nad hlavou <b>bublinu s mrkví</b> a občas zaknučí <b>knuk knuk</b>.</li>
+      <li>Mrkvička za slovo nejdřív nakrmí hladové morčátko, další jdou do <b>zásoby</b>. Morčátka nikdy neutečou.</li>
+      <li>Za <b>dokončenou sadu</b> přiběhne <b>zlaté morčátko</b> s korunkou.</li>
+    </ul>
+    <h3 style="margin:14px 0 4px">Jak se hraje</h3>
+    <ol>
+      <li>Vyber sadu slovíček a klepni na <b>Hrát</b>.</li>
+      <li>Nahoře uvidíš <b>české slovo</b>, třeba „máma“. Klepni na <b>Poslechni</b> a uslyšíš ho anglicky. <b>Pomalu</b> ho řekne pomaleji.</li>
+      <li>Napiš anglické slovo písmenko po písmenku. Správné písmenko se objeví v políčku, špatné políčkem zatřese.</li>
+      <li>Nevíš, jak dál? <b>Nápověda</b> ti na chvilku ukáže další písmenko. Počítá se ale jako chyba.</li>
+      <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
+    </ol>
+    <button data-go="home" style="margin-top:12px">Rozumím, jdu hrát</button></div>
+</section>
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
   <p class="sub">Každá sada slovíček má svoje album. Když napíšeš slovo poprvé bez chyby a bez nápovědy, přiběhne jeho morčátko. Šedá morčátka teprve čekají. Pod každým je napsané, jaké slovo musíš umět. Přes noc morčátka spapají mrkvičky ze zásoby a ráno má pár z nich zase hlad. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Nejdřív dostanou hladová morčátka, ostatní mrkvičky jdou do zásoby. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
@@ -587,6 +581,7 @@ function knuk(){const vis=['v-home','v-pen'].some(id=>{const v=document.getEleme
   playKnuk(n)}
 (function loop(){setTimeout(()=>{knuk();loop()},15000+Math.random()*20000)})();
 
+$('#howbtn').onclick=()=>{stopGame();show('how')};
 /* ---------- rodičovský režim ---------- */
 let pAns=0;
 function setParent(on){document.body.classList.toggle('parent',on);$('#pmode').textContent=on?'Vypnout režim pro rodiče':'Pro rodiče';$('#pgate').hidden=true}
