@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slovíčka hrou · Spelling Fun</title>
+<title>Slovíčka hrou - Spelling fun</title>
 <meta name="claude:search" content="Hravý trenažér pravopisu anglických slovíček pro děti na tabletu, za správná slova se sbírají kreslená morčátka a pamlsky. Rodič vyfotí nebo vloží seznam slovíček, dítě slovo slyší nahlas, vidí český překlad a skládá ho z písmenkových kostiček nebo píše na velké klávesnici. Hvězdičky za každé slovo a opakování chyb, podobně jako spelling bee nebo školní diktát.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 button:disabled{opacity:.45}
 .wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 40px}
 h1{font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0 0 4px;font-weight:800;text-wrap:balance}
-h1 .en{display:block;font-size:22px;font-weight:700;color:var(--teal);margin-top:2px}
+h1 .en{color:var(--teal);white-space:nowrap}
 h2{font-size:28px;line-height:1.1;margin:0 0 12px}
 .sub{color:var(--soft);margin:0 0 22px}
 .view{display:none}.view.on{display:block}
@@ -115,7 +115,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 <div class="wrap">
 
 <section id="v-login" class="view on">
-  <h1>Slovíčka hrou <span class="en">Spelling Fun</span></h1>
+  <h1>Slovíčka hrou - <span class="en">Spelling fun</span></h1>
   <div class="bubble"><div><p><b>Ahoj! Já jsem morčátko a budu ti pomáhat.</b></p><ol><li>Jestli tu už máš svoje jméno, klepni na <b>Hrát</b>.</li><li>Jestli tu ještě nejsi, napiš dole svoje jméno a klepni na <b>Přidat a hrát</b>.</li></ol></div></div>
   <div id="players" class="lists"></div>
   <div class="card">
@@ -127,7 +127,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 </section>
 
 <section id="v-home" class="view">
-  <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou <span class="en">Spelling Fun</span></h1><div class="row"><b id="who"></b><button class="ghost" id="switch">Změnit hráče</button></div></div>
+  <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou - <span class="en">Spelling fun</span></h1><div class="row"><b id="who"></b><button class="ghost" id="switch">Změnit hráče</button></div></div>
   <div class="bubble"><div><ol><li>Vyber si slovíčka, která se máš naučit, třeba <b>Rodina</b>.</li><li>Klepni na tlačítko <b>Hrát</b>.</li><li>Za každé slovo bez chyby ti přiběhne nové morčátko. Najdeš je dole.</li></ol></div></div>
   <details class="how card"><summary>Jak se hraje? (klepni sem)</summary>
     <ol>
