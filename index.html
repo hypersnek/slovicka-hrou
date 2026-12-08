@@ -443,7 +443,7 @@ function food(){if(!P)return null;
   if(!P.food||P.food.day!==today()){const b=Math.min(DAILY,P.stock);P.stock-=b;P.food={day:today(),bowl:b};save()}
   return P.food}
 const isHungry=()=>!!(P&&P.pigs.length&&food().bowl<DAILY);
-function addCarrot(){const f=food();if(f.bowl<DAILY){f.bowl++;return f.bowl===DAILY?'fed':'bowl'}P.stock=Math.min(STOCKMAX,P.stock+1);return 'stock'}
+function addCarrot(){const f=food();if(f.bowl<DAILY){f.bowl++;return f.bowl===DAILY?'fed':'bowl'}if(P.stock>=STOCKMAX)return 'full';P.stock++;return 'stock'}
 function loseCarrot(){const f=food();if(P.stock>0){P.stock--;return 'stock'}if(f.bowl>0){f.bowl--;return 'bowl'}return null}
 function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné. Napiš slovo bez chyby a první přiběhne!';
   const mm=`${n} ${n===1?'morčátko':n<5?'morčátka':'morčátek'}`;
@@ -673,7 +673,7 @@ function wordDone(){
   let rew='',praise;
   const big=CARROT.replace('<svg','<svg style="width:52px;height:52px"');
   const was=isHungry(),hadPigs=P.pigs.length>0;
-  const feedMsg=r=>r==='fed'&&hadPigs?' Hurá, morčátka jsou na dnešek nakrmená!':r==='stock'?' Mrkvička šla do zásoby.':'';
+  const feedMsg=r=>r==='fed'?(hadPigs?' Hurá, morčátka jsou na dnešek nakrmená!':' Miska je na dnešek plná.'):r==='bowl'?` Mrkvička šla do misky (${P.food.bowl} z ${DAILY}).`:r==='stock'?` Mrkvička šla do zásoby (teď máš ${P.stock}).`:r==='full'?` Zásoba je plná (${STOCKMAX} mrkviček), víc se tam nevejde.`:'';
   if(m===0){const r=addCarrot();const sp=setPig(curList.id,w.en),key=curList.id+'|'+w.en.toLowerCase();P.got=P.got||{};
     let p=null;if(sp&&!hasAid(sp.aid)){p=sp;P.pigs.push({...sp})}else if(!sp&&!P.got[key]){p=newPig()}P.got[key]=1;
     let bonus='';const B=SETALB[curList.id]&&SETALB[curList.id].find(x=>x[0]==='*bonus');
