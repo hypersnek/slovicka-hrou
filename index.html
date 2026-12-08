@@ -135,7 +135,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
       <li>Klepni na <b>Poslechni</b> a uslyšíš ho anglicky. <b>Pomalu</b> ho řekne pomaleji.</li>
       <li>Napiš anglické slovo písmenko po písmenku. Správné písmenko se objeví v políčku, špatné políčkem zatřese.</li>
       <li>Nevíš, jak dál? Klepni na <b>Nápověda</b> a na chvilku uvidíš další písmenko. Počítá se to ale jako chyba.</li>
-      <li>Bez chyby = <b>nové morčátko</b>. 1 chyba = <b>mrkvička</b>. 5 mrkviček = další morčátko.</li>
+      <li>Bez chyby = <b>nové morčátko a mrkvička</b>. 1 chyba = <b>mrkvička</b>.</li><li>Morčátka musí <b>každý den papat 3 mrkvičky</b>. Když je nenakrmíš, mají hlad a jsou smutná. Mrkvičky navíc si schovají na zítřek.</li>
       <li>2 a víc chyb? Nevadí, klepni na <b>Zkusit znovu</b>. Při 3 a víc chybách ale morčátka přijdou o jednu mrkvičku.</li>
       <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
     </ol>
@@ -180,8 +180,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub">Tady bydlí všechna tvoje morčátka. Za každé slovo bez chyby dostaneš nové morčátko. Za slovo s jednou chybou dostaneš mrkvičku a za 5 mrkviček přiběhne další morčátko. Při víc než dvou chybách morčátka o jednu mrkvičku přijdou.</p>
-  <div class="snackbar" id="pen-snacks"></div>
+  <p class="sub">Tady bydlí všechna tvoje morčátka. Za každé slovo bez chyby dostaneš nové morčátko. Morčátka potřebují každý den 3 mrkvičky. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Mrkvičky navíc se schovají do zásoby na další den. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
+  <p id="pen-food" style="text-align:center;font-weight:700;margin:0 0 6px"></p><div class="snackbar" id="pen-snacks"></div>
   <div class="pen" id="pen"></div>
 </section>
 
@@ -305,16 +305,33 @@ function pigSvg(p,cls='pig'){const id='pg'+(++PIGN);
  <path d="M6.4 35.6c1-1.4 3.2-1.4 4 .2-.4 1.4-1.4 2-2 2s-1.6-.6-2-2.2z" fill="#e98a8a"/>
  <path d="M8.4 37.8v1.6M8.4 39.4c-.8 1.2-2 1.4-2.8.8M8.4 39.4c.8 1.2 2 1.4 2.8.8" stroke="#3a2a20" stroke-width=".9" fill="none" stroke-linecap="round"/>
  <path d="M11 36.4l7-1.4M11 37.8l7 .6" stroke="#3a2a20" stroke-opacity=".35" stroke-width=".6"/></svg>`}
+const SAD=`<path d="M14 23.6L22.6 26" stroke="#1b1410" stroke-width="1.4" stroke-linecap="round"/><path d="M21.4 35.5c-1.2 2-1.6 3.2-.4 4 1.2.6 2.2-.6 1.6-1.8z" fill="#6cc3ff"/><path d="M5.8 43.2q2.6-2.2 5.2 0" stroke="#1b1410" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+const DAILY=3,STOCKMAX=10;
+const today=()=>new Date().toLocaleDateString('sv');
+function food(){if(!P)return null;
+  if(P.snacks!=null){P.stock=Math.min(STOCKMAX,(P.stock||0)+P.snacks);delete P.snacks;delete P.hungry}
+  P.stock=P.stock||0;
+  if(!P.food||P.food.day!==today()){const b=Math.min(DAILY,P.stock);P.stock-=b;P.food={day:today(),bowl:b};save()}
+  return P.food}
+const isHungry=()=>!!(P&&P.pigs.length&&food().bowl<DAILY);
+function addCarrot(){const f=food();if(f.bowl<DAILY){f.bowl++;return f.bowl===DAILY?'fed':'bowl'}P.stock=Math.min(STOCKMAX,P.stock+1);return 'stock'}
+function loseCarrot(){const f=food();if(P.stock>0){P.stock--;return 'stock'}if(f.bowl>0){f.bowl--;return 'bowl'}return null}
+function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné. Napiš slovo bez chyby a první přiběhne!';
+  const mm=`${n} ${n===1?'morčátko':n<5?'morčátka':'morčátek'}`;
+  return f.bowl>=DAILY?`Máš ${mm}. Dnes jsou nakrmená a mají radost. V zásobě máš ${P.stock} ${P.stock===1?'mrkvičku':P.stock>1&&P.stock<5?'mrkvičky':'mrkviček'}.`
+   :`Máš ${mm} a mají hlad! Dnes v misce: ${f.bowl} z ${DAILY} mrkviček. Napiš slova dobře a nakrm je.`}
+function bowlRow(){const f=food();return Array.from({length:DAILY},(_,i)=>`<span class="${i<f.bowl?'':'e'}">${SNACKS[0]}</span>`).join('')+(P.stock?`<span class="meta" style="align-self:center;margin-left:8px">zásoba ${P.stock}</span>`:'')}
+const pigView=(p,cls)=>isHungry()?pigSvg(p,cls).replace(/<\/svg>$/,SAD+'</svg>'):pigSvg(p,cls);
 const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26 24 8l2 4L11 28z" fill="#f28a2e"/><path d="M23 8l3-5M24 9l5-2M24 8l1-6" stroke="#3aa04a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24c4-10 6-14 10-18M12 26c2-8 5-14 6-19M18 26c0-7 2-13 6-17M24 25c0-5 1-9 4-12" stroke="#c9a640" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`];
 function snackRow(n){return Array.from({length:5},(_,i)=>`<span class="${i<n?'':'e'}">${SNACKS[0]}</span>`).join('')}
 function renderZoo(){const n=P.pigs.length;
-  $('#zoo-meta').textContent=n?`Máš ${n} ${n===1?'morčátko':n<5?'morčátka':'morčátek'} a ${P.snacks} z 5 mrkviček.`:'Zatím žádné. Napiš slovo bez chyby a první přiběhne!';
-  $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>pigSvg(p)).join('');$('#open-pen').hidden=!n}
-$('#open-pen').onclick=()=>{$('#pen').innerHTML=P.pigs.map(p=>`<div class="card">${pigSvg(p,'')}<b>${esc(p.name)}</b></div>`).join('').replace(/<svg class=""/g,'<svg');
-  $('#pen-snacks').innerHTML=snackRow(P.snacks);show('pen')};
+  $('#zoo-meta').textContent=foodText();
+  $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>pigView(p)).join('');$('#open-pen').hidden=!n}
+$('#open-pen').onclick=()=>{$('#pen').innerHTML=P.pigs.map(p=>`<div class="card">${pigView(p,'')}<b>${esc(p.name)}</b></div>`).join('').replace(/<svg class=""/g,'<svg');
+  $('#pen-snacks').innerHTML=bowlRow();$('#pen-food').textContent=foodText();show('pen')};
 
 /* ---------- vysvětlení pravopisu ---------- */
 const TIPS={"mother": "Máma, táta i bratr mají stejný ocásek -ther: mo-THER, fa-THER, bro-THER. Th čteme šišlavě, jako když vystrčíš špičku jazyka.", "mom": "Mom se čte stejně zepředu i zezadu, jako česky „kajak“. M-O-M.", "father": "FA-ther: „FAjn táta“. A ocásek -ther má stejný jako mother a brother.", "dad": "Dad se čte stejně zepředu i zezadu, stejně jako mom. Máma a táta jsou si v tom rovni.", "grandma": "GRAND znamená velký, jako v „Grand Hotel“. Velká máma = grand + ma = babička.", "grandpa": "GRAND znamená velký. Velký táta = grand + pa = dědeček.", "brother": "B-R a pak OTHER (jiný). Brácha je ten „jiný“ kluk v rodině. Ocásek -ther jako mother.", "sister": "SIS-ter: sestra syčí jako had „sss“. Píše se s-i-s a na konci -ter.", "son": "Son vypadá skoro jako česky SEN: „Syn má sen“. Jen místo e je o. Slyšíš „san“, píšeš s-o-n.", "daughter": "Dcera se uhodila: „AU!“ a pak zakašlala „GH“. Proto d-AU-GH-ter. Písmena gh se nečtou.", "aunt": "Teta se píchla o jehlu: „AU!“ Proto aunt začíná AU, a pak NT.", "uncle": "UN-cle: strejda má na konci ocásek -le, stejně jako purple. Slyšíš „ankl“, píšeš u-n-c-l-e.", "baby": "Baby vypadá skoro jako BÁBA, jen s y na konci. Nejmladší a nejstarší v rodině!", "parents": "Rodiče jsou dva, a proto mají s na konci: parent + S.", "grandparents": "Velcí rodiče: GRAND + PARENTS, dvě slova slepená dohromady.", "cousin": "COU-sin: bratranec je KOUzelník, píše se c-o-u jako ve slově „kouzlo“, a pak SIN.", "zero": "Zero je skoro jako česky „zéro“, nula. Z-E-R-O.", "one": "One se čte „wan“, ale píše se O-NE: „Ó NE, jen jedna!“", "two": "V two je schované W. Anglicky se mu říká „double u“, tedy dvojité u. Dvojka má dvojité písmeno!", "three": "Tři mají na konci dvě e: thr-EE. Dvě ze tří.", "four": "Čtyři svíčky na dortu: FOUkám! f-OU-r.", "five": "Pět má tiché e na konci jako five, nine, white. Je tam, ale neozve se.", "six": "Šest je six: písmeno x se čte jako „ks“.", "seven": "SE-VEN: „Sedm trpaslíků šlo VEN.“", "eight": "Eight je jako daughter: schovává tichá písmena GH. Slyšíš „ejt“, píšeš E-I-GH-T.", "nine": "NI-NE: „Ni ne, devět ne!“ Na konci tiché e.", "ten": "Ten se píše úplně jako české slovo TEN: „ten deset“.", "eleven": "E-LEVEN: v jedenáctce je schovaný LEV. e + lev + en.", "twelve": "Dvanáct začíná TW, jako TWo (dva). Dvanáct je přece dvakrát šest.", "thirteen": "Čísla 13 až 19 končí na -TEEN, jako „teenager“ (náctiletý). Thir + teen.", "fourteen": "Čtyřka FOUR zůstane celá a přidáme -teen.", "fifteen": "Pozor, pětka se tu mění: ne „fiveteen“, ale FIF-teen.", "sixteen": "Šestka SIX zůstane celá a přidáme -teen.", "seventeen": "Sedmička SEVEN zůstane celá a přidáme -teen.", "eighteen": "EIGHT + EEN. Dvě t by bylo moc, tak se o jedno t podělí: eigh-T-een.", "nineteen": "Devítka NINE zůstane celá i s e a přidáme -teen.", "twenty": "Desítky končí na -TY. Twen + ty.", "thirty": "Thir + ty, stejný začátek jako thirteen.", "forty": "Pozor! Ve čtyřicítce U UTEKLO: four, ale FORTY.", "fifty": "Fif + ty, stejně jako fifteen.", "sixty": "Six + ty.", "seventy": "Seven + ty.", "eighty": "Eight + y. Na konci je jen jedno t.", "ninety": "Nine + ty. Tiché e z nine tu zůstává.", "a hundred": "Hundred končí slovem RED (červená): hund + RED. „Sto červených jablek.“", "board": "Tabule je velká deska, jako paluba lodi. Uprostřed b-OA-rd je OA, jako v boat (loď).", "pencil": "PEN + CIL: tužka je skoro pero (pen). Slyšíš „pensl“, ale píše se s c.", "pencil case": "Penál je pouzdro na tužky: PENCIL (tužka) + CASE (pouzdro, kufřík).", "felt-tip pen": "Fixa je pero s plstěnou špičkou: FELT (plst) - TIP (špička) a pak PEN (pero).", "rubber": "Guma má dvě b jako dvě boule: ru-BB-er.", "paper": "PA-PER: „PApír a PERo“. Na konci -er.", "exercise book": "Sešit na cvičení: EXERCISE (cvičení) + BOOK (kniha).", "workbook": "Pracovní sešit: WORK (práce) + BOOK (kniha), slepené do jednoho slova.", "pen": "PEro je PEn. Obě slova začínají PE.", "red": "Rudá je RED. Obě slova začínají R a mají tři písmena.", "blue": "Blue má na konci tiché e, jako five a white.", "yellow": "YEL-LOW: „Je lov!“ Žlutý lev je na lovu. A dvě l jsou dva lovci.", "green": "Zelená tráva má dvě e jako dva lístky: gr-EE-n.", "orange": "Orange je skoro jako česky ORANŽ-ová. Na konci jen tiché e.", "purple": "Purpurová je PURple. Na konci ocásek -le, jako uncle.", "pink": "Pink se píše přesně tak, jak se slyší.", "brown": "Hnědý medvěd řve „AU!“, ale píše se to OW: br-OW-n.", "black": "Černá je jako noc, kdy je tma a nic nevidíš. Na konci jsou dvě písmena pro k: bla-CK.", "white": "Bílá začíná WH jako WHat? (cože?) a na konci má tiché e: wh-i-t-e.", "cat": "Kočka je CAT: c se tu čte jako k.", "dog": "Dog se píše přesně tak, jak se slyší.", "rabbit": "Králík má dvě dlouhé uši, a proto i dvě b: ra-BB-it.", "horse": "Kůň má na konci tiché e, jako ocásek, který se nevyslovuje.", "mouse": "Myš dělá „mňau“? Ne, to kočka! Ale mouse má OU, jako by se myš lekla: m-OU-se.", "elephant": "Slon troubí „FFF“, ale píše se to PH: ele-PH-ant.", "fish": "Ryba šplouchá „ŠŠ“, a to se píše SH: fi-SH.", "bird": "Ptáček sedí uprostřed na IR: b-IR-d."};
@@ -347,11 +364,11 @@ function armed(btn,txt,fn){if(btn.dataset.arm){fn();return}const old=btn.textCon
   setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.textContent=old;btn.classList.remove('coral')}},3000)}
 function login(p){P=p;if(!p.guest){S.cur=p.id;save()}show('home')}
 $('#pl-add').onclick=()=>{const n=$('#pl-name').value.trim();if(!n){$('#pl-name').focus();return}
-  const p={id:uid(),name:n,pigs:[],snacks:0,ok:{}};S.players.push(p);$('#pl-name').value='';login(p)};
+  const p={id:uid(),name:n,pigs:[],stock:0,ok:{}};S.players.push(p);$('#pl-name').value='';login(p)};
 $('#pl-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pl-add').click()});
-$('#guest').onclick=()=>login({id:'guest',name:'Zkouška',guest:true,pigs:[],snacks:0,ok:{}});
+$('#guest').onclick=()=>login({id:'guest',name:'Zkouška',guest:true,pigs:[],stock:0,ok:{}});
 $('#switch').onclick=()=>{P=null;S.cur=null;save();renderLogin();show('login')};
-$('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.snacks=0;P.ok={};save();renderHome()});
+$('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P.pigs=[];P.stock=0;P.food=null;P.ok={};save();renderHome()});
 
 const MASCOT={c1:'#e8b36b',c2:'#fdfdfb',pt:1,name:''};
 document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
@@ -504,13 +521,16 @@ function wordDone(){
   const w=G.w;P.ok[okKey(curList,w)]=st===3?getOk(curList,w)+1:0;
   let rew='',praise;
   const big=CARROT.replace('<svg','<svg style="width:52px;height:52px"');
-  if(m===0){const p=newPig();rew=`${pigSvg(p)}<span>Nové morčátko: ${esc(p.name)}!</span>`;praise=rnd(['Perfektní!','Bez chybičky!','Jsi jednička!','Super!'])}
-  else if(m===1){P.snacks++;rew=`${big}<span>Mrkvička pro morčátka!</span>`;praise='Dobrá práce!';
-    if(P.snacks>=5){P.snacks-=5;const p=newPig();rew+=`${pigSvg(p)}<span>Za 5 mrkviček přiběhl(a) ${esc(p.name)}!</span>`}}
+  const was=isHungry(),hadPigs=P.pigs.length>0;
+  const feedMsg=r=>r==='fed'&&hadPigs?' Hurá, morčátka jsou na dnešek nakrmená!':r==='stock'?' Mrkvička šla do zásoby.':'';
+  if(m===0){const r=addCarrot();const p=newPig();rew=`${pigSvg(p)}<span>Nové morčátko: ${esc(p.name)}! A k tomu mrkvička.${feedMsg(r)}</span>`;praise=rnd(['Perfektní!','Bez chybičky!','Jsi jednička!','Super!'])}
+  else if(m===1){const r=addCarrot();rew=`${big}<span>Mrkvička pro morčátka!${feedMsg(r)}</span>`;praise='Dobrá práce!'}
   else if(m===2){praise='Skoro! Zkusíš to ještě jednou?'}
-  else{if(P.snacks>0){P.snacks--;rew=`<span style="opacity:.4">${big}</span><span>Morčátka přišla o jednu mrkvičku.</span>`}praise='Tohle bylo těžké. Zkusíš to ještě jednou?'}
+  else{const r=loseCarrot();if(r)rew=`<span style="opacity:.4">${big}</span><span>Morčátka přišla o jednu mrkvičku.</span>`;
+    else if(hadPigs)rew=`${pigView(P.pigs[P.pigs.length-1])}<span>Mrkvičky došly a morčátka mají hlad. Napiš další slovo dobře a nakrmíš je.</span>`;
+    praise='Tohle bylo těžké. Zkusíš to ještě jednou?'}
   G.pigsWon=(G.pigsWon||0)+(rew.split('class="pig"').length-1);
-  save();$('#reward').innerHTML=rew;$('#reward').hidden=!rew;$('#snacks').innerHTML=snackRow(P.snacks);
+  save();$('#reward').innerHTML=rew;$('#reward').hidden=!rew;$('#snacks').innerHTML=P.pigs.length?bowlRow():'';
   const prev=G.res[G.wi];G.res[G.wi]=prev!=null?Math.min(prev,m):m;
   G.pushed=false;if(st<3&&!G.retried.has(G.wi)){G.retried.add(G.wi);G.queue.push(G.wi);G.pushed=true}
   render();$('#slots').classList.remove('pop');void $('#slots').offsetWidth;$('#slots').classList.add('pop');
