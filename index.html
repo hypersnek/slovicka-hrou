@@ -285,7 +285,24 @@ const NAMES=['Pepík','Bára','Kuba','Žofka','Fífa','Ťapka','Mates','Lízinka
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function freeName(){const used=new Set(P.pigs.map(x=>x.name));const f=NAMES.filter(n=>!used.has(n));return f.length?rnd(f):rnd(NAMES)+' '+(P.pigs.length+1)}
 function newPig(){const c1=rnd(FUR);let c2=FUR[(FUR.indexOf(c1)+6+Math.floor(Math.random()*9))%FUR.length];
-  const p={c1,c2,pt:Math.floor(Math.random()*5),acc:randAcc(),name:freeName()};P.pigs.push(p);return p}
+  const acc=randAcc(),p={c1,c2,pt:Math.floor(Math.random()*5),acc,name:lookName(c1,acc,new Set(P.pigs.map(x=>x.name)))};P.pigs.push(p);return p}
+const NAMEGROUPS=[
+ [[0],['Bělinka','Sněhulka','Vločka','Smetánka','Cukrátko','Mléčko']],
+ [[1,2,3,5],['Vanilka','Krémík','Písečka','Mandlička','Ovesňák','Sušenka']],
+ [[4,6,7],['Zlatíčko','Medunka','Meruňka','Broskvička','Sluníčko','Karamelka']],
+ [[8,9],['Karamel','Skořička','Perníček','Toffee','Muffin','Oplatka']],
+ [[10,11],['Zrzinka','Mrkvička','Lištička','Rezek','Paprička','Pomeranč']],
+ [[12,13,14],['Oříšek','Kakao','Kaštánek','Brownie','Čokoláda','Šiška']],
+ [[15,16],['Uhlík','Půlnoc','Stínek','Lékořice','Borůvka','Kominíček']],
+ [[17,18,19],['Šedík','Mráček','Popelka','Stříbrnka','Kamínek','Myška']],
+ [[20],['Levandule','Fialka','Šeřík','Lilinka']]];
+function lookName(c1,acc,used){const i=FUR.indexOf(c1);const g=(NAMEGROUPS.find(([ix])=>ix.includes(i))||NAMEGROUPS[0])[1];
+ const free=g.filter(n=>!used.has(n)&&!used.has('Princezna '+n)&&!used.has('Princ '+n)&&!used.has('Pan '+n)&&!used.has('Paní '+n));
+ let n=free.length?free[Math.floor(Math.random()*free.length)]:g[Math.floor(Math.random()*g.length)]+' '+(used.size+1);
+ const fem=/a( \d+)?$|ka( \d+)?$|e( \d+)?$/.test(n);
+ if(acc==='crown')n=(fem?'Princezna ':'Princ ')+n;
+ if(acc==='tophat')n=(fem?'Paní ':'Pan ')+n;
+ return n}
 const OL='#2b2118';let PIGN=0;
 const FURBODY=(()=>{const cx=50,cy=42,rx=44,ry=22.5,pts=[],n=72;
  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;let x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a)*(Math.sin(a)<0?1.08:0.95);if(Math.sin(a)>0)y=Math.min(y,64);pts.push([x,y,a*180/Math.PI])}
