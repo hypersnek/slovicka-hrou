@@ -103,8 +103,10 @@ textarea{min-height:120px;resize:vertical}
 .bubble>svg{flex:none;width:118px;height:104px}@media(max-width:600px){.bubble>svg{width:84px;height:74px}}.bubble ol{margin:4px 0 0;padding-left:22px}.bubble li{margin:2px 0}.bubble p{margin:0}
 details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;font-size:19px;min-height:44px;display:flex;align-items:center}
 .play-help{font-size:15px;color:var(--soft);margin:12px auto 0;max-width:560px}
-.zoo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 18px}
-.zoo .pigs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 300px}
+.zoo{display:block;margin:26px 0 18px}
+.zoo-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.zoo .pigs{display:flex;flex-wrap:wrap;gap:6px 2px;margin-top:10px}
+.zoo .pigs:empty{display:none}
 .pig{width:68px;height:60px}
 .gift{min-height:34px!important;padding:2px 10px!important;margin:6px auto 0;font-size:14px}body.parent .gift{display:flex!important}
 .zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
@@ -140,7 +142,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 <section id="v-home" class="view">
   <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou - <span class="en">Spelling fun</span></h1><div class="row"><b id="who"></b><button class="ghost" id="switch">Změnit hráče</button></div></div>
   <div class="bubble"><div><ol><li>Vyber si slovíčka, která se máš naučit, třeba <b>Rodina - Family</b>.</li><li>Klepni na tlačítko <b>Hrát</b>.</li><li>Za každé slovo bez chyby ti přiběhne nové morčátko. Najdeš je hned pod tímhle.</li></ol></div></div>
-  <div class="card zoo"><div><h2 style="margin:0">Moje morčátka</h2><div class="meta" id="zoo-meta"></div></div><div class="pigs" id="zoo-pigs"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div>
+  <div class="card zoo"><div class="zoo-h"><h2 style="margin:0">Moje morčátka</h2><button class="ghost" id="open-pen">Ukázat všechna</button></div><div class="meta" id="zoo-meta"></div><div class="pigs" id="zoo-pigs"></div></div>
   <details class="how card"><summary>Jak se hraje? (klepni sem)</summary>
     <ol>
       <li>Nahoře uvidíš <b>české slovo</b>, třeba „kočka“.</li>
@@ -459,7 +461,7 @@ function snackRow(n){return Array.from({length:5},(_,i)=>`<span class="${i<n?'':
 function albumCount(){return new Set(P.pigs.filter(x=>typeof x.aid==='number').map(x=>x.aid)).size}
 function renderZoo(){const n=P.pigs.length;
   $('#zoo-meta').textContent=foodText();
-  $('#zoo-pigs').innerHTML=P.pigs.slice(-8).map(p=>`<figure class="zp">${pigView(p)}<figcaption>${esc(p.name||'')}</figcaption></figure>`).join('');$('#open-pen').hidden=!n}
+  $('#zoo-pigs').innerHTML=P.pigs.map(p=>`<figure class="zp">${pigView(p)}<figcaption>${esc(p.name||'')}</figcaption></figure>`).join('');$('#open-pen').hidden=!n}
 const MISS=()=>`<div class="card miss">${pigSvg({c1:'#d9d0bd',c2:'#d9d0bd',pt:0,acc:''},'')}`;
 function setAlbumCount(id){const a=SETALB[id]||[];return [a.filter(x=>hasAid(id+':'+x[0])).length,a.length]}
 $('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid]||0)+1);let html='';
