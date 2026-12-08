@@ -33,8 +33,12 @@ h2{font-size:28px;line-height:1.1;margin:0 0 12px}
 .sub{color:var(--soft);margin:0 0 22px}
 .view{display:none}.view.on{display:block}
 .card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--line)}
-.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-bottom:18px}
-.lists .card h3{margin:0;font-size:24px;line-height:1.15}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:18px}
+.lists .card{padding:12px 14px;border-radius:18px}.lists .card h3{margin:0;font-size:19px;line-height:1.15}
+.lists .card .bar{margin:6px 0 10px;height:8px}.lists .card button{min-height:44px;padding:6px 14px}
+.po{display:none!important}body.parent .po{display:inline-flex!important}body.parent div.po{display:flex!important}
+.parent-bar{margin-top:18px}.parent-bar #pgate{margin-top:10px;max-width:420px}
+.zoo{margin:0 0 18px}
 .meta{color:var(--soft);font-size:15px}
 .bar{height:10px;border-radius:9px;background:var(--line);margin:10px 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -133,7 +137,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 
 <section id="v-home" class="view">
   <div class="top" style="margin-bottom:0"><h1>Slovíčka hrou - <span class="en">Spelling fun</span></h1><div class="row"><b id="who"></b><button class="ghost" id="switch">Změnit hráče</button></div></div>
-  <div class="bubble"><div><ol><li>Vyber si slovíčka, která se máš naučit, třeba <b>Rodina - Family</b>.</li><li>Klepni na tlačítko <b>Hrát</b>.</li><li>Za každé slovo bez chyby ti přiběhne nové morčátko. Najdeš je dole.</li></ol></div></div>
+  <div class="bubble"><div><ol><li>Vyber si slovíčka, která se máš naučit, třeba <b>Rodina - Family</b>.</li><li>Klepni na tlačítko <b>Hrát</b>.</li><li>Za každé slovo bez chyby ti přiběhne nové morčátko. Najdeš je hned pod tímhle.</li></ol></div></div>
+  <div class="card zoo"><div><h2 style="margin:0">Moje morčátka</h2><div class="meta" id="zoo-meta"></div></div><div class="pigs" id="zoo-pigs"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div>
   <details class="how card"><summary>Jak se hraje? (klepni sem)</summary>
     <ol>
       <li>Nahoře uvidíš <b>české slovo</b>, třeba „kočka“.</li>
@@ -146,9 +151,10 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
     </ol>
   </details>
   <div id="lists" class="lists"></div>
-  <button id="new" class="coral">+ Nový seznam slovíček</button>
-  <div class="card zoo"><div><h2 style="margin:0">Moje morčátka</h2><div class="meta" id="zoo-meta"></div></div><div class="pigs" id="zoo-pigs"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div>
-  <div class="row"><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
+  <button id="new" class="coral po">+ Nový seznam slovíček</button>
+  <div class="row po"><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
+  <div class="parent-bar"><button class="ghost" id="pmode">Pro rodiče</button>
+    <div id="pgate" class="card" hidden><b>Pro rodiče:</b> kolik je <span id="pq"></span>? <div class="row" style="margin-top:8px"><input id="pa" type="text" inputmode="numeric" autocomplete="off" style="width:120px"><button id="pok">OK</button><button class="ghost" id="pcancel">Zrušit</button></div><div class="status" id="pmsg"></div></div></div>
   <p class="note" id="home-note">Seznamy a pokroky se ukládají jen v tomto zařízení a prohlížeči.</p>
 </section>
 
@@ -485,7 +491,7 @@ const plural=n=>n===1?'morčátko':n>1&&n<5?'morčátka':'morčátek';
 function renderLogin(){
   const el=$('#players');
   el.innerHTML=S.players.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><div class="meta">${p.pigs.length} ${plural(p.pigs.length)}</div>
-    <div class="row" style="margin-top:12px"><button data-pl="${esc(p.id)}">Hrát</button><button class="ghost" data-rm="${esc(p.id)}">Smazat hráče</button></div></div>`).join('');
+    <div class="row" style="margin-top:12px"><button data-pl="${esc(p.id)}">Hrát</button><button class="ghost po" data-rm="${esc(p.id)}">Smazat hráče</button></div></div>`).join('');
   el.hidden=!S.players.length;
   el.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>login(S.players.find(p=>p.id===b.dataset.pl)));
   el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>armed(b,'Opravdu smazat?',()=>{S.players=S.players.filter(p=>p.id!==b.dataset.rm);if(S.cur===b.dataset.rm)S.cur=null;save();renderLogin()}));
@@ -503,6 +509,15 @@ $('#reset').onclick=()=>armed($('#reset'),'Opravdu vymazat? Klepni znovu',()=>{P
 const MASCOT={c1:'#e8963f',c2:'#2b2118',pt:2,acc:'',name:''};
 document.querySelectorAll('.bubble').forEach(b=>b.insertAdjacentHTML('afterbegin',pigSvg(MASCOT,'')));
 
+/* ---------- rodičovský režim ---------- */
+let pAns=0;
+function setParent(on){document.body.classList.toggle('parent',on);$('#pmode').textContent=on?'Vypnout režim pro rodiče':'Pro rodiče';$('#pgate').hidden=true}
+$('#pmode').onclick=()=>{if(document.body.classList.contains('parent')){setParent(false);return}
+  const a=12+Math.floor(Math.random()*8),b=3+Math.floor(Math.random()*7);pAns=a*b;$('#pq').textContent=a+' × '+b;$('#pa').value='';$('#pmsg').textContent='';$('#pgate').hidden=false;$('#pa').focus()};
+$('#pok').onclick=()=>{if(+$('#pa').value.trim()===pAns)setParent(true);else $('#pmsg').textContent='To není správně.'};
+$('#pa').addEventListener('keydown',e=>{if(e.key==='Enter')$('#pok').click()});
+$('#pcancel').onclick=()=>{$('#pgate').hidden=true};
+
 /* ---------- domů ---------- */
 function renderHome(){
   if(!P){renderLogin();show('login');return}
@@ -513,7 +528,7 @@ function renderHome(){
   el.innerHTML=S.lists.map(l=>{const n=l.words.length,m=l.words.filter(w=>getOk(l,w)>=2).length;
     const al=SETALB[l.id]?setAlbumCount(l.id):null;return `<div class="card" style="border-top:10px solid ${setCol(l.id)}"><h3>${esc(l.name)}</h3><div class="meta">${n} slov · umím ${m}${al?` · morčátka ${al[0]} z ${al[1]}`:''}</div>
     <div class="bar"><i style="width:${n?Math.round(m/n*100):0}%;background:${setCol(l.id)}"></i></div>
-    <div class="row"><button data-play="${esc(l.id)}" ${n?'':'disabled'}>Hrát</button><button class="ghost" data-edit="${esc(l.id)}">Upravit</button></div></div>`}).join('');
+    <div class="row"><button data-play="${esc(l.id)}" ${n?'':'disabled'}>Hrát</button><button class="ghost po" data-edit="${esc(l.id)}">Upravit</button></div></div>`}).join('');
   el.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>openSetup(b.dataset.play));
   el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
 }
