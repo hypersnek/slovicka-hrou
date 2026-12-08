@@ -199,6 +199,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 <section id="v-play" class="view">
   <div class="hud"><button class="ghost" id="quit">Konec</button><div class="prog"><i id="prog"></i></div><b id="count"></b></div>
   <div class="stage" id="stage">
+    <div class="meta" id="g-list" style="font-weight:700;margin-bottom:4px"></div>
     <p class="cz" id="g-cz"></p>
     <p class="hint" id="g-hint"></p>
     <button class="say" id="say"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Poslechni</button>
@@ -500,7 +501,7 @@ $('#start').onclick=()=>startGame(curList.words.map((_,i)=>i));
 /* ---------- hra ---------- */
 let G=null,peekTimer=null;
 const isLetter=c=>/[a-z]/i.test(c);
-function startGame(idxs){G={queue:shuffle(idxs),i:0,total:idxs.length,res:{},retried:new Set(),peek:$('#peek-on').checked};show('play');nextWord()}
+function startGame(idxs){$('#g-list').textContent=curList.name;G={queue:shuffle(idxs),i:0,total:idxs.length,res:{},retried:new Set(),peek:$('#peek-on').checked};show('play');nextWord()}
 function stopGame(){clearTimeout(peekTimer);G=null}
 $('#quit').onclick=()=>{stopGame();show('home')};
 function nextWord(){
