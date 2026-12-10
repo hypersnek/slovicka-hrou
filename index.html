@@ -199,11 +199,11 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
     <h3 style="margin:10px 0 4px">Cíl hry</h3>
     <ul>
       <li>Nauč se <b>všechna slovíčka ze všech sad</b>.</li>
-      <li>Sadu dokončíš, když v jednom kole napíšeš <b>všechna slova najednou správně</b>: napoprvé, bez chyby a bez nápovědy, a nezmáčkneš <b>Konec</b>. Sada pak dostane zelené <b>✓ Splněno</b>.</li>
+      <li>Sadu dokončíš, když v jednom kole napíšeš <b>všechna slova najednou správně</b>: napoprvé a bez chyby, a nezmáčkneš <b>Konec</b>. Sada pak dostane zelené <b>✓ Splněno</b>.</li>
     </ul>
     <h3 style="margin:14px 0 4px">Morčátka, mrkvičky a zlaté morčátko</h3>
     <ul>
-      <li>Slovo <b>bez chyby a bez nápovědy</b> = mrkvička a poprvé i <b>nové morčátko</b> do alba sady.</li>
+      <li>Slovo <b>bez chyby</b> = mrkvička a poprvé i <b>nové morčátko</b> do alba sady.</li>
       <li><b>1 chyba</b> = mrkvička. <b>2 chyby</b> = zkus to znovu. <b>3 a víc chyb</b> = morčátka přijdou o jednu mrkvičku.</li>
       <li>Přes noc morčátka <b>spapají mrkvičky ze zásoby</b> a ráno má pár z nich zase hlad. Hladové morčátko má nad hlavou <b>bublinu s mrkví</b> a občas zaknučí <b>knuk knuk</b>.</li>
       <li>Mrkvička za slovo nejdřív nakrmí hladové morčátko, další jdou do <b>zásoby</b>. Morčátka nikdy neutečou.</li>
@@ -214,7 +214,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
       <li>Vyber sadu slovíček a klepni na <b>Hrát</b>.</li>
       <li>Nahoře uvidíš <b>české slovo</b>, třeba „máma“. Klepni na <b>Poslechni</b> a uslyšíš ho anglicky. <b>Pomalu</b> ho řekne pomaleji.</li>
       <li>Napiš anglické slovo písmenko po písmenku. Správné písmenko se objeví v políčku, špatné políčkem zatřese.</li>
-      <li>Nevíš, jak dál? <b>Nápověda</b> ti na chvilku ukáže další písmenko. Počítá se ale jako chyba.</li>
+      <li>Nevíš, jak dál? Klepni znovu na <b>Poslechni</b> nebo <b>Pomalu</b>.</li>
       <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
     </ol>
     <button data-go="home" style="margin-top:12px">Rozumím, jdu hrát</button></div>
@@ -247,7 +247,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 </section>
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
-  <p class="sub">Každá sada slovíček má svoje album. Když napíšeš slovo poprvé bez chyby a bez nápovědy, přiběhne jeho morčátko. Šedá morčátka teprve čekají. Pod každým je napsané, jaké slovo musíš umět. Přes noc morčátka spapají mrkvičky ze zásoby a ráno má pár z nich zase hlad. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Nejdřív dostanou hladová morčátka, ostatní mrkvičky jdou do zásoby. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
+  <p class="sub">Každá sada slovíček má svoje album. Když napíšeš slovo poprvé bez chyby, přiběhne jeho morčátko. Šedá morčátka teprve čekají. Pod každým je napsané, jaké slovo musíš umět. Přes noc morčátka spapají mrkvičky ze zásoby a ráno má pár z nich zase hlad. Mrkvičku dostaneš za každé slovo bez chyby nebo s jednou chybou. Nejdřív dostanou hladová morčátka, ostatní mrkvičky jdou do zásoby. Při 3 a víc chybách se jedna mrkvička ztratí. Hladová morčátka jsou smutná, ale nikdy neutečou.</p>
   <p id="pen-count" style="text-align:center;font-weight:800;font-size:22px;margin:0 0 4px"></p><p id="pen-food" style="text-align:center;font-weight:700;margin:0 0 6px"></p><div class="snackbar" id="pen-snacks"></div>
   <div class="pen" id="pen"></div>
 </section>
@@ -268,11 +268,11 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
     <p class="hint" id="g-hint"></p>
     <button class="say" id="say"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Poslechni</button>
     <button class="say ghost" id="say-slow">Pomalu</button>
-    <button class="say help" id="help">Nápověda</button>
+    <button class="say help" id="help" hidden style="display:none">Nápověda</button>
     <div id="peek" class="peek" hidden></div>
     <div class="slots" id="slots"></div>
     <div id="input"></div>
-    <p class="play-help" id="play-help">Nevíš si rady? Klepni na <b>Poslechni</b> nebo <b>Pomalu</b>. Když to pořád nejde, <b>Nápověda</b> ti ukáže další písmenko.</p>
+    <p class="play-help" id="play-help">Nevíš si rady? Klepni na <b>Poslechni</b> nebo <b>Pomalu</b>. Slovo si můžeš pustit, kolikrát chceš.</p>
     <div class="after" id="after">
       <div class="stars" id="w-stars"></div>
       <div class="reward" id="reward"></div>
@@ -2484,7 +2484,7 @@ function finish(){if(G.finished)return;G.finished=1;
   if(pw)$('#d-praise').textContent+=` V tomhle kole jsi získala ${pw} ${pw===1?'morčátko':pw<5?'morčátka':'morčátek'}.`;
   $('#d-prem').hidden=!G.prem;if(G.prem)$('#d-prem').innerHTML=`${pigView(G.prem,'')}<span>Prémiové morčátko za splněnou sadu: <b>${esc(G.prem.name)}</b>!</span>`;
   if(G.cleared)$('#d-praise').textContent+=G.cleared===2?' Hurá, celá sada je splněná!':' Sadu máš pořád splněnou.';
-  else if(ids.length===curList.words.length)$('#d-praise').textContent+=' Sada bude splněná, až v jednom kole napíšeš všechna slova napoprvé bez chyby a bez nápovědy.';
+  else if(ids.length===curList.words.length)$('#d-praise').textContent+=' Sada bude splněná, až v jednom kole napíšeš všechna slova napoprvé bez chyby.';
   $('#d-rows').innerHTML=ids.map(i=>{const w=curList.words[i];return `<tr><td><b>${esc(w.en)}</b> <span class="meta">${esc(w.cz)}</span></td><td>${errTxt((G.first||{})[i]!=null?G.first[i]:G.res[i])}${(G.first||{})[i]>0&&G.res[i]===0?' <span class="meta">(podruhé bez chyby)</span>':''}</td></tr>`}).join('');
   G.missed=ids.filter(i=>G.res[i]>0);$('#again-miss').hidden=!G.missed.length;
   const missed=G.missed,all=curList.words.map((_,i)=>i);
