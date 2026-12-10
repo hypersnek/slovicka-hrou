@@ -2258,7 +2258,7 @@ function compactExport(){return LZString.compressToEncodedURIComponent(JSON.stri
 function compactPlayers(str){const d=JSON.parse(LZString.decompressFromEncodedURIComponent(str)||'null');if(!d||!Array.isArray(d.p))throw new Error('data');
   return d.p.map(o=>{const got={};(o.g||[]).forEach(k=>got[k]=1);const done={};(o.d||[]).forEach(k=>done[k]=1);
     (o.a||[]).forEach(a=>{if(typeof a==='string'&&a.indexOf(':*')<0){const j=a.indexOf(':');got[a.slice(0,j)+'|'+a.slice(j+1)]=1}});
-    return{id:uid(),name:String(o.n||'Hráč'),stock:+o.s||0,pigs:(o.a||[]).map(pigFromAid).filter(Boolean),ok:{},got,done}})}
+    return{id:uid(),name:String(o.n||'Hráč'),stock:+o.s||0,food:{day:today(),sad:[],eaten:0},pigs:(o.a||[]).map(pigFromAid).filter(Boolean),ok:{},got,done}})}
 function mergePlayers(list){let np=0,nm=0,pigs=0;for(const b of list){const a=S.players.find(x=>x.name.trim().toLowerCase()===b.name.trim().toLowerCase());
   if(a){pigs+=mergePlayer(a,b);nm++}else{S.players.push(b);pigs+=b.pigs.length;np++}}save();return{np,nm,pigs}}
 function renderQR(){const el=$('#sync-qr');try{const url=SITE+'#p='+compactExport();const q=qrcode(0,'L');q.addData(url);q.make();
@@ -2270,11 +2270,14 @@ function checkHashImport(){const h=location.hash||'';if(h.indexOf('#p=')!==0)ret
   try{pendingIn=compactPlayers(h.slice(3))}catch(e){pendingIn=null}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   $('#sync-out').value=exportCode();$('#sync-share').hidden=!navigator.share;renderQR();
-  $('#sync-pending').hidden=false;$('#sync-pmsg').textContent='';$('#sync-pno').textContent='Nenahrávat';$('#sync-pok').hidden=!pendingIn;
+  $('#sync-pending').hidden=false;$('#sync-pmsg').textContent='';$('#sync-pno').textContent='Nenahrávat';$('#sync-pno').hidden=false;$('#sync-pok').hidden=!pendingIn;
   $('#sync-ptext').textContent=pendingIn?pendingIn.map(x=>`${x.name}: ${x.pigs.length} ${plural(x.pigs.length)}, ${x.stock} mrkviček v zásobě`).join(' · ')+'. Nic se nesmaže, hráči se stejným jménem se spojí.':'Odkaz se nepodařilo přečíst. Zkus QR kód naskenovat znovu.';
   show('sync')}
-$('#sync-pok').onclick=()=>{if(!pendingIn)return;const r=mergePlayers(pendingIn);pendingIn=null;$('#sync-pok').hidden=true;
-  $('#sync-pmsg').textContent=`Hotovo. Noví hráči: ${r.np}, spojení hráči: ${r.nm}, přibylo morčátek: ${r.pigs}.`;$('#sync-pno').textContent='Hotovo, jít hrát';if(P&&!P.guest)P=S.players.find(x=>x.id===P.id)||P;
+$('#sync-pok').onclick=()=>{if(!pendingIn)return;const names=pendingIn.map(x=>x.name.trim().toLowerCase());const r=mergePlayers(pendingIn);pendingIn=null;$('#sync-pok').hidden=true;
+  $('#sync-pmsg').textContent=`Hotovo. Noví hráči: ${r.np}, spojení hráči: ${r.nm}, přibylo morčátek: ${r.pigs}.`;$('#sync-pno').hidden=true;
+  const pls=S.players.filter(x=>names.indexOf(x.name.trim().toLowerCase())>=0);
+  $('#sync-pmsg').insertAdjacentHTML('beforeend',' Teď vyber, kdo bude hrát:'+pls.map(x=>`<button class="coral" data-sp="${esc(x.id)}" style="margin-left:8px">Hrát jako ${esc(x.name)}</button>`).join(''));
+  $('#sync-pmsg').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>login(S.players.find(x=>x.id===b.dataset.sp)));if(P&&!P.guest)P=S.players.find(x=>x.id===P.id)||P;
   $('#sync-out').value=exportCode();renderQR()};
 $('#sync-pno').onclick=()=>{pendingIn=null;$('#sync-pending').hidden=true;show(P?'home':'login')};
 $('#syncbtn').onclick=()=>{$('#sync-pending').hidden=true;renderQR();$('#sync-out').value=exportCode();$('#sync-omsg').textContent='';$('#sync-imsg').textContent='';$('#sync-in').value='';$('#sync-share').hidden=!navigator.share;show('sync')};
