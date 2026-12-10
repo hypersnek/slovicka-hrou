@@ -156,7 +156,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
   <div id="lists" class="lists"></div>
   <button id="new" class="coral po">+ Nový seznam slovíček</button>
   <div class="card zoo"><div class="zoo-h"><h2 style="margin:0">Moje morčátka</h2><div class="chipsrow" id="zoo-chips"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div><div class="meta" id="zoo-meta"></div><div class="pigs" id="zoo-pigs"></div></div>
-  <div class="row po"><button class="ghost" id="night">Vyzkoušet noc</button><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
+  <div class="row po"><button class="ghost" id="syncbtn">Přenést na jiné zařízení</button><button class="ghost" id="night">Vyzkoušet noc</button><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
   <div class="parent-bar"><button class="ghost" id="pmode">Pro rodiče</button>
     <div id="pgate" class="card" hidden><b>Pro rodiče:</b> kolik je <span id="pq"></span>? <div class="row" style="margin-top:8px"><input id="pa" type="text" inputmode="numeric" autocomplete="off" style="width:120px"><button id="pok">OK</button><button class="ghost" id="pcancel">Zrušit</button></div><div class="status" id="pmsg"></div></div></div>
   <p class="note" id="home-note">Seznamy a pokroky se ukládají jen v tomto zařízení a prohlížeči.</p>
@@ -218,6 +218,21 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
       <li>Po každém slově si přečti <b>Proč se to píše takhle?</b> Je tam fígl, jak si slovo zapamatovat.</li>
     </ol>
     <button data-go="home" style="margin-top:12px">Rozumím, jdu hrát</button></div>
+</section>
+<section id="v-sync" class="view">
+  <div class="top"><h2>Přenos na jiné zařízení</h2><button class="ghost" data-go="home">Zpět</button></div>
+  <div class="card" style="margin-bottom:16px">
+    <h3 style="margin:0 0 6px">1. Na zařízení, kde jsou morčátka</h3>
+    <p class="meta" style="margin:0 0 10px">Klepni na Kopírovat kód nebo Poslat. Kód obsahuje všechny hráče, jejich morčátka, mrkvičky, pokrok a vlastní seznamy slovíček. Pošli si ho třeba přes AirDrop, Zprávy nebo Poznámky.</p>
+    <textarea id="sync-out" readonly style="min-height:90px;font-size:13px"></textarea>
+    <div class="row" style="margin-top:10px"><button id="sync-copy">Kopírovat kód</button><button class="ghost" id="sync-share">Poslat…</button><span class="meta" id="sync-omsg"></span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">2. Na druhém zařízení</h3>
+    <p class="meta" style="margin:0 0 10px">Vlož sem kód a klepni na Nahrát. Nic se nesmaže: hráči se stejným jménem se spojí a mají pak morčátka z obou zařízení.</p>
+    <textarea id="sync-in" placeholder="Sem vlož kód, který začíná SLOVICKA1:" style="min-height:90px;font-size:13px"></textarea>
+    <div class="row" style="margin-top:10px"><button class="coral" id="sync-load">Nahrát</button><span class="meta" id="sync-imsg"></span></div>
+  </div>
 </section>
 <section id="v-pen" class="view">
   <div class="top"><h2>Moje morčátka</h2><button class="ghost" data-go="home">Zpět</button></div>
@@ -582,6 +597,32 @@ function knuk(){const vis=['v-home','v-pen'].some(id=>{const v=document.getEleme
 (function loop(){setTimeout(()=>{knuk();loop()},15000+Math.random()*20000)})();
 
 $('#howbtn').onclick=()=>{stopGame();show('how')};
+/* ---------- přenos mezi zařízeními (kód) ---------- */
+const PRESET_IDS=PRESETS.map(p=>p.id);
+function exportCode(){const data={v:1,players:S.players,lists:S.lists.filter(l=>PRESET_IDS.indexOf(l.id)<0),tips:S.tips||{}};
+  return 'SLOVICKA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(data))))}
+function pigKey(x){return x.aid!=null?'a:'+x.aid:'n:'+x.name+'|'+x.c1}
+function mergePlayer(a,b){const cnt=pl=>{const m={};(pl.pigs||[]).forEach(x=>{const k=pigKey(x);(m[k]=m[k]||[]).push(x)});return m};
+  const A=cnt(a),B=cnt(b);let added=0;for(const k in B){const have=(A[k]||[]).length;for(let i=have;i<B[k].length;i++){a.pigs.push(B[k][i]);added++}}
+  a.stock=Math.max(a.stock||0,b.stock||0);
+  a.ok=a.ok||{};for(const k in (b.ok||{}))a.ok[k]=Math.max(a.ok[k]||0,b.ok[k]);
+  a.got=a.got||{};for(const k in (b.got||{}))a.got[k]=1;
+  a.done=a.done||{};for(const k in (b.done||{}))a.done[k]=1;
+  return added}
+function importCode(code){code=(code||'').replace(/\s+/g,'');const i=code.indexOf('SLOVICKA1:');if(i<0)throw new Error('kód');
+  const d=JSON.parse(decodeURIComponent(escape(atob(code.slice(i+10)))));if(!d||!Array.isArray(d.players))throw new Error('kód');
+  let np=0,nm=0,pigs=0,nl=0;
+  for(const b of d.players){const a=S.players.find(x=>x.name.trim().toLowerCase()===String(b.name||'').trim().toLowerCase());
+    if(a){pigs+=mergePlayer(a,b);nm++}else{const c=JSON.parse(JSON.stringify(b));if(S.players.some(x=>x.id===c.id))c.id=uid();c.pigs=c.pigs||[];S.players.push(c);pigs+=c.pigs.length;np++}}
+  for(const l of (d.lists||[]))if(!S.lists.some(x=>x.id===l.id)){S.lists.push(l);nl++}
+  S.tips=S.tips||{};for(const k in (d.tips||{}))if(!S.tips[k])S.tips[k]=d.tips[k];
+  save();return{np,nm,pigs,nl}}
+$('#syncbtn').onclick=()=>{$('#sync-out').value=exportCode();$('#sync-omsg').textContent='';$('#sync-imsg').textContent='';$('#sync-in').value='';$('#sync-share').hidden=!navigator.share;show('sync')};
+$('#sync-copy').onclick=()=>{const t=$('#sync-out');const ok=()=>{$('#sync-omsg').textContent='Zkopírováno.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok).catch(()=>{t.select();document.execCommand('copy');ok()});else{t.select();t.setSelectionRange(0,t.value.length);document.execCommand('copy');ok()}};
+$('#sync-share').onclick=()=>{navigator.share({title:'Slovíčka hrou - přenos',text:$('#sync-out').value}).catch(()=>{})};
+$('#sync-load').onclick=()=>{try{const r=importCode($('#sync-in').value);$('#sync-imsg').textContent=`Hotovo. Noví hráči: ${r.np}, spojení hráči: ${r.nm}, přibylo morčátek: ${r.pigs}, nové seznamy: ${r.nl}.`;
+  if(P&&!P.guest)P=S.players.find(x=>x.id===P.id)||P}catch(e){$('#sync-imsg').textContent='Tenhle kód nejde přečíst. Zkopíruj ho prosím celý znovu.'}};
 /* ---------- rodičovský režim ---------- */
 let pAns=0;
 function setParent(on){document.body.classList.toggle('parent',on);$('#pmode').textContent=on?'Vypnout režim pro rodiče':'Pro rodiče';$('#pgate').hidden=true}
