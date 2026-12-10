@@ -2153,13 +2153,13 @@ $('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid
     html+=`<h3 class="albh" style="--sc:${setCol(l.id)}">${esc(l.name)} <span>${h} z ${t}</span></h3>`+A.map(r=>{const aid=l.id+':'+r[0];
       if(cnt[aid]){const pg={c1:r[2],c2:r[3],pt:r[4],acc:r[5]};return `<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView({...pg,aid},'')}<b>${esc(r[1])}</b></div>`}
       const wd=l.words.find(x=>x.en.toLowerCase()===r[0]);return MISS()+`<b>?</b><span class="meta">${r[0]==='*bonus'?'bonus za celé album':esc(wd?wd.cz:'')}</span>${r[0]==='*bonus'?'':`<button class="ghost po gift" data-gl="${esc(l.id)}" data-gw="${esc(r[0])}">Darovat</button>`}</div>`}).join('');
-    const pp=premPig(l.id);if(pp)html+=hasAid(pp.aid)?`<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView(pp,'')}<b>${esc(pp.name)}</b><span class="meta">prémiové</span></div>`:MISS()+`<b>?</b><span class="meta">prémiové za splněnou sadu</span></div>`}
+    const pp=premPig(l.id);if(pp)html+=hasAid(pp.aid)?`<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView(pp,'')}<b>${esc(pp.name)}</b><span class="meta">prémiové</span></div>`:MISS()+`<b>?</b><span class="meta">prémiové za splněnou sadu</span><button class="ghost po gift" data-gl="${esc(l.id)}" data-gw="*premium">Darovat</button></div>`}
   const gen=album().filter(a=>cnt[a.aid]);
   if(gen.length||S.lists.some(l=>!SETALB[l.id]))html+=`<h3 class="albh" style="--sc:#0f6e74">Společné album <span>${albumCount()} z ${album().length}</span></h3>`+album().map(a=>cnt[a.aid]?`<div class="card">${pigView(a,'')}<b>${esc(a.name)}</b>${cnt[a.aid]>1?`<span class="meta">×${cnt[a.aid]}</span>`:''}</div>`:MISS()+'<b>?</b></div>').join('');
   $('#pen-count').textContent='Alba morčátek';
   $('#pen').innerHTML=html.replace(/<svg class=""/g,'<svg');
   $('#pen-snacks').innerHTML=bowlRow();$('#pen-food').textContent=foodText();
-  $('#pen').querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>armed(b,'Opravdu darovat?',()=>{const sp=setPig(b.dataset.gl,b.dataset.gw);if(sp&&!hasAid(sp.aid)){P.pigs.push(sp);P.got=P.got||{};P.got[b.dataset.gl+'|'+b.dataset.gw]=1;if(!P.guest)save()}$('#open-pen').click()}));
+  $('#pen').querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>armed(b,'Opravdu darovat?',()=>{const sp=b.dataset.gw==='*premium'?premPig(b.dataset.gl):setPig(b.dataset.gl,b.dataset.gw);if(sp&&!hasAid(sp.aid)){P.pigs.push(sp);P.got=P.got||{};P.got[b.dataset.gl+'|'+b.dataset.gw]=1;if(!P.guest)save()}$('#open-pen').click()}));
   if(!$('#v-pen').classList.contains('on'))show('pen')};
 
 /* ---------- vysvětlení pravopisu ---------- */
@@ -2478,14 +2478,14 @@ $('#help').onclick=()=>{if(!G||G.done||G.showing||G.pos<0)return;
 function finish(){if(G.finished)return;G.finished=1;
   const ids=Object.keys(G.res).map(Number),perfect=ids.filter(i=>G.res[i]===0).length;
   const F=G.first||{},cleared=ids.length===curList.words.length&&ids.every(i=>F[i]===0);if(cleared){P.done=P.done||{};const firstTime=!P.done[curList.id];P.done[curList.id]=1;G.cleared=firstTime?2:1;const pp=premPig(curList.id);G.prem=null;if(pp&&!hasAid(pp.aid)){P.pigs.push(pp);G.prem=pp}if(!P.guest)save()}
-  $('#d-stars').textContent=`Bez chyby ${perfect} z ${ids.length}`;
+  const firstOk=ids.filter(i=>(G.first||{})[i]===0).length;$('#d-stars').innerHTML=`${firstOk} z ${ids.length}<span style="display:block;font-size:.4em;line-height:1.2">napoprvé bez chyby</span>`;
   const pw=G.pigsWon||0;$('#d-praise').dataset.p=pw;
-  const r=ids.length?perfect/ids.length:0;$('#d-praise').textContent=r===1?'Všechno bez chyby. Mistryně pravopisu!':r>=.75?'Skvělá práce! Už toho umíš hodně.':'Dobrý začátek. Ještě jedno kolo a bude to!';
+  const r=ids.length?firstOk/ids.length:0;$('#d-praise').textContent=r===1?'Všechno bez chyby. Mistryně pravopisu!':r>=.75?'Skvělá práce! Už toho umíš hodně.':'Dobrý začátek. Ještě jedno kolo a bude to!';
   if(pw)$('#d-praise').textContent+=` V tomhle kole jsi získala ${pw} ${pw===1?'morčátko':pw<5?'morčátka':'morčátek'}.`;
   $('#d-prem').hidden=!G.prem;if(G.prem)$('#d-prem').innerHTML=`${pigView(G.prem,'')}<span>Prémiové morčátko za splněnou sadu: <b>${esc(G.prem.name)}</b>!</span>`;
   if(G.cleared)$('#d-praise').textContent+=G.cleared===2?' Hurá, celá sada je splněná!':' Sadu máš pořád splněnou.';
   else if(ids.length===curList.words.length)$('#d-praise').textContent+=' Sada bude splněná, až v jednom kole napíšeš všechna slova napoprvé bez chyby a bez nápovědy.';
-  $('#d-rows').innerHTML=ids.map(i=>{const w=curList.words[i];return `<tr><td><b>${esc(w.en)}</b> <span class="meta">${esc(w.cz)}</span></td><td>${errTxt(G.res[i])}</td></tr>`}).join('');
+  $('#d-rows').innerHTML=ids.map(i=>{const w=curList.words[i];return `<tr><td><b>${esc(w.en)}</b> <span class="meta">${esc(w.cz)}</span></td><td>${errTxt((G.first||{})[i]!=null?G.first[i]:G.res[i])}${(G.first||{})[i]>0&&G.res[i]===0?' <span class="meta">(podruhé bez chyby)</span>':''}</td></tr>`}).join('');
   G.missed=ids.filter(i=>G.res[i]>0);$('#again-miss').hidden=!G.missed.length;
   const missed=G.missed,all=curList.words.map((_,i)=>i);
   $('#again-miss').onclick=()=>startGame(missed);$('#again').onclick=()=>startGame(all);
