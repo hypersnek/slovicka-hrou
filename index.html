@@ -119,6 +119,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 @keyframes kpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .prem{position:relative;display:inline-block;line-height:0;vertical-align:top;filter:drop-shadow(0 0 5px rgba(255,200,40,.95))}.prem i{position:absolute;color:#f5b400;font-style:normal;font-size:14px;line-height:1}.prem i:nth-of-type(1){left:0;top:12%}.prem i:nth-of-type(2){right:0;top:0;font-size:11px}.prem i:nth-of-type(3){right:18%;bottom:6%;font-size:10px}
 .dprem{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 12px;font-weight:700;font-size:19px}.dprem[hidden]{display:none}.dprem svg{width:120px;height:106px}
+.prem.rainbow{filter:drop-shadow(0 0 4px rgba(255,90,200,.9)) drop-shadow(0 0 7px rgba(120,120,255,.8))}.pstar{position:absolute;right:-6px;top:-2px;background:#ff6b4a;color:#fff;border-radius:10px;padding:1px 6px;font:800 12px/1.3 'Baloo 2',system-ui,sans-serif}
 .zp{margin:0;display:flex;flex-direction:column;align-items:center;width:76px}.zp figcaption{font-size:13px;font-weight:700;color:#5a4a3a;text-align:center;line-height:1.1;margin-top:2px;overflow-wrap:anywhere}
 .eye{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -206,9 +207,10 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
     <ul>
       <li>Slovo <b>bez chyby</b> = mrkvička a poprvé i <b>nové morčátko</b> do alba sady.</li>
       <li><b>1 chyba</b> = mrkvička. <b>2 chyby</b> = zkus to znovu. <b>3 a víc chyb</b> = morčátka přijdou o jednu mrkvičku.</li>
-      <li>Přes noc morčátka <b>spapají mrkvičky ze zásoby</b> a ráno má pár z nich zase hlad. Hladové morčátko má nad hlavou <b>bublinu s mrkví</b> a občas zaknučí <b>knuk knuk</b>.</li>
+      <li>Přes noc morčátka <b>spapají skoro celou zásobu</b>, ráno zbude jen pár mrkviček a pár morčátek má hlad. Hladové morčátko má nad hlavou <b>bublinu s mrkví</b> a občas zaknučí <b>knuk knuk</b>.</li>
       <li>Mrkvička za slovo nejdřív nakrmí hladové morčátko, další jdou do <b>zásoby</b>. Morčátka nikdy neutečou.</li>
-      <li>Za <b>dokončenou sadu</b> přiběhne <b>zlaté morčátko</b> s korunkou.</li>
+      <li>Za <b>dokončenou sadu</b> přiběhne <b>zlaté morčátko</b> s korunkou. Když sadu splníš znovu, dostane <b>hvězdu</b>. Se 3 hvězdami září duhově, s 5 má diamant.</li>
+      <li><b>Série dní 🔥:</b> napiš každý den aspoň 10 slov bez chyby. Za 3, 7 a 14 dní v řadě přiběhne speciální morčátko.</li>
     </ul>
     <h3 style="margin:14px 0 4px">Jak se hraje</h3>
     <ol>
@@ -1921,7 +1923,7 @@ var qrcode = function() {
 /* lz-string 1.5.0, (c) 2013 Pieroxy, MIT license, https://github.com/pieroxy/lz-string */
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
-<script>var APP_V="2026-12-11a";</script>
+<script>var APP_V="2026-12-11b";</script>
 <script>
 window.addEventListener("error",function(e){var d=document.getElementById("jserr");if(!d){d=document.createElement("div");d.id="jserr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;background:#fff3f0;color:#b3261e;border:2px solid #b3261e;border-radius:12px;padding:10px;font:14px system-ui;z-index:9999";document.body.appendChild(d)}d.textContent="Chyba: "+(e.message||e)+" (řádek "+(e.lineno||"?")+")"});
 (function(){"use strict";
@@ -2091,6 +2093,19 @@ ${mouth}${face}
 /* ---------- alba sad ---------- */
 const PREMIUM={family:['Zlatíčko','#f2c14e','#fff1b8',2,'crown+pearls+heart'],numbers:['Zlatý Počtář','#e9b437','#fff1b8',1,'crown+glasses+num:100'],school:['Zlatá Ředitelka','#f2c14e','#fff7d6',4,'crown+glasses+bowtie'],colours:['Zlatá Duha','#f2c14e','#fff1b8',3,'crown+rainbow'],demo:['Zlatý Mrkáček','#e9a93a','#fff1b8',2,'crown+scarf+wink']};
 const premPig=id=>{const r=PREMIUM[id];return r?{aid:id+':*premium',name:r[0],c1:r[1],c2:r[2],pt:r[3],acc:r[4],prem:1}:null};
+const starsFor=id=>{if(!P)return 0;const n=(P.stars||{})[id]||0;return n||((P.done||{})[id]?1:0)};
+const STREAKPIGS={3:['Ohníček','#e2562b','#ffd36b',3,'party'],7:['Týdňáček','#c98a4b','#fdfdfb',1,'cap+star'],14:['Šampionka','#f2c14e','#fdfdfb',2,'wreath+hearts']};
+const streakPig=n=>{const r=STREAKPIGS[n];return r?{aid:'streak:'+n,name:r[0],c1:r[1],c2:r[2],pt:r[3],acc:r[4],streak:1}:null};
+const yday=()=>new Date(Date.now()-864e5).toLocaleDateString('sv');
+function streakLen(){const k=P&&P.streak;if(!k||!k.last)return 0;return (k.last===today()||k.last===yday())?k.len:0}
+function dayCount(){return P&&P.dayc&&P.dayc.d===today()?P.dayc.n:0}
+const STREAK_GOAL=10;
+/* započítá slovo bez chyby do denní série; vrací text zprávy nebo '' */
+function streakWord(){P.dayc=P.dayc&&P.dayc.d===today()?P.dayc:{d:today(),n:0};P.dayc.n++;if(P.dayc.n!==STREAK_GOAL)return '';
+  const k=P.streak||{};const len=k.last===yday()?(k.len||0)+1:k.last===today()?(k.len||1):1;P.streak={last:today(),len};
+  let msg=` Dnešní série splněna! 🔥 ${len} ${len===1?'den':len<5?'dny':'dní'} v řadě.`;
+  const sp=streakPig(len);if(sp&&!hasAid(sp.aid)){P.pigs.push(sp);msg+=` Přiběhl${sp.name==='Šampionka'?'a':''} ${sp.name}!`;G.streakPig=sp}
+  return msg}
 const SETCOL={family:'#ff6fa3',numbers:'#3a7bff',school:'#2e9e5b',colours:'#ff8a1f',demo:'#9a6a3e'};
 const setCol=id=>SETCOL[id]||'#0f6e74';
 const SETALB={
@@ -2121,8 +2136,8 @@ function food(){if(!P)return null;
   const N=P.pigs.length;
   if(P.food&&!Array.isArray(P.food.sad)){const f=P.food,need=f.need!=null?f.need:N,bowl=f.need!=null?f.bowl:(f.bowl>=3?N:Math.min(f.bowl,N));f.sad=[];for(let i=bowl;i<need;i++)f.sad.push(i)}
   if(!P.food||P.food.day!==today()){
-    /* přes noc: morčátka snědí zásobu (nejvýš 1 mrkvička na morčátko); ráno má hlad aspoň 1 a nejvýš každé páté */
-    const eat=Math.min(N,P.stock);P.stock-=eat;
+    /* přes noc: morčátka snědí skoro celou zásobu, ráno zbude 0 až 5 mrkviček; hlad má aspoň 1 a nejvýš každé páté */
+    const keep=Math.min(P.stock,Math.floor(Math.random()*6)),eat=P.stock-keep;P.stock=keep;
     const h=N?Math.min(N,Math.max(1,Math.min(N-eat,Math.ceil(N/5)))):0;
     const idx=shuffle(Array.from({length:N},(_,i)=>i)).slice(0,h);
     P.food={day:today(),sad:idx,eaten:eat};save()}
@@ -2137,7 +2152,7 @@ function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné
   return h===0?`Máš ${mm}. Dnes jsou všechna nakrmená a mají radost. ${zs}`
    :`Máš ${mm}. Hladová a smutná: ${h}. Za každé slovo bez chyby nebo s 1 chybou nakrmíš jedno. ${zs}`}
 function bowlRow(){const h=hungryN(),n=P.pigs.length;return `<span>${SNACKS[0]}</span><span class="meta" style="align-self:center;margin-left:6px">nakrmeno ${n-h} z ${n}${h?` · hladová ${h}`:''} · zásoba ${P.stock}</span>`}
-const pigView=(p,cls)=>{const sad=sadPig(p);let svg=pigSvg(p,cls,sad);if(p.prem)svg=`<span class="prem">${svg}<i>✦</i><i>✦</i><i>✦</i></span>`;return sad?`<span class="hungry">${svg}<span class="hbub">${SNACKS[0]}?</span></span>`:svg};
+const pigView=(p,cls)=>{const sad=sadPig(p);let svg=pigSvg(p,cls,sad);if(p.prem){const n=starsFor(String(p.aid).split(':')[0]);svg=`<span class="prem${n>=3?' rainbow':''}">${svg}<i>✦</i><i>✦</i><i>✦</i>${n>=2?`<b class="pstar">${n>=5?'💎':'★'}${n}</b>`:''}</span>`}return sad?`<span class="hungry">${svg}<span class="hbub">${SNACKS[0]}?</span></span>`:svg};
 const SNACKS=[
  `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26 24 8l2 4L11 28z" fill="#f28a2e"/><path d="M23 8l3-5M24 9l5-2M24 8l1-6" stroke="#3aa04a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
  `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="12" width="22" height="9" rx="4.5" fill="#3f9a45"/><circle cx="11" cy="16.5" r="1" fill="#b9e3a0"/><circle cx="16" cy="15.5" r="1" fill="#b9e3a0"/><circle cx="21" cy="17" r="1" fill="#b9e3a0"/></svg>`,
@@ -2146,7 +2161,7 @@ function snackRow(n){return Array.from({length:5},(_,i)=>`<span class="${i<n?'':
 function albumCount(){return new Set(P.pigs.filter(x=>typeof x.aid==='number').map(x=>x.aid)).size}
 function renderZoo(){const n=P.pigs.length;
   $('#zoo-meta').textContent=foodText();const h=hungryN();
-  $('#zoo-chips').innerHTML=n?`<span class="fchip">${SNACKS[0]}<b>${P.stock}</b> v zásobě</span>${h?`<span class="fchip sad">😢 <b>${h}</b> ${h===1?'má':'mají'} hlad</span>`:'<span class="fchip ok">😊 všechna nakrmená</span>'}`:'';
+  $('#zoo-chips').innerHTML=n?`<span class="fchip">${SNACKS[0]}<b>${P.stock}</b> v zásobě</span><span class="fchip">🔥 <b>${streakLen()}</b> ${streakLen()===1?'den':streakLen()>1&&streakLen()<5?'dny':'dní'} · dnes ${Math.min(dayCount(),STREAK_GOAL)}/${STREAK_GOAL}</span>${h?`<span class="fchip sad">😢 <b>${h}</b> ${h===1?'má':'mají'} hlad</span>`:'<span class="fchip ok">😊 všechna nakrmená</span>'}`:'';
   $('#zoo-pigs').innerHTML=P.pigs.map(p=>`<figure class="zp">${pigView(p)}<figcaption>${esc(p.name||'')}</figcaption></figure>`).join('');$('#open-pen').hidden=!n}
 const MISS=()=>`<div class="card miss">${pigSvg({c1:'#d9d0bd',c2:'#d9d0bd',pt:0,acc:''},'')}`;
 function setAlbumCount(id){const a=SETALB[id]||[];return [a.filter(x=>hasAid(id+':'+x[0])).length,a.length]}
@@ -2156,6 +2171,7 @@ $('#open-pen').onclick=()=>{const cnt={};P.pigs.forEach(x=>cnt[x.aid]=(cnt[x.aid
       if(cnt[aid]){const pg={c1:r[2],c2:r[3],pt:r[4],acc:r[5]};return `<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView({...pg,aid},'')}<b>${esc(r[1])}</b></div>`}
       const wd=l.words.find(x=>x.en.toLowerCase()===r[0]);return MISS()+`<b>?</b><span class="meta">${r[0]==='*bonus'?'bonus za celé album':esc(wd?wd.cz:'')}</span>${r[0]==='*bonus'?'':`<button class="ghost po gift" data-gl="${esc(l.id)}" data-gw="${esc(r[0])}">Darovat</button>`}</div>`}).join('');
     const pp=premPig(l.id);if(pp)html+=hasAid(pp.aid)?`<div class="card" style="box-shadow:0 5px 0 ${setCol(l.id)}">${pigView(pp,'')}<b>${esc(pp.name)}</b><span class="meta">prémiové</span></div>`:MISS()+`<b>?</b><span class="meta">prémiové za splněnou sadu</span><button class="ghost po gift" data-gl="${esc(l.id)}" data-gw="*premium">Darovat</button></div>`}
+  html+=`<h3 class="albh" style="--sc:#e2562b">Série dní 🔥 <span>${streakLen()} ${streakLen()===1?'den':'dní'} v řadě, dnes ${Math.min(dayCount(),STREAK_GOAL)} z ${STREAK_GOAL} slov</span></h3>`+[3,7,14].map(n=>{const sp=streakPig(n);return hasAid(sp.aid)?`<div class="card">${pigView(sp,'')}<b>${esc(sp.name)}</b><span class="meta">${n} dní v řadě</span></div>`:MISS()+`<b>?</b><span class="meta">${n} dní v řadě</span></div>`}).join('');
   const gen=album().filter(a=>cnt[a.aid]);
   if(gen.length||S.lists.some(l=>!SETALB[l.id]))html+=`<h3 class="albh" style="--sc:#0f6e74">Společné album <span>${albumCount()} z ${album().length}</span></h3>`+album().map(a=>cnt[a.aid]?`<div class="card">${pigView(a,'')}<b>${esc(a.name)}</b>${cnt[a.aid]>1?`<span class="meta">×${cnt[a.aid]}</span>`:''}</div>`:MISS()+'<b>?</b></div>').join('');
   $('#pen-count').textContent='Alba morčátek';
@@ -2241,6 +2257,8 @@ function mergePlayer(a,b){const cnt=pl=>{const m={};(pl.pigs||[]).forEach(x=>{co
   a.ok=a.ok||{};for(const k in (b.ok||{}))a.ok[k]=Math.max(a.ok[k]||0,b.ok[k]);
   a.got=a.got||{};for(const k in (b.got||{}))a.got[k]=1;
   a.done=a.done||{};for(const k in (b.done||{}))a.done[k]=1;
+  a.stars=a.stars||{};for(const k in (b.stars||{}))a.stars[k]=Math.max(a.stars[k]||0,b.stars[k]);
+  if(b.streak&&(!a.streak||(b.streak.last>a.streak.last)||(b.streak.last===a.streak.last&&b.streak.len>a.streak.len)))a.streak=b.streak;
   return added}
 function importCode(code){code=(code||'').replace(/\s+/g,'');const i=code.indexOf('SLOVICKA1:');if(i<0)throw new Error('kód');
   const d=JSON.parse(decodeURIComponent(escape(atob(code.slice(i+10)))));if(!d||!Array.isArray(d.players))throw new Error('kód');
@@ -2252,15 +2270,16 @@ function importCode(code){code=(code||'').replace(/\s+/g,'');const i=code.indexO
   save();return{np,nm,pigs,nl}}
 const SITE='https://slovicka-hrou.nextgenservices.eu/';
 function pigFromAid(aid){if(typeof aid==='number'){const a=album().find(x=>x.aid===aid);return a?{...a}:null}
+  if(String(aid).indexOf('streak:')===0)return streakPig(+String(aid).slice(7));
   const k=String(aid),j=k.indexOf(':'),lid=k.slice(0,j),w=k.slice(j+1);if(w==='*premium')return premPig(lid);
   if(w==='*bonus'){const B=SETALB[lid]&&SETALB[lid].find(x=>x[0]==='*bonus');return B?{aid:k,c1:B[2],c2:B[3],pt:B[4],acc:B[5],name:B[1]}:null}
   return setPig(lid,w)}
 function compactExport(){return LZString.compressToEncodedURIComponent(JSON.stringify({v:2,p:S.players.map(pl=>({n:pl.name,s:pl.stock||0,a:(pl.pigs||[]).filter(x=>x.aid!=null).map(x=>x.aid),
-  g:Object.keys(pl.got||{}).filter(k=>!SETALB[k.split('|')[0]]),d:Object.keys(pl.done||{})}))}))}
+  g:Object.keys(pl.got||{}).filter(k=>!SETALB[k.split('|')[0]]),d:Object.keys(pl.done||{}),t:pl.stars||{},k:pl.streak||null}))}))}
 function compactPlayers(str){const d=JSON.parse(LZString.decompressFromEncodedURIComponent(str)||'null');if(!d||!Array.isArray(d.p))throw new Error('data');
   return d.p.map(o=>{const got={};(o.g||[]).forEach(k=>got[k]=1);const done={};(o.d||[]).forEach(k=>done[k]=1);
     (o.a||[]).forEach(a=>{if(typeof a==='string'&&a.indexOf(':*')<0){const j=a.indexOf(':');got[a.slice(0,j)+'|'+a.slice(j+1)]=1}});
-    return{id:uid(),name:String(o.n||'Hráč'),stock:+o.s||0,food:{day:today(),sad:[],eaten:0},pigs:(o.a||[]).map(pigFromAid).filter(Boolean),ok:{},got,done}})}
+    return{id:uid(),name:String(o.n||'Hráč'),stock:+o.s||0,food:{day:today(),sad:[],eaten:0},stars:o.t||{},streak:o.k||null,pigs:(o.a||[]).map(pigFromAid).filter(Boolean),ok:{},got,done}})}
 function mergePlayers(list){let np=0,nm=0,pigs=0;for(const b of list){const a=S.players.find(x=>x.name.trim().toLowerCase()===b.name.trim().toLowerCase());
   if(a){pigs+=mergePlayer(a,b);nm++}else{S.players.push(b);pigs+=b.pigs.length;np++}}save();return{np,nm,pigs}}
 function renderQR(){const el=$('#sync-qr');try{const url=SITE+'#p='+compactExport();const q=qrcode(0,'L');q.addData(url);q.make();
@@ -2460,6 +2479,7 @@ function wordDone(){
   const feedMsg=r=>r==='fed'?(hadPigs?' Hurá, všechna morčátka jsou na dnešek nakrmená!':' Miska je na dnešek plná.'):r==='bowl'?` Jedno hladové morčátko je nakrmené (ještě ${hungryN()} ${hungryN()===1?'má':'mají'} hlad).`:r==='stock'?` Mrkvička šla do zásoby (teď máš ${P.stock}).`:r==='full'?` Zásoba je plná (${STOCKMAX} mrkviček), víc se tam nevejde.`:'';
   if(m===0){const r=addCarrot();const sp=setPig(curList.id,w.en),key=curList.id+'|'+w.en.toLowerCase();P.got=P.got||{};
     let p=null;if(sp&&!hasAid(sp.aid)){p=sp;P.pigs.push({...sp})}else if(!sp&&!P.got[key]){p=newPig()}P.got[key]=1;
+    G.streakMsg=P.guest?'':streakWord();
     let bonus='';const B=SETALB[curList.id]&&SETALB[curList.id].find(x=>x[0]==='*bonus');
     if(B&&!hasAid(curList.id+':*bonus')&&SETALB[curList.id].filter(x=>x[0][0]!=='*').every(x=>hasAid(curList.id+':'+x[0]))){const bp={aid:curList.id+':*bonus',c1:B[2],c2:B[3],pt:B[4],acc:B[5],name:B[1]};P.pigs.push(bp);bonus=`${pigSvg(bp)}<span>Celé album hotové! Bonus: ${esc(bp.name)}!</span>`}
     rew=p?`${pigSvg(p)}<span>Nové morčátko: ${esc(p.name)}! A k tomu mrkvička.${feedMsg(r)}</span>${bonus}`:`${CARROT.replace('<svg','<svg style="width:52px;height:52px"')}<span>Tohle morčátko už máš, tak aspoň mrkvička!${feedMsg(r)}</span>${bonus}`;praise=rnd(['Perfektní!','Bez chybičky!','Jsi jednička!','Super!'])}
@@ -2468,6 +2488,7 @@ function wordDone(){
   else{const r=loseCarrot();if(r)rew=`<span style="opacity:.4">${big}</span><span>Morčátka přišla o jednu mrkvičku.</span>`;
     else if(hadPigs)rew=`${pigView(P.pigs[P.pigs.length-1])}<span>Mrkvičky došly a morčátka mají hlad. Napiš další slovo dobře a nakrmíš je.</span>`;
     praise='Tohle bylo těžké. Zkusíš to ještě jednou?'}
+  if(G.streakMsg){rew+=`<span>${esc(G.streakMsg)}</span>`;if(G.streakPig){rew+=pigView(G.streakPig,'');G.streakPig=null}G.streakMsg=''}
   G.pigsWon=(G.pigsWon||0)+(rew.split('class="pig"').length-1);
   save();$('#reward').innerHTML=rew;$('#reward').hidden=!rew;$('#snacks').innerHTML=P.pigs.length?bowlRow():'';
   G.first=G.first||{};if(G.first[G.wi]==null)G.first[G.wi]=m;const prev=G.res[G.wi];G.res[G.wi]=prev!=null?Math.min(prev,m):m;
@@ -2489,12 +2510,12 @@ $('#help').onclick=()=>{if(!G||G.done||G.showing||G.pos<0)return;
   clearTimeout(flashT);flashT=setTimeout(()=>{if(G){G.flash=null;if(!G.done)render()}},1500)};
 function finish(){if(G.finished)return;G.finished=1;
   const ids=Object.keys(G.res).map(Number),perfect=ids.filter(i=>G.res[i]===0).length;
-  const F=G.first||{},cleared=ids.length===curList.words.length&&ids.every(i=>F[i]===0);if(cleared){P.done=P.done||{};const firstTime=!P.done[curList.id];P.done[curList.id]=1;G.cleared=firstTime?2:1;const pp=premPig(curList.id);G.prem=null;if(pp&&!hasAid(pp.aid)){P.pigs.push(pp);G.prem=pp}if(!P.guest)save()}
+  const F=G.first||{},cleared=ids.length===curList.words.length&&ids.every(i=>F[i]===0);if(cleared){P.done=P.done||{};const firstTime=!P.done[curList.id];P.done[curList.id]=1;G.cleared=firstTime?2:1;const pp=premPig(curList.id);G.prem=null;P.stars=P.stars||{};P.stars[curList.id]=(P.stars[curList.id]||(firstTime?0:1))+1;if(pp&&!hasAid(pp.aid)){P.pigs.push(pp);G.prem=pp;P.stars[curList.id]=1}else if(pp){G.prem=pp;G.starUp=P.stars[curList.id]}if(!P.guest)save()}
   const firstOk=ids.filter(i=>(G.first||{})[i]===0).length;$('#d-stars').innerHTML=`${firstOk} z ${ids.length}<span style="display:block;font-size:.4em;line-height:1.2">napoprvé bez chyby</span>`;
   const pw=G.pigsWon||0;$('#d-praise').dataset.p=pw;
   const r=ids.length?firstOk/ids.length:0;$('#d-praise').textContent=r===1?'Všechno bez chyby. Mistryně pravopisu!':r>=.75?'Skvělá práce! Už toho umíš hodně.':'Dobrý začátek. Ještě jedno kolo a bude to!';
   if(pw)$('#d-praise').textContent+=` V tomhle kole jsi získala ${pw} ${pw===1?'morčátko':pw<5?'morčátka':'morčátek'}.`;
-  $('#d-prem').hidden=!G.prem;if(G.prem)$('#d-prem').innerHTML=`${pigView(G.prem,'')}<span>Prémiové morčátko za splněnou sadu: <b>${esc(G.prem.name)}</b>!</span>`;
+  $('#d-prem').hidden=!G.prem;if(G.prem)$('#d-prem').innerHTML=G.starUp?`${pigView(G.prem,'')}<span>Zlaté morčátko ${esc(G.prem.name)} má další hvězdu! Teď už ${G.starUp} ${G.starUp<5?'hvězdy':'hvězd'}.${G.starUp===3?' A teď září duhově!':G.starUp===5?' A diamant!':''}</span>`:`${pigView(G.prem,'')}<span>Prémiové morčátko za splněnou sadu: <b>${esc(G.prem.name)}</b>!</span>`;G.starUp=0;
   if(G.cleared)$('#d-praise').textContent+=G.cleared===2?' Hurá, celá sada je splněná!':' Sadu máš pořád splněnou.';
   else if(ids.length===curList.words.length)$('#d-praise').textContent+=' Sada bude splněná, až v jednom kole napíšeš všechna slova napoprvé bez chyby.';
   $('#d-rows').innerHTML=ids.map(i=>{const w=curList.words[i];return `<tr><td><b>${esc(w.en)}</b> <span class="meta">${esc(w.cz)}</span></td><td>${errTxt((G.first||{})[i]!=null?G.first[i]:G.res[i])}${(G.first||{})[i]>0&&G.res[i]===0?' <span class="meta">(podruhé bez chyby)</span>':''}</td></tr>`}).join('');
