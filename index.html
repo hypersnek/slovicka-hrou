@@ -156,7 +156,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
 
   <div id="lists" class="lists"></div>
   <button id="new" class="coral po">+ Nový seznam slovíček</button>
-  <div class="card zoo"><div class="zoo-h"><h2 style="margin:0">Moje morčátka</h2><div class="chipsrow" id="zoo-chips"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div><div class="meta" id="zoo-meta"></div><div class="pigs" id="zoo-pigs"></div></div>
+  <div class="card zoo"><div class="zoo-h"><h2 style="margin:0">Moje morčátka</h2><div class="chipsrow" id="zoo-chips"></div><button class="ghost" id="open-pen">Ukázat všechna</button></div><div class="meta" id="zoo-meta"></div><div class="pigs" id="zoo-pigs"></div><div class="kidsave" style="margin-top:12px" hidden><button class="ghost" data-kidsave>Uložit morčátka</button><p class="meta" role="status" style="margin:6px 0 0"></p></div></div>
   <div class="row po"><button class="ghost" id="syncbtn">Přenést na jiné zařízení</button><button class="ghost" id="bkbtn">Záloha</button><button class="ghost" id="night">Vyzkoušet noc</button><button class="ghost" id="reset">Vymazat moje morčátka a pokrok</button></div>
   <div class="parent-bar"><button class="ghost" id="pmode">Pro rodiče</button>
     <div id="pgate" class="card" hidden><b>Pro rodiče:</b> kolik je <span id="pq"></span>? <div class="row" style="margin-top:8px"><input id="pa" type="text" inputmode="numeric" autocomplete="off" style="width:120px"><button id="pok">OK</button><button class="ghost" id="pcancel">Zrušit</button></div><div class="status" id="pmsg"></div></div></div>
@@ -319,6 +319,7 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
       <button id="again">Hrát znovu celé</button>
       <button class="ghost" data-go="home">Domů</button>
     </div>
+    <div class="kidsave" style="margin-top:14px" hidden><button class="ghost" data-kidsave>Uložit morčátka</button><p class="meta" role="status" style="margin:6px 0 0"></p></div>
   </div>
 </section>
 </div>
@@ -1943,7 +1944,7 @@ var qrcode = function() {
 /* lz-string 1.5.0, (c) 2013 Pieroxy, MIT license, https://github.com/pieroxy/lz-string */
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
-<script>var APP_V="2026-12-23b";</script>
+<script>var APP_V="2026-12-23c";</script>
 <script>
 window.addEventListener("error",function(e){var d=document.getElementById("jserr");if(!d){d=document.createElement("div");d.id="jserr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;background:#fff3f0;color:#b3261e;border:2px solid #b3261e;border-radius:12px;padding:10px;font:14px system-ui;z-index:9999";document.body.appendChild(d)}d.textContent="Chyba: "+(e.message||e)+" (řádek "+(e.lineno||"?")+")"});
 (function(){"use strict";
@@ -1994,7 +1995,7 @@ const save=()=>{mergeStored();const raw=JSON.stringify(S);
     try{localStorage.removeItem(BK);localStorage.setItem(K,raw);lastRaw=raw}catch(e2){}}};
 const findList=id=>S.lists.find(l=>l.id===id);
 
-function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));window.scrollTo(0,0);if(v==='home')renderHome()}
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));window.scrollTo(0,0);if(v==='home')renderHome();if(v==='home'||v==='done')kidSave()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stopGame();show(b.dataset.go)});
 
 /* ---------- hlas ---------- */
@@ -2360,7 +2361,7 @@ $('#sync-load').onclick=()=>{try{const r=importCode($('#sync-in').value);$('#syn
 /* ---------- záloha a obnova ---------- */
 const BKF='slovicka.soubor';let pendingBk=null;
 const czDay=d=>{const p=String(d).split('-');return (+p[2])+'. '+(+p[1])+'. '+p[0]};
-const bkName=()=>'slovicka-hrou-zaloha-'+today()+'.json';
+const bkName=()=>'slovicka-hrou-zaloha-'+today()+'-'+new Date().toTimeString().slice(0,5).replace(':','')+'.json';
 const bkText=()=>JSON.stringify({app:'slovicka-hrou',v:1,date:today(),state:S});
 function readState(d){if(!d||typeof d!=='object'||!Array.isArray(d.players)||!Array.isArray(d.lists))throw new Error('záloha');
   d.players=d.players.filter(x=>x&&typeof x.name==='string');d.players.forEach(x=>{if(!Array.isArray(x.pigs))x.pigs=[]});
@@ -2390,9 +2391,13 @@ const bkFile=()=>{try{return new File([bkText()],bkName(),{type:'application/jso
 const bkSaved=()=>{try{localStorage.setItem(BKF,today())}catch(e){}renderBackup()};
 $('#bkbtn').onclick=()=>{pendingBk=null;$('#bk-pending').hidden=true;bkMsg('');const f=bkFile();
   let can=false;try{can=!!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}$('#bk-share').hidden=!can;renderBackup();show('backup')};
-$('#bk-save').onclick=()=>{const u=URL.createObjectURL(new Blob([bkText()],{type:'application/json'})),a=document.createElement('a');
-  a.href=u;a.download=bkName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  bkSaved();bkMsg('Když se Safari zeptá, klepni na Stáhnout. Soubor '+bkName()+' pak najdeš v aplikaci Soubory ve složce Stahování.')};
+function saveFile(){const name=bkName(),u=URL.createObjectURL(new Blob([bkText()],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  bkSaved();return name}
+/* uložení smí i dítě (po dohrání a na úvodu), obnova je jen v režimu pro rodiče */
+document.querySelectorAll('[data-kidsave]').forEach(b=>b.onclick=()=>{saveFile();b.nextElementSibling.textContent='Když se iPad zeptá, klepni na Stáhnout. Potom jsou morčátka v bezpečí.'});
+function kidSave(){document.querySelectorAll('.kidsave').forEach(e=>{e.hidden=!P||!!P.guest||!P.pigs.length;e.querySelector('p').textContent=''})}
+$('#bk-save').onclick=()=>{const name=saveFile();bkMsg('Když se Safari zeptá, klepni na Stáhnout. Soubor '+name+' pak najdeš v aplikaci Soubory ve složce Stahování.')};
 $('#bk-share').onclick=()=>{const f=bkFile();if(f)navigator.share({files:[f]}).then(()=>{bkSaved();bkMsg('Záloha odeslána.')}).catch(()=>{})};
 $('#bk-open').onclick=()=>$('#bk-file').click();
 $('#bk-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const rd=new FileReader();
