@@ -1923,7 +1923,7 @@ var qrcode = function() {
 /* lz-string 1.5.0, (c) 2013 Pieroxy, MIT license, https://github.com/pieroxy/lz-string */
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
-<script>var APP_V="2026-12-21a";</script>
+<script>var APP_V="2026-12-23a";</script>
 <script>
 window.addEventListener("error",function(e){var d=document.getElementById("jserr");if(!d){d=document.createElement("div");d.id="jserr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;background:#fff3f0;color:#b3261e;border:2px solid #b3261e;border-radius:12px;padding:10px;font:14px system-ui;z-index:9999";document.body.appendChild(d)}d.textContent="Chyba: "+(e.message||e)+" (řádek "+(e.lineno||"?")+")"});
 (function(){"use strict";
@@ -1941,7 +1941,9 @@ const PRESETS=[
  mk('colours','Barvy - Colours',[['red','červená'],['blue','modrá'],['yellow','žlutá'],['green','zelená'],['orange','oranžová'],['purple','fialová'],['pink','růžová'],['brown','hnědá'],['black','černá'],['white','bílá']]),
  DEMO];
 let S={lists:[]};
-try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.lists))S=s}catch(e){}
+/* co jsme naposledy četli nebo zapsali; když je v úložišti něco jiného, zapsal to jiný panel */
+let lastRaw=null;
+try{lastRaw=localStorage.getItem(K);const s=JSON.parse(lastRaw);if(s&&Array.isArray(s.lists))S=s}catch(e){}
 S.seeded=S.seeded||S.lists.filter(l=>l.id==='demo').map(l=>l.id);
 if((S.presetV||0)<2){for(const p of PRESETS){const l=S.lists.find(x=>x.id===p.id);if(l&&l.words.every(w=>!w.ok))l.words=p.words.map(w=>({...w}))}S.presetV=2}
 if((S.presetV||0)<3){const R={"family": ["Rodina", "Rodina - Family"], "numbers": ["Čísla", "Čísla - Numbers"], "school": ["Ve škole", "Ve škole - At School"], "colours": ["Barvy", "Barvy - Colours"], "demo": ["Ukázka: zvířata", "Zvířata - Animals"]};for(const l of S.lists){const r=R[l.id];if(r&&l.name===r[0])l.name=r[1]}S.presetV=3}
@@ -1951,7 +1953,13 @@ S.players=S.players||[];delete S.pigs;delete S.snacks;
 let P=null;
 const okKey=(l,w)=>l.id+'|'+w.en.toLowerCase();
 const getOk=(l,w)=>(P&&P.ok[okKey(l,w)])||0;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const readRaw=()=>{try{return localStorage.getItem(K)}catch(e){return lastRaw}};
+/* hra otevřená ve dvou panelech: před zápisem přidat, co mezitím uložil druhý panel, aby se morčátka nepřepsala */
+function mergeStored(){const raw=readRaw();if(!raw||raw===lastRaw)return;
+  try{const d=JSON.parse(raw);
+    for(const b of d.players||[]){const a=S.players.find(x=>x.id===b.id);if(a){a.pigs=a.pigs||[];mergePlayer(a,b)}else S.players.push(b)}
+    for(const l of d.lists||[])if(!S.lists.some(x=>x.id===l.id))S.lists.push(l)}catch(e){}}
+const save=()=>{mergeStored();try{const raw=JSON.stringify(S);localStorage.setItem(K,raw);lastRaw=raw}catch(e){}};
 const findList=id=>S.lists.find(l=>l.id===id);
 
 function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));window.scrollTo(0,0);if(v==='home')renderHome()}
@@ -2326,6 +2334,10 @@ function checkUpdate(){if(!/^https?:/.test(location.protocol)||/claude/.test(loc
     if(!updBanner){updBanner=document.createElement('button');updBanner.className='coral';updBanner.textContent='Je nová verze. Klepni pro obnovení.';
       updBanner.style.cssText='position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9998';updBanner.onclick=()=>location.reload();document.body.appendChild(updBanner)}}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+/* návrat do panelu, který má starší stav než úložiště: načíst znovu (během hry se stav sloučí při uložení) */
+function checkStored(){if(document.hidden||readRaw()===lastRaw)return;
+  if(['v-home','v-pen','v-login','v-how'].some(id=>{const v=document.getElementById(id);return v&&v.classList.contains('on')}))location.reload()}
+document.addEventListener('visibilitychange',checkStored);window.addEventListener('pageshow',checkStored);window.addEventListener('focus',checkStored);window.addEventListener('storage',checkStored);
 setInterval(checkUpdate,10*60*1000);setTimeout(checkUpdate,3000);
 /* ---------- rodičovský režim ---------- */
 let pAns=0;
