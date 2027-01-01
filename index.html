@@ -207,8 +207,8 @@ details.how{margin:0 0 18px}details.how summary{cursor:pointer;font-weight:800;f
     <ul>
       <li>Slovo <b>bez chyby</b> = mrkvička a poprvé i <b>nové morčátko</b> do alba sady.</li>
       <li><b>1 chyba</b> = mrkvička. <b>2 chyby</b> = zkus to znovu. <b>3 a víc chyb</b> = morčátka přijdou o jednu mrkvičku.</li>
-      <li>Přes noc morčátka <b>spapají skoro celou zásobu</b>, ráno zbude jen pár mrkviček a pár morčátek má hlad. Hladové morčátko má nad hlavou <b>bublinu s mrkví</b> a občas zaknučí <b>knuk knuk</b>.</li>
-      <li>Mrkvička za slovo nejdřív nakrmí hladové morčátko, další jdou do <b>zásoby</b>. Morčátka nikdy neutečou.</li>
+      <li>Přes noc morčátka <b>spapají celou zásobu</b> a ráno má pár morčátek hlad. Hladové morčátko má nad hlavou <b>bublinu s mrkví</b> a občas zaknučí <b>knuk knuk</b>.</li>
+      <li>Mrkvička za slovo nakrmí hladové morčátko. Až budou všechna nakrmená, další mrkvičky jdou do <b>zásoby</b>. Morčátka nikdy neutečou.</li>
       <li>Za <b>dokončenou sadu</b> přiběhne <b>zlaté morčátko</b> s korunkou. Když sadu splníš znovu, dostane <b>hvězdu</b>. Se 3 hvězdami září duhově, s 5 má diamant.</li>
       <li><b>Série dní 🔥:</b> napiš každý den aspoň 10 slov bez chyby. Za 3, 7 a 14 dní v řadě přiběhne speciální morčátko.</li>
     </ul>
@@ -1944,7 +1944,7 @@ var qrcode = function() {
 /* lz-string 1.5.0, (c) 2013 Pieroxy, MIT license, https://github.com/pieroxy/lz-string */
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 </script>
-<script>var APP_V="2026-12-31a";</script>
+<script>var APP_V="2027-01-01a";</script>
 <script>
 window.addEventListener("error",function(e){var d=document.getElementById("jserr");if(!d){d=document.createElement("div");d.id="jserr";d.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;background:#fff3f0;color:#b3261e;border:2px solid #b3261e;border-radius:12px;padding:10px;font:14px system-ui;z-index:9999";document.body.appendChild(d)}d.textContent="Chyba: "+(e.message||e)+" (řádek "+(e.lineno||"?")+")"});
 (function(){"use strict";
@@ -2171,17 +2171,23 @@ function setPig(listId,word){const a=SETALB[listId];if(!a)return null;const r=a.
 const hasAid=aid=>P.pigs.some(x=>x.aid===aid);
 const STOCKMAX=50;
 const today=()=>new Date().toLocaleDateString('sv');
+/* dokud má některé morčátko hlad, zásoba je prázdná: mrkvičky ze zásoby hned nakrmí hladová */
+function settle(p){const f=p.food;if(!f||f.day!==today()||!Array.isArray(f.sad))return false;
+  const n=Math.min(p.stock||0,f.sad.length);if(n<=0)return false;
+  p.stock-=n;f.sad.splice(f.sad.length-n,n);f.eaten=(f.eaten||0)+n;return true}
 function food(){if(!P)return null;
   if(P.snacks!=null){P.stock=Math.min(STOCKMAX,(P.stock||0)+P.snacks);delete P.snacks;delete P.hungry}
   P.stock=P.stock||0;
   const N=P.pigs.length;
   if(P.food&&!Array.isArray(P.food.sad)){const f=P.food,need=f.need!=null?f.need:N,bowl=f.need!=null?f.bowl:(f.bowl>=3?N:Math.min(f.bowl,N));f.sad=[];for(let i=bowl;i<need;i++)f.sad.push(i)}
   if(!P.food||P.food.day!==today()){
-    /* přes noc: morčátka snědí skoro celou zásobu, ráno zbude 0 až 5 mrkviček; hlad má aspoň 1 a nejvýš každé páté */
+    /* přes noc: morčátka snědí skoro celou zásobu, poslední 0 až 5 mrkviček nakrmí hladová;
+       ráno je zásoba prázdná a hlad má aspoň 1 a nejvýš každé páté */
     const keep=Math.min(P.stock,Math.floor(Math.random()*6)),eat=P.stock-keep;P.stock=keep;
-    const h=N?Math.min(N,Math.max(1,Math.min(N-eat,Math.ceil(N/5)))):0;
+    const h=N?Math.max(1,Math.min(N-eat,Math.ceil(N/5))-keep):0;if(N)P.stock=0;
     const idx=shuffle(Array.from({length:N},(_,i)=>i)).slice(0,h);
-    P.food={day:today(),sad:idx,eaten:eat};save()}
+    P.food={day:today(),sad:idx,eaten:N?eat+keep:eat};save()}
+  else if(settle(P))save();
   return P.food}
 const hungryN=()=>{if(!P||!P.pigs.length)return 0;return food().sad.length};
 const isHungry=()=>hungryN()>0;
@@ -2189,7 +2195,7 @@ function sadPig(p){if(!P)return false;const f=food();let i=P.pigs.indexOf(p);if(
 function addCarrot(){const f=food();if(f.sad.length){f.sad.pop();return f.sad.length?'bowl':'fed'}if(P.stock>=STOCKMAX)return 'full';P.stock++;return 'stock'}
 function loseCarrot(){const f=food();if(P.stock>0){P.stock--;return 'stock'}const ok=P.pigs.map((_,i)=>i).filter(i=>f.sad.indexOf(i)<0);if(ok.length){f.sad.push(rnd(ok));return 'bowl'}return null}
 function foodText(){const f=food(),n=P.pigs.length;if(!n)return 'Zatím žádné. Napiš slovo bez chyby a první přiběhne!';
-  const mm=`${n} ${n===1?'morčátko':n<5?'morčátka':'morčátek'}`,h=hungryN(),zs=`V zásobě máš ${P.stock} ${P.stock===1?'mrkvičku':P.stock>1&&P.stock<5?'mrkvičky':'mrkviček'}.`;
+  const mm=`${n} ${n===1?'morčátko':n<5?'morčátka':'morčátek'}`,h=hungryN(),zs=h?'Zásoba je prázdná, začne se plnit, až budou všechna nakrmená.':`V zásobě máš ${P.stock} ${P.stock===1?'mrkvičku':P.stock>1&&P.stock<5?'mrkvičky':'mrkviček'}.`;
   return h===0?`Máš ${mm}. Dnes jsou všechna nakrmená a mají radost. ${zs}`
    :`Máš ${mm}. Hladová a smutná: ${h}. Za každé slovo bez chyby nebo s 1 chybou nakrmíš jedno. ${zs}`}
 function bowlRow(){const h=hungryN(),n=P.pigs.length;return `<span>${SNACKS[0]}</span><span class="meta" style="align-self:center;margin-left:6px">nakrmeno ${n-h} z ${n}${h?` · hladová ${h}`:''} · zásoba ${P.stock}</span>`}
@@ -2305,6 +2311,7 @@ function mergePlayer(a,b){const cnt=pl=>{const m={};(pl.pigs||[]).forEach(x=>{co
   const bf=b.food&&Array.isArray(b.food.sad)?b.food:null;
   if(bf&&bf.day===today()){a.stock=b.stock||0;a.food={day:bf.day,sad:sadIdx(a.pigs,bf.sad.map(i=>b.pigs[i]),bf.sad.length),eaten:bf.eaten||0}}
   else a.stock=Math.max(a.stock||0,b.stock||0);
+  settle(a);
   a.ok=a.ok||{};for(const k in (b.ok||{}))a.ok[k]=Math.max(a.ok[k]||0,b.ok[k]);
   a.got=a.got||{};for(const k in (b.got||{}))a.got[k]=1;
   a.done=a.done||{};for(const k in (b.done||{}))a.done[k]=1;
@@ -2334,7 +2341,7 @@ function compactPlayers(str){const d=JSON.parse(LZString.decompressFromEncodedUR
     const pigs=(o.a||[]).map(pigFromAid).filter(Boolean),f=o.f||null;
     /* hlad z druhého zařízení; když je kód ze včerejška, nechá se proběhnout noc */
     const fd=f?{day:String(f.d||''),sad:sadIdx(pigs,(f.h||[]).map(pigFromAid),+f.n||0),eaten:0}:{day:today(),sad:[],eaten:0};
-    return{id:uid(),name:String(o.n||'Hráč'),stock:+o.s||0,food:fd,stars:o.t||{},streak:o.k||null,pigs,ok:{},got,done}})}
+    const pl={id:uid(),name:String(o.n||'Hráč'),stock:+o.s||0,food:fd,stars:o.t||{},streak:o.k||null,pigs,ok:{},got,done};settle(pl);return pl})}
 function mergePlayers(list){let np=0,nm=0,pigs=0;for(const b of list){const a=S.players.find(x=>x.name.trim().toLowerCase()===b.name.trim().toLowerCase());
   if(a){pigs+=mergePlayer(a,b);nm++}else{S.players.push(b);pigs+=b.pigs.length;np++}}save();return{np,nm,pigs}}
 function renderQR(){const el=$('#sync-qr');try{const url=SITE+'#p='+compactExport();const q=qrcode(0,'L');q.addData(url);q.make();
